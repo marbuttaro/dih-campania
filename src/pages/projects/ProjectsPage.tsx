@@ -95,6 +95,20 @@ const OTHER_COLLABORATIONS: {
   description: ReactNode
 }[] = [
   {
+    logo: '/assets/progetti/ai-gate-it4lia.png',
+    logoStyle: { maxHeight: '75%' },
+    alt: 'IT4LIA AI Gate',
+    link: 'https://it4lia-aifactory.eu/',
+    description: (
+      <>
+        Il Campania DIH è ufficialmente AI Gate di IT4LIA AI Factory: fa da ponte tra i bisogni
+        reali di imprese, istituzioni e ricerca e i servizi avanzati dell'AI Factory italiana,
+        portando casi d'uso, dati e competenze dove l'intelligenza artificiale può fare davvero la
+        differenza.
+      </>
+    ),
+  },
+  {
     logo: '/assets/progetti/ict-campus.png',
     logoStyle: { maxHeight: '65%' },
     alt: 'ICT Campus',
@@ -207,7 +221,7 @@ export function ProjectsPage() {
 
           <div className="mb-20 lg:mb-28 reveal-element">
             <h2 className="text-2xl md:text-[30px] font-light text-brand-navy mb-6 tracking-tight">
-              Altre collaborazioni o partecipazioni
+              Partnership e collaborazioni
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
