@@ -5,6 +5,10 @@ import { Checkbox, Field, NavButton } from '@/pages/innova-co/SolutionRequestMod
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+// La newsletter non è ancora attiva: il popup mostra l'avviso "in arrivo".
+// Rimettere a true per riattivare il form di iscrizione (nome, cognome, mail).
+const NEWSLETTER_ATTIVA = false
+
 // Linguetta fissa sul bordo destro che apre il form di iscrizione alla newsletter
 export function NewsletterTab() {
   const [open, setOpen] = useState(false)
@@ -57,14 +61,28 @@ export function NewsletterTab() {
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-white/40 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-brand-dark-navy/60 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <Dialog.Content className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92%] max-w-[520px] max-h-[88vh] overflow-y-auto overflow-x-hidden rounded-[32px] sm:rounded-[40px] bg-brand-surface p-8 sm:p-12 shadow-[0_30px_60px_rgba(0,25,51,0.18),0_10px_25px_rgba(0,25,51,0.08)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
           <Dialog.Close className="absolute right-6 top-6 sm:right-8 sm:top-8 inline-flex items-center justify-center size-9 rounded-xl bg-brand-ice text-brand-navy/60 hover:text-brand-navy shadow-[-2px_-2px_6px_rgba(255,255,255,0.8),2px_2px_6px_rgba(164,177,188,0.45)] transition-colors">
             <X className="size-4" />
             <span className="sr-only">Chiudi</span>
           </Dialog.Close>
 
-          {submitted ? (
+          {!NEWSLETTER_ATTIVA ? (
+            <div className="text-center pt-8 pb-4 sm:pt-4 flex flex-col items-center justify-center">
+              <div className="size-16 rounded-full bg-brand-light-blue/20 flex items-center justify-center mb-6 border border-brand-light-blue/40">
+                <Mail className="size-7 text-brand-navy" strokeWidth={2} />
+              </div>
+              <Dialog.Title className="text-3xl sm:text-4xl font-light text-brand-navy mb-4">
+                La newsletter è in arrivo
+              </Dialog.Title>
+              <Dialog.Description className="text-brand-dark-navy/70 max-w-[380px]">
+                Stiamo preparando la newsletter del Campania DIH. A breve potrai iscriverti per
+                ricevere aggiornamenti su bandi, eventi e servizi per la trasformazione digitale
+                delle imprese.
+              </Dialog.Description>
+            </div>
+          ) : submitted ? (
             <div className="text-center py-10 flex flex-col items-center justify-center">
               <div className="size-16 rounded-full bg-brand-light-blue/20 flex items-center justify-center mb-5 border border-brand-light-blue/40">
                 <Check className="size-8 text-brand-navy" strokeWidth={2.5} />

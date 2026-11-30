@@ -53,13 +53,13 @@ export const EVENTS: EventItem[] = [
 ]
 
 /** Evento con il solo mese (data del giorno ancora da definire) */
-export const isMonthOnly = (e: EventItem) => e.date.length === 7
+export const isMonthOnly = (e: Pick<EventItem, 'date'>) => e.date.length === 7
 
 // Per l'ordinamento un evento "solo mese" vale come fine mese
-const sortKey = (e: EventItem) => (isMonthOnly(e) ? `${e.date}-31` : e.date)
+const sortKey = (e: Pick<EventItem, 'date'>) => (isMonthOnly(e) ? `${e.date}-31` : e.date)
 
 /** Prima i prossimi eventi (dal più vicino), poi quelli passati (dal più recente) */
-export function sortEvents(events: EventItem[]) {
+export function sortEvents<T extends Pick<EventItem, 'date'>>(events: T[]) {
   const today = toIso(new Date())
   const upcoming = events.filter((e) => sortKey(e) >= today).sort((a, b) => sortKey(a).localeCompare(sortKey(b)))
   const past = events.filter((e) => sortKey(e) < today).sort((a, b) => sortKey(b).localeCompare(sortKey(a)))

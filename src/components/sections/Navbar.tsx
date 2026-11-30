@@ -21,18 +21,25 @@ const SERVIZI_SUBLINKS = [
   { href: '/credito-d-imposta', label: "Credito d'imposta" },
 ] as const
 
-const RISORSE_SUBLINKS = [
-  { href: '/abc-del-digitale', label: 'ABC del digitale' },
-] as const
+// Risorse (ABC del digitale) temporaneamente nascosta su richiesta
+// const RISORSE_SUBLINKS = [
+//   { href: '/abc-del-digitale', label: 'ABC del digitale' },
+// ] as const
+
+type NavSubLink = { href: string; label: string }
+type NavLink =
+  | { href: string; label: string }
+  | { href: string; label: string; children: readonly NavSubLink[] }
+  | { label: string; children: readonly NavSubLink[] }
 
 // Le voci senza href (es. Risorse) servono solo ad aprire il sottomenu
-const NAV_LINKS = [
+const NAV_LINKS: readonly NavLink[] = [
   { href: '/servizi', label: 'Servizi', children: SERVIZI_SUBLINKS },
   { href: '/progetti', label: 'Progetti' },
   { href: '/bandi', label: 'Bandi' },
   { href: '/eventi', label: 'Eventi' },
   { href: '/news', label: 'News' },
-  { label: 'Risorse', children: RISORSE_SUBLINKS },
+  // { label: 'Risorse', children: RISORSE_SUBLINKS },
   { href: '/infosfera', label: 'Infosfera' },
   // Newsletter temporaneamente nascosta su richiesta
   // { href: '#newsletter', label: 'Newsletter' },

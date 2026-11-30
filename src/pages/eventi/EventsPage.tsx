@@ -1,10 +1,16 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, LayoutGrid, List } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, List } from 'lucide-react'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
 import { cn } from '@/lib/utils'
 import { LearningByDihBanner } from './LearningByDihBanner'
 import { EventGalleries } from './EventGalleries'
+import {
+  MOSTRA_APPUNTAMENTI_NETWORK,
+  NETWORK_EVENTS,
+  NETWORK_EVENTS_ESEMPIO,
+  type NetworkEventItem,
+} from './networkEventsData'
 import { EVENTS, MONTHS, fullDate, isMonthOnly, monthShort, parseDate, sortEvents, toIso, type EventItem } from './eventsData'
 
 const PAGE_SIZE = 6
@@ -14,7 +20,7 @@ const font = { fontFamily: 'Montserrat, sans-serif' }
 type View = 'grid' | 'list'
 
 // Vertical (day over month) in the top-right corner, or a compact horizontal pill in the top-left
-function DateBadge({ event, horizontal = false }: { event: EventItem; horizontal?: boolean }) {
+function DateBadge({ event, horizontal = false }: { event: Pick<EventItem, 'date'>; horizontal?: boolean }) {
   const date = parseDate(event.date)
   const monthOnly = isMonthOnly(event)
   return (
@@ -40,7 +46,7 @@ function DateBadge({ event, horizontal = false }: { event: EventItem; horizontal
 }
 
 // Sotto il titolo: la location (il giorno è già nel badge sulla foto), con l'orario se c'è
-function EventMeta({ event }: { event: EventItem }) {
+function EventMeta({ event }: { event: Pick<EventItem, 'location' | 'time' | 'description'> }) {
   const where = [event.location, event.time && `ore ${event.time}`].filter(Boolean).join(' | ')
   return (
     <>
@@ -106,6 +112,72 @@ function EventRow({ event }: { event: EventItem }) {
         )}
       </div>
     </article>
+  )
+}
+
+// Pulsante verso il sito dell'ente organizzatore (appuntamenti del network)
+function OrganizerButton({ event }: { event: NetworkEventItem }) {
+  return (
+    <a
+      href={event.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Vai al sito di ${event.organizer} (si apre in una nuova scheda)`}
+      className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#E3EAEC] px-3 py-1.5 text-[15px] font-semibold text-[#001933] shadow-[-4px_-4px_10px_rgba(255,255,255,0.9),5px_5px_12px_rgba(164,177,188,0.55)] transition-colors hover:text-brand-navy"
+    >
+      Vai al sito
+      <ExternalLink className="size-4" strokeWidth={2} />
+    </a>
+  )
+}
+
+// Stessa card degli eventi DIH, con l'organizzatore sotto il titolo e il link al suo sito
+function NetworkEventCard({ event }: { event: NetworkEventItem }) {
+  return (
+    <article className="flex flex-col rounded-[20px] overflow-hidden bg-[#E3EAEC] shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_24px_rgba(164,177,188,0.55)]">
+      <div className="relative h-[150px] sm:h-[130px]">
+        <img src={event.image} alt="" className="w-full h-full object-cover" />
+        <DateBadge event={event} />
+      </div>
+      <div className="flex flex-col flex-1 px-6 pt-5 pb-4">
+        <h3 className="text-[22px] font-normal text-[#001933] leading-[1.05]">{event.title}</h3>
+        <p className="text-xs font-semibold text-[#013167] mt-2">Organizzato da {event.organizer}</p>
+        <EventMeta event={event} />
+        <div className="flex justify-end mt-auto pt-4">
+          <OrganizerButton event={event} />
+        </div>
+      </div>
+    </article>
+  )
+}
+
+// In locale si può vedere la sezione con contenuti di esempio aprendo /eventi?anteprima=network
+function networkEventsToShow(): NetworkEventItem[] {
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('anteprima') === 'network') {
+    return NETWORK_EVENTS.length > 0 ? NETWORK_EVENTS : NETWORK_EVENTS_ESEMPIO
+  }
+  return MOSTRA_APPUNTAMENTI_NETWORK ? NETWORK_EVENTS : []
+}
+
+function NetworkEvents() {
+  const events = useMemo(() => sortEvents(networkEventsToShow()), [])
+  if (events.length === 0) return null
+
+  return (
+    <section aria-labelledby="appuntamenti-network" className="mt-24 lg:mt-32">
+      <h2 id="appuntamenti-network" className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-tight" style={font}>
+        Appuntamenti del network
+      </h2>
+      <p className="mt-3 mb-10 max-w-[720px] text-[15px] text-brand-dark-navy/75 leading-relaxed" style={font}>
+        Eventi organizzati da partner e realtà del territorio a cui partecipa il Campania DIH, sui temi
+        dell’innovazione e della trasformazione digitale. Iscrizioni e dettagli sul sito di ciascun organizzatore.
+      </p>
+      <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={font}>
+        {events.map((event) => (
+          <NetworkEventCard key={event.id} event={event} />
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -320,6 +392,8 @@ export function EventsPage() {
               <EventsCalendar events={events} />
             </aside>
           </div>
+
+          <NetworkEvents />
 
           <EventGalleries />
         </div>
