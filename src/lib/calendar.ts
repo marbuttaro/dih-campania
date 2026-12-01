@@ -32,9 +32,10 @@ export async function listEvents(published = false) {
 export async function saveEvent(form: EventInput, original?: CalendarEvent) {
   const table = requireSupabase().from('calendar_events')
   const query = original ? table.update(form).eq('id',original.id).eq('version',original.version) : table.insert(form)
-  const {data,error} = await query.select('id').maybeSingle()
+  const {data,error} = await query.select('*').maybeSingle()
   if (error) throw new Error('Verifica i campi, la data e il link Eventbrite.')
   if (!data) throw new Error('L’evento è cambiato in un’altra sessione. Riaprilo prima di salvare.')
+  return data as CalendarEvent
 }
 export async function deleteEvent(row: CalendarEvent) {
   const {data,error} = await requireSupabase().from('calendar_events').delete().eq('id',row.id).eq('version',row.version).select('id').maybeSingle()

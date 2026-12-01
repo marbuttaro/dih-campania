@@ -1,3 +1,4 @@
+import { sortEvents } from '../pages/eventi/eventsData'
 import { useEffect, useState, type FormEvent } from 'react'
 import { deleteEvent, listEvents, saveEvent, type CalendarEvent, type EventInput } from '../lib/calendar'
 import { requireSupabase } from '../lib/supabase'
@@ -6,7 +7,6 @@ import { confirmAction } from './dialogs'
 const empty: EventInput = {title:'',description:'',date:'',time:'',location:'',image:'/assets/events_bg.jpg',registration_url:'',published:false}
 export function EventsAdmin() {
   const [rows,setRows] = useState<CalendarEvent[]>([])
-  const [version,refresh] = useState(0)
   const [original,setOriginal] = useState<CalendarEvent>()
   const [form,setForm] = useState<EventInput | null>(null)
   const [importId,setImportId] = useState('')
@@ -18,7 +18,7 @@ export function EventsAdmin() {
     let alive = true
     listEvents().then(data => { if (alive) setRows(data) }).catch(e => { if (alive) setError(e.message) }).finally(() => { if (alive) setLoading(false) })
     return () => { alive = false }
-  },[version])
+  },[])
   function edit(row?: CalendarEvent) {
     setOriginal(row); setNotice(''); setError(''); setImportId('')
     setForm(row ? {title:row.title,description:row.description,date:row.date,time:row.time,location:row.location,image:row.image,registration_url:row.registration_url,published:row.published} : {...empty})
@@ -27,7 +27,11 @@ export function EventsAdmin() {
     e.preventDefault()
     if (!form || busy) return
     setBusy(true); setError('')
-    try { await saveEvent(form,original); setForm(null); setNotice('Evento salvato.'); refresh(v=>v+1) }
+    try {
+      const row = await saveEvent(form,original)
+      setRows(rows => sortEvents([...rows.filter(existing => existing.id !== row.id),row]))
+      setForm(null); setNotice('Evento salvato.')
+    }
     catch (err) { setError((err as Error).message) } finally { setBusy(false) }
   }
   async function importEvent() {
@@ -44,7 +48,7 @@ export function EventsAdmin() {
   const field = (key: keyof EventInput, value: string | boolean) => setForm(f => f && ({...f,[key]:value}))
   return <section className="space-y-5">
     <div className="flex items-center justify-between"><h1 className="text-3xl">{form ? (original ? 'Modifica evento' : 'Nuovo evento') : 'Eventi'}</h1>
-      {!form && <button onClick={()=>edit()}>+ Nuovo evento</button>}</div>
+      {!form && <button disabled={loading} onClick={()=>edit()}>+ Nuovo evento</button>}</div>
     {error && <p className="error" role="alert">{error}</p>}{notice && <p role="status" className="success">{notice}</p>}
     {form ? <form onSubmit={save} className="panel space-y-4"><fieldset disabled={busy} className="space-y-4">
       {!original && <details><summary>Importa da Eventbrite</summary><label>ID evento Eventbrite<input value={importId} inputMode="numeric" onChange={e=>setImportId(e.target.value.trim())}/></label>
@@ -65,7 +69,7 @@ export function EventsAdmin() {
       <button disabled={busy} className="danger" onClick={async()=>{
         if (!await confirmAction('Eliminare definitivamente “'+row.title+'” dal calendario?')) return
         setBusy(true); setError('')
-        try { await deleteEvent(row); refresh(v=>v+1); setNotice('Evento eliminato.') } catch(e) { setError((e as Error).message) } finally { setBusy(false) }
+        try { await deleteEvent(row); setRows(rows=>rows.filter(existing=>existing.id!==row.id)); setNotice('Evento eliminato.') } catch(e) { setError((e as Error).message) } finally { setBusy(false) }
       }}>Elimina</button></div></article>)}</>}
   </section>
 }
