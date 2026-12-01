@@ -1,2 +1,4 @@
 public/assets/*.mov
 public/assets/*.mp4
+.env
+.env.*

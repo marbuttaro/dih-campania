@@ -1,7 +1,7 @@
 import type { EventItem } from './eventsData'
 
 /** Appuntamento a cui il Campania DIH partecipa ma che è organizzato da un altro ente */
-export type NetworkEventItem = Omit<EventItem, 'joinable'> & {
+export type NetworkEventItem = Omit<EventItem, 'registration_url'> & {
   /** Nome dell'ente organizzatore, mostrato sotto il titolo */
   organizer: string
   /** Pagina dell'evento sul sito dell'organizzatore (si apre in una nuova scheda) */

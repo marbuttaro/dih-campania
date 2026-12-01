@@ -1,3 +1,4 @@
+import { useContactRequest } from '@/lib/useContactRequest'
 import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowLeft, ChevronDown } from 'lucide-react'
@@ -195,6 +196,7 @@ export function CreditoImpostaPage() {
     message: '',
   })
 
+  const { send, sending, error } = useContactRequest('servizio')
   const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
@@ -213,8 +215,9 @@ export function CreditoImpostaPage() {
     return () => observer.disconnect()
   }, [])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!await send(formData)) return
     setSubmitted(true)
     setTimeout(() => {
       setSubmitted(false)
@@ -348,6 +351,7 @@ export function CreditoImpostaPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
+                  {error && <p role="alert">{error}</p>}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col glass-stroke-input-wrapper">
                       <input
@@ -406,7 +410,7 @@ export function CreditoImpostaPage() {
 
                   <div className="pt-2">
                     <button
-                      type="submit"
+                      type="submit" disabled={sending}
                       className="w-full bg-brand-navy text-white hover:bg-brand-light-blue hover:text-brand-dark-navy transition-all duration-300 font-semibold py-4 rounded-[12px] shadow-[0_4px_15px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 border border-white/10 cursor-pointer"
                     >
                       Invia Richiesta

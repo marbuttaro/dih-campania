@@ -1,11 +1,13 @@
+import { usePublicEvents } from '@/lib/calendar'
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { EVENTS, isMonthOnly, monthShort, parseDate, sortEvents } from '@/pages/eventi/eventsData'
+import { isMonthOnly, monthShort, parseDate } from '@/pages/eventi/eventsData'
 
 // Stessi dati della pagina Eventi: in home i 3 più rilevanti (prima i prossimi, poi i più recenti)
-const HOME_EVENTS = sortEvents(EVENTS).slice(0, 3)
+
 
 export function Events() {
+  const {events} = usePublicEvents()
   const ref = useRef<HTMLElement | null>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -24,7 +26,7 @@ export function Events() {
         </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {HOME_EVENTS.map((event) => (
+          {events.slice(0,3).map((event) => (
             <article
               key={event.id}
               className="bg-white rounded-[28px] overflow-hidden shadow-neumorphic flex flex-col w-full max-w-[380px] min-h-[520px] mx-auto transition-transform duration-300 hover:-translate-y-2"
@@ -54,14 +56,13 @@ export function Events() {
                   )}
                   <p className="mt-3 text-[15px] font-light text-brand-dark-navy leading-snug">{event.description}</p>
                 </div>
-                {event.joinable && (
+                {event.registration_url && (
                   <div className="flex justify-end">
-                    <span
-                      aria-disabled="true"
-                      className="bg-[#E3EAEC]/50 border border-white/50 text-brand-dark-navy px-8 py-3 rounded-xl font-semibold text-base sm:text-lg shadow-neumorphic inline-block cursor-default select-none"
+                    <a href={event.registration_url} target="_blank" rel="noopener noreferrer"
+                      className="bg-[#E3EAEC]/50 border border-white/50 text-brand-dark-navy px-8 py-3 rounded-xl font-semibold text-base sm:text-lg shadow-neumorphic inline-block hover:underline"
                     >
-                      Partecipa
-                    </span>
+                      Iscriviti su Eventbrite
+                    </a>
                   </div>
                 )}
               </div>

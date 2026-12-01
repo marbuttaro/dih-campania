@@ -14,7 +14,7 @@ export function validateLead(body) {
 }
 
 // Dependencies are injected for meaningful route tests without live personal data.
-export function createHandler({ client, random = () => randomBytes(32).toString('hex'), now = () => Date.now(), rateSecret } = {}) {
+export function createHandler({ client, random = () => randomBytes(32).toString('hex'), now = () => Date.now(), rateSecret, afterLead } = {}) {
   return async (req, res) => {
     res.setHeader('Cache-Control', 'private, no-store, max-age=0')
     res.setHeader('X-Robots-Tag', 'noindex, nofollow')
@@ -75,6 +75,7 @@ export function createHandler({ client, random = () => randomBytes(32).toString(
         if (!allowed) { res.setHeader('Retry-After','3600'); return fail(429,'Troppe richieste. Riprova più tardi.') }
         const { error: leadError } = await db.from('infosfera_leads').upsert({ ...lead, issue_id:id },{ onConflict:'issue_id,email', ignoreDuplicates:true })
         if (leadError) throw leadError
+        if (afterLead) await afterLead(db, lead.email, id).catch(() => undefined)
         await startSession(id)
         session = true
       }

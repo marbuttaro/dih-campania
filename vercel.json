@@ -13,5 +13,6 @@
     { "source": "/admin", "destination": "/cms" },
     { "source": "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug", "destination": "/cms" }
   ],
+  "crons": [{ "path": "/api/richieste", "schedule": "20 6 * * *" }],
   "headers": [{ "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
 }

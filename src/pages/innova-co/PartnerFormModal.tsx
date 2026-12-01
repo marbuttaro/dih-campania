@@ -1,3 +1,4 @@
+import { useContactRequest } from '@/lib/useContactRequest'
 import { useEffect, useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, X } from 'lucide-react'
@@ -215,6 +216,7 @@ export function PartnerFormModal({
 }) {
   const [step, setStep] = useState<Step>(0)
   const [form, setForm] = useState<FormState>(INITIAL_STATE)
+  const { send, sending, error } = useContactRequest('partner')
   const [submitted, setSubmitted] = useState(false)
   const contentRef = useRef<HTMLDivElement>(null)
 
@@ -240,6 +242,7 @@ export function PartnerFormModal({
     }))
 
   const resetAndClose = () => {
+    if (sending) return
     onOpenChange(false)
     setTimeout(() => {
       setStep(0)
@@ -250,8 +253,8 @@ export function PartnerFormModal({
 
   const canSubmit = form.consensoDati && form.consensoPrivacy
 
-  const handleSubmit = () => {
-    if (!canSubmit) return
+  const handleSubmit = async () => {
+    if (!canSubmit || !await send(form)) return
     setSubmitted(true)
     setTimeout(resetAndClose, 2500)
   }
@@ -537,7 +540,8 @@ export function PartnerFormModal({
                     <NavButton direction="back" onClick={() => setStep(2)}>
                       Indietro
                     </NavButton>
-                    <NavButton direction="forward" onClick={handleSubmit} disabled={!canSubmit}>
+                    {error && <p role="alert">{error}</p>}
+                    <NavButton direction="forward" onClick={handleSubmit} disabled={sending || !canSubmit}>
                       Invia la tua proposta
                     </NavButton>
                   </div>

@@ -7,50 +7,8 @@ export type EventItem = {
   description: string
   location?: string
   image: string
-  /** Mostra il pulsante "Partecipa" */
-  joinable?: boolean
+  registration_url?: string
 }
-
-// Dal calendario "Learning by DIH 2026" (locandina in /assets/eventi/): ultimi 4 appuntamenti
-export const EVENTS: EventItem[] = [
-  {
-    id: 'campania-digital-summit-2026',
-    date: '2026-10-21',
-    title: 'Campania Digital Summit 2026',
-    description: 'Organizzato da TIG – The Innovation Group.',
-    location: 'Stazione Marittima – Centro Congressi',
-    image: '/assets/eventi/campania-digital-summit.webp',
-  },
-  {
-    id: 'sandboxing-innovation',
-    date: '2026-11-06',
-    time: '15:30',
-    title: 'Presentazione del volume “Sandboxing Innovation”',
-    description: 'Sandbox regolatorie per AI e cybersecurity e servizi dell’EDIH PRIDE-CETMA. Con l’Università Parthenope.',
-    location: 'Palazzo Pacanowski',
-    image: '/assets/events_2.jpg',
-  },
-  {
-    id: 'talk-infosfera-napoli',
-    date: '2026-11-11',
-    time: '11:00',
-    title: 'Talk Infosfera',
-    description: '«Intelligenza Artificiale tra opportunità e cambiamenti».',
-    location: 'Città della Scienza',
-    image: '/assets/events_bg.jpg',
-    joinable: true,
-  },
-  {
-    id: 'talk-infosfera-roma',
-    date: '2026-11',
-    title: 'Talk Infosfera',
-    description:
-      '«Intelligenza Artificiale: rischi, responsabilità e nuovi divide nell’era dell’Intelligenza Artificiale».',
-    location: 'Roma',
-    image: '/assets/events_bg.jpg',
-    joinable: true,
-  },
-]
 
 /** Evento con il solo mese (data del giorno ancora da definire) */
 export const isMonthOnly = (e: Pick<EventItem, 'date'>) => e.date.length === 7
