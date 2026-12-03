@@ -4,10 +4,11 @@ import { readFile, writeFile } from 'node:fs/promises'
 
 const token = process.env.HUBSPOT_ACCESS_TOKEN
 if (!token) throw new Error('Manca HUBSPOT_ACCESS_TOKEN nel .env del progetto.')
+const notificationEmail = 'innovazione@campaniadih.it'
 const targets = [
-  ['CONTACT','Contatti e servizi',['info@campaniadih.it']],
-  ['COMMUNITY','Community Innova.co',['paonessa@campaniadih.it','ferraro@campaniadih.it']],
-  ['INFOSFERA','Accesso a Infosfera',[]]
+  ['CONTACT','Contatti e servizi'],
+  ['COMMUNITY','Community Innova.co'],
+  ['INFOSFERA','Accesso a Infosfera']
 ]
 const origin = 'https://api.hubapi.com'
 async function api(path,method='GET',body) {
@@ -30,23 +31,19 @@ async function pages(path) {
   return rows
 }
 const [account,users,forms]=await Promise.all([api('/account-info/v3/details'),pages('/settings/v3/users/?limit=100'),pages('/marketing/v3/forms/?limit=100')])
-const recipients = new Map(users.map(user=>[user.email?.toLowerCase(),String(user.id)]))
 if (process.env.HUBSPOT_PORTAL_ID && String(account.portalId) !== process.env.HUBSPOT_PORTAL_ID) {
   throw new Error('La chiave appartiene a un portale diverso da quello configurato.')
 }
-if (!users.some(user => user.email?.toLowerCase().endsWith('@campaniadih.it'))) {
-  throw new Error('Nessun utente Campania DIH identificato nel portale.')
-}
+const recipient = users.find(user => user.email?.toLowerCase() === notificationEmail)
+if (!recipient?.id) throw new Error('Destinatario assente dal portale HubSpot: '+notificationEmail)
+const notifyRecipients = [String(recipient.id)]
 const region = String(account.dataHostingLocation || '').toLowerCase()
 if (!account.portalId || !['na1','na2','eu1'].includes(region)) throw new Error('Verificare il portale e la regione di hosting prima di configurare i moduli.')
 const config = {HUBSPOT_PORTAL_ID:String(account.portalId),HUBSPOT_REGION:region}
-for (const [key,label,emails] of targets) {
+for (const [key,label] of targets) {
   const name='Campania DIH sito — '+label
   const matches=forms.filter(f=>!f.archived && f.name===name)
   if (matches.length>1) throw new Error('Nome modulo duplicato: '+name)
-  const missing = emails.filter(email => !recipients.has(email))
-  if (missing.length) console.warn(label+' — notifiche in attesa per '+missing.join(', '))
-  const notifyRecipients = emails.filter(email => recipients.has(email)).map(email => recipients.get(email))
   let form=matches[0]
   if (!form) {
     const fields = [['firstname','Nome','single_line_text'],['lastname','Cognome','single_line_text'],['email','Email','email'],['phone','Telefono','phone'],['message','Richiesta','multi_line_text']].map(([name,label,fieldType])=>({
