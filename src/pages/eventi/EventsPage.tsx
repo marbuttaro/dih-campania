@@ -5,6 +5,8 @@ import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
 import { cn } from '@/lib/utils'
 import { LearningByDihBanner } from './LearningByDihBanner'
+import { EventAction } from './EventAction'
+import { EventDetails } from './EventDetails'
 import { EventGalleries } from './EventGalleries'
 import {
   MOSTRA_APPUNTAMENTI_NETWORK,
@@ -12,7 +14,7 @@ import {
   NETWORK_EVENTS_ESEMPIO,
   type NetworkEventItem,
 } from './networkEventsData'
-import { MONTHS, fullDate, isMonthOnly, monthShort, parseDate, sortEvents, toIso, type EventItem } from './eventsData'
+import { MONTHS, eventIsPast, fullDate, isMonthOnly, monthShort, parseDate, sortEvents, toIso, type EventItem } from './eventsData'
 
 const PAGE_SIZE = 6
 const WEEKDAYS_SHORT = ['Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa', 'Do']
@@ -57,13 +59,9 @@ function EventMeta({ event }: { event: Pick<EventItem, 'location' | 'time' | 'de
   )
 }
 
-function JoinButton({ href, className }: { href: string; className?: string }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" className={cn(
-    'inline-block rounded-lg bg-brand-navy px-3 py-1.5 text-sm font-semibold text-white', className
-  )}>Iscriviti su Eventbrite</a>
-}
+type EventProps = { event: EventItem; today: string }
 
-function EventCard({ event }: { event: EventItem }) {
+function EventCard({ event, today }: EventProps) {
   return (
     <article className="flex flex-col rounded-[20px] overflow-hidden bg-[#E3EAEC] shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_24px_rgba(164,177,188,0.55)]">
       <div className="relative h-[150px] sm:h-[130px]">
@@ -73,11 +71,7 @@ function EventCard({ event }: { event: EventItem }) {
       <div className="flex flex-col flex-1 px-6 pt-5 pb-4">
         <h3 className="text-[22px] font-normal text-[#001933] leading-[1.05]">{event.title}</h3>
         <EventMeta event={event} />
-        {event.registration_url && (
-          <div className="flex justify-end mt-auto pt-4">
-            <JoinButton href={event.registration_url} />
-          </div>
-        )}
+        <div className="flex justify-end mt-auto pt-4"><EventAction event={event} today={today} /></div>
       </div>
     </article>
   )
@@ -85,7 +79,7 @@ function EventCard({ event }: { event: EventItem }) {
 
 // Riga orizzontale: foto quadrata a sinistra, a destra le informazioni essenziali e in basso "Partecipa".
 // Altezza fissa così tutte le righe sono allineate; titoli e descrizioni lunghe vengono troncati.
-function EventRow({ event }: { event: EventItem }) {
+function EventRow({ event, today }: EventProps) {
   const where = [event.location, event.time && `ore ${event.time}`].filter(Boolean).join(' | ')
   return (
     <article className="flex h-[136px] sm:h-[160px] rounded-[20px] overflow-hidden bg-[#E3EAEC] shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_24px_rgba(164,177,188,0.55)]">
@@ -97,11 +91,7 @@ function EventRow({ event }: { event: EventItem }) {
         <h3 className="text-[18px] sm:text-[22px] font-normal text-[#001933] leading-[1.1] line-clamp-2">{event.title}</h3>
         {where && <p className="text-xs font-medium text-[#013167] mt-1 truncate">{where}</p>}
         <p className="hidden sm:block text-[13px] font-light text-brand-dark-navy leading-snug mt-2 line-clamp-1">{event.description}</p>
-        {event.registration_url && (
-          <div className="flex justify-end mt-auto">
-            <JoinButton href={event.registration_url} className="max-sm:text-[13px] max-sm:px-2.5 max-sm:py-1" />
-          </div>
-        )}
+        <div className="flex justify-end mt-auto"><EventAction event={event} today={today} /></div>
       </div>
     </article>
   )
@@ -205,7 +195,7 @@ function initialMonth(events: EventItem[]) {
   return new Date(first.getFullYear(), first.getMonth(), 1)
 }
 
-function EventsCalendar({ events }: { events: EventItem[] }) {
+function EventsCalendar({ events, today }: { events: EventItem[]; today: string }) {
   const [month, setMonth] = useState(() => initialMonth(events))
   const [selected, setSelected] = useState<string | null>(null)
 
@@ -278,12 +268,12 @@ function EventsCalendar({ events }: { events: EventItem[] }) {
 
       {undatedEvents.length > 0 && (
         <div className="mt-5 text-xs text-[#001933] leading-snug">
-          <p className="font-semibold">In {MONTHS[m].toLowerCase()}, data da definire:</p>
+          <p className="font-semibold">{MONTHS[m]} {year} · giorno non indicato</p>
           <ul className="mt-1 space-y-1">
             {undatedEvents.map((e) => (
               <li key={e.id}>
                 {e.title}
-                {e.location && ` – ${e.location}`} {e.registration_url && <JoinButton href={e.registration_url} />}
+                {e.location && ` – ${e.location}`} <EventAction event={e} today={today} />
               </li>
             ))}
           </ul>
@@ -305,7 +295,7 @@ function EventsCalendar({ events }: { events: EventItem[] }) {
                 {event.location && <p className="mt-1 text-xs text-[#001933]">{event.location}</p>}
                 <p className="mt-4 text-xs text-[#001933]">info:</p>
                 <p className="mt-1 text-xs text-[#001933] leading-snug">{event.description}</p>
-                {event.registration_url && <JoinButton href={event.registration_url} />}
+                <EventAction event={event} today={today} />
               </li>
             ))}
           </ul>
@@ -316,7 +306,9 @@ function EventsCalendar({ events }: { events: EventItem[] }) {
 }
 
 export function EventsPage() {
-  const {events,state} = usePublicEvents()
+  const detailId = new URLSearchParams(window.location.search).get('evento')
+  const {events,state,today} = usePublicEvents(detailId)
+  const detail = events.find(event => event.id === detailId)
   const [view, setView] = useState<View>('grid')
   const [page, setPage] = useState(0)
   const pages = Math.max(1, Math.ceil(events.length / PAGE_SIZE))
@@ -353,6 +345,11 @@ export function EventsPage() {
         <div className="absolute inset-0 bg-white/20 pointer-events-none" />
 
         <div className="container-page relative z-10 pb-24 lg:pb-32">
+          {detailId !== null ? (
+            state === 'loading' ? <p role="status">Caricamento evento…</p> :
+            detail ? <EventDetails event={detail} today={today} /> :
+            <div><p role="alert">{state === 'error' ? 'Impossibile caricare l’evento.' : 'Evento non disponibile.'}</p><a className="underline" href="/eventi">Tutti gli eventi</a></div>
+          ) : <>
           <div className="mb-16 lg:mb-20">
             <LearningByDihBanner />
           </div>
@@ -361,7 +358,7 @@ export function EventsPage() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 mb-10">
                 <h1 className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-tight" style={font}>
-                  Prossimi appuntamenti
+                  Eventi
                 </h1>
                 <div className="flex gap-3 shrink-0">
                   {viewButton('grid', 'Visualizza a griglia', LayoutGrid)}
@@ -376,22 +373,31 @@ export function EventsPage() {
                 {state === 'loading' && <p role="status">Caricamento eventi…</p>}
                 {state === 'error' && <p role="alert">Il calendario non è disponibile. Riprova tra poco.</p>}
                 {state === 'ready' && !events.length && <p>Nessun evento in calendario.</p>}
-                {visible.map((event) =>
-                  view === 'grid' ? <EventCard key={event.id} event={event} /> : <EventRow key={event.id} event={event} />,
-                )}
+                {[false, true].map(past => {
+                  const group = visible.filter(event => eventIsPast(event, today) === past)
+                  if (!group.length) return null
+                  return <section key={String(past)} className="col-span-full">
+                    <h2 className="mb-5 text-2xl font-medium text-brand-navy">{past ? 'Eventi passati' : 'Prossimi appuntamenti'}</h2>
+                    <div className={cn('grid gap-8', view === 'grid' && 'sm:grid-cols-2')}>
+                      {group.map(event => view === 'grid' ? <EventCard key={event.id} event={event} today={today} /> :
+                        <EventRow key={event.id} event={event} today={today} />)}
+                    </div>
+                  </section>
+                })}
               </div>
 
               {pages > 1 && <Pagination page={page} pages={pages} onChange={changePage} />}
             </div>
 
             <aside className="lg:mt-[90px]">
-              {state === 'ready' && <EventsCalendar events={events} />}
+              {state === 'ready' && <EventsCalendar events={events} today={today} />}
             </aside>
           </div>
 
           <NetworkEvents />
 
           <EventGalleries />
+          </>}
         </div>
       </main>
 

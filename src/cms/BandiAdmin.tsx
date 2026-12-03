@@ -31,7 +31,7 @@ export function BandiAdmin() {
     finally { setSaving(false) }
   }
   if (editing) return <BandoForm key={editing === 'new' ? 'new' : editing.id}
-    record={editing === 'new' ? undefined : editing} records={rows} onClose={() => setEditing(null)}
+    record={editing === 'new' ? undefined : editing} records={rows} onClose={() => { setEditing(null); refresh() }}
     onSaved={() => { setEditing(null); setNotice('Bando salvato.'); refresh() }} />
   const needle = query.trim().toLocaleLowerCase('it')
   const matches = rows.filter(r => Boolean(r.deleted_at) === trash && [r.id, r.scheda.titolo, r.scheda.ente].some(s => s.toLocaleLowerCase('it').includes(needle)))

@@ -62,7 +62,7 @@ function Dashboard({ session }: { session: Session }) {
     }
     void load(); return () => { alive = false }
   }, [allowed, articlesTab, page, query, status, category, trash, version])
-  const signOut = async () => { const { error } = await requireSupabase().auth.signOut(); if (error) setError(error.message) }
+  const signOut = async () => { const { error } = await requireSupabase().auth.signOut({ scope: 'local' }); if (error) setError(error.message) }
   return <div className="cms min-h-screen bg-[#f0f4f8]">
     <header className="bg-white border-b px-5 sm:px-10 py-5 flex flex-wrap items-center gap-5 justify-between"><a href="/" className="font-bold text-xl">Campania DIH <span className="font-normal text-sm">/ Redazione</span></a><div className="flex items-center gap-4"><span className="text-xs break-all">{session.user.email}</span><button className="secondary" onClick={signOut} disabled={editing !== undefined} title={editing !== undefined ? 'Chiudi prima l’articolo per uscire' : undefined}>Esci</button></div></header>
     <main className="max-w-[1440px] mx-auto px-5 sm:px-10 py-8">
@@ -74,7 +74,7 @@ function Dashboard({ session }: { session: Session }) {
         <a className={'button '+(eventi ? '' : 'secondary')} href="/admin?sezione=eventi" aria-current={eventi ? 'page' : undefined}>Eventi</a>
         <a className={'button '+(richieste ? '' : 'secondary')} href="/admin?sezione=richieste" aria-current={richieste ? 'page' : undefined}>Richieste di contatto</a>
       </nav>}
-      {allowed && eventi ? <EventsAdmin /> : allowed && richieste ? <CrmRequests /> : allowed && bandi ? <BandiAdmin /> : allowed && editing !== undefined ? <ArticleForm key={editing?.id || 'new'} article={editing} categories={categories} onClose={() => setEditing(undefined)} onSaved={article => { setEditing(undefined); setVersion(v => v + 1); setNotice(`Articolo “${article.title}” salvato.`) }} /> : allowed && <>
+      {allowed && eventi ? <EventsAdmin /> : allowed && richieste ? <CrmRequests /> : allowed && bandi ? <BandiAdmin /> : allowed && editing !== undefined ? <ArticleForm key={editing?.id || 'new'} article={editing} categories={categories} onClose={() => { setEditing(undefined); setVersion(v => v + 1) }} onSaved={article => { setEditing(undefined); setVersion(v => v + 1); setNotice(`Articolo “${article.title}” salvato.`) }} /> : allowed && <>
         <InfosferaLeads />
         <div className="flex justify-between items-center gap-4 mb-6"><div><h1 className="text-3xl">Articoli</h1><p className="mt-2 text-sm">{count} risultati {trash && 'nel cestino'}</p></div><button onClick={() => { setNotice(''); setEditing(null) }}>+ Nuovo articolo</button></div>
         {notice && <p role="status" className="success mb-5">{notice}</p>}
@@ -83,7 +83,7 @@ function Dashboard({ session }: { session: Session }) {
           <label>Stato<select value={status} onChange={e => { setStatus(e.target.value); setPage(1) }}><option value="">Tutti gli stati</option><option value="published">Pubblicati / programmati</option><option value="draft">Bozze</option><option value="private">Privati</option></select></label>
           <label>Categoria<select value={category} onChange={e => { setCategory(e.target.value); setPage(1) }}><option value="">Tutte le categorie</option>{categories.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label><button>Cerca</button>
         </form>
-        <div className="flex gap-3 mb-5"><button className={trash ? 'secondary' : ''} onClick={() => { setTrash(false); setPage(1) }}>Attivi</button><button className={trash ? '' : 'secondary'} onClick={() => { setTrash(true); setPage(1) }}>Cestino</button></div>
+        <div className="flex flex-wrap gap-3 mb-5"><button className={trash ? 'secondary' : ''} onClick={() => { setTrash(false); setPage(1) }}>Attivi</button><button className={trash ? '' : 'secondary'} onClick={() => { setTrash(true); setPage(1) }}>Cestino</button><button className="secondary" disabled={busy} onClick={() => setVersion(v => v + 1)}>Aggiorna elenco</button></div>
         {error && <p role="alert" className="error mb-5">{error}</p>}
         {busy ? <p role="status">Caricamento articoli…</p> : <div className="space-y-3">{articles.map(article => <article key={article.id} className="panel flex flex-col md:flex-row gap-5 justify-between">
           <div className="min-w-0"><h2 className="text-lg">{article.title || '(Senza titolo)'}</h2><p className="text-sm mt-2">{article.status === 'draft' ? 'Bozza' : article.status === 'private' ? 'Privato' : new Date(article.published_at) > new Date() ? 'Programmato' : 'Pubblicato'} · {formatDate(article.published_at, true)}</p><p className="text-xs mt-2">{article.category_slugs.map(slug => categories.find(c => c.slug === slug)?.name || slug).join(' · ')}</p></div>

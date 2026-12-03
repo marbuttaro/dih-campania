@@ -22,6 +22,8 @@ beforeAll(async () => {
   await db.exec(readFileSync(new URL('../supabase/migrations/202610220002_service_permissions.sql', import.meta.url), 'utf8'))
   await db.exec(readFileSync(new URL('../supabase/migrations/202611190001_infosfera.sql', import.meta.url), 'utf8'))
   await db.exec(readFileSync(new URL('../supabase/migrations/202611230001_bandi.sql', import.meta.url), 'utf8'))
+  await db.exec(readFileSync(new URL('../supabase/migrations/202612010001_events_crm.sql', import.meta.url), 'utf8'))
+  await db.exec(readFileSync(new URL('../supabase/migrations/202612030001_event_reports.sql', import.meta.url), 'utf8'))
   await db.query('insert into auth.users values ($1),($2)', [editor, outsider])
   await db.query('insert into cms_editors(user_id) values($1)', [editor])
   await db.exec("insert into categories(slug,name) values ('news','News');")
@@ -147,5 +149,22 @@ describe('catalogo e richieste consulenza', () => {
     await expect(asUser('anon','',() => db.query('select * from bando_consulenze'))).rejects.toThrow()
     expect((await asUser('authenticated',outsider,() => db.query('select * from bando_consulenze'))).rows).toHaveLength(0)
     expect((await asUser('authenticated',editor,() => db.query('select * from bando_consulenze'))).rows).toHaveLength(1)
+  })
+})
+
+describe('Resoconti e concorrenza degli eventi', () => {
+  it('protegge modifiche e cancellazioni anche quando le sessioni usano lo stesso account', async () => {
+    const edit = (sql: string) => asUser('authenticated',editor,()=>db.query(sql))
+    const id = 'test-resoconto'
+    await db.query("insert into calendar_events(id,title,date) values($1,'Laboratorio','2020-06')",[id])
+    const photo = JSON.stringify([{url:'/assets/foto.jpg',caption:'Il gruppo'}])
+    await edit(`update calendar_events set report='Prima versione', photos='${photo}' where id='${id}' and version=1`)
+    expect((await edit(`update calendar_events set report='Obsoleta' where id='${id}' and version=1 returning id`)).rows).toHaveLength(0)
+    expect((await edit(`delete from calendar_events where id='${id}' and version=1 returning id`)).rows).toHaveLength(0)
+    expect((await asUser('anon','',()=>db.query('select report from calendar_events where id=$1',[id]))).rows).toHaveLength(0)
+    await edit(`update calendar_events set published=true where id='${id}' and version=2`)
+    expect((await asUser('anon','',()=>db.query('select report,photos from calendar_events where id=$1',[id]))).rows).toEqual([{report:'Prima versione',photos:JSON.parse(photo)}])
+    await expect(edit(`update calendar_events set photos='[{"url":"non valido","caption":""}]' where id='${id}'`)).rejects.toThrow()
+    expect((await edit(`delete from calendar_events where id='${id}' and version=3 returning id`)).rows).toHaveLength(1)
   })
 })

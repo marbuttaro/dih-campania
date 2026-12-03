@@ -1,13 +1,14 @@
 import { usePublicEvents } from '@/lib/calendar'
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { isMonthOnly, monthShort, parseDate } from '@/pages/eventi/eventsData'
+import { EventAction } from '@/pages/eventi/EventAction'
+import { eventIsPast, isMonthOnly, monthShort, parseDate } from '@/pages/eventi/eventsData'
 
 // Stessi dati della pagina Eventi: in home i 3 più rilevanti (prima i prossimi, poi i più recenti)
 
 
 export function Events() {
-  const {events} = usePublicEvents()
+  const {events,today} = usePublicEvents()
   const ref = useRef<HTMLElement | null>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -46,6 +47,7 @@ export function Events() {
               </div>
               <div className="p-7 flex-1 flex flex-col justify-between">
                 <div className="mb-7">
+                  {eventIsPast(event, today) && <p className="mb-2 text-sm font-semibold text-brand-navy">Evento passato</p>}
                   <h3 className="font-medium text-[19px] sm:text-[22px] text-[#013167] leading-tight">
                     {event.title}
                   </h3>
@@ -56,15 +58,9 @@ export function Events() {
                   )}
                   <p className="mt-3 text-[15px] font-light text-brand-dark-navy leading-snug">{event.description}</p>
                 </div>
-                {event.registration_url && (
-                  <div className="flex justify-end">
-                    <a href={event.registration_url} target="_blank" rel="noopener noreferrer"
-                      className="bg-[#E3EAEC]/50 border border-white/50 text-brand-dark-navy px-8 py-3 rounded-xl font-semibold text-base sm:text-lg shadow-neumorphic inline-block hover:underline"
-                    >
-                      Iscriviti su Eventbrite
-                    </a>
-                  </div>
-                )}
+                <div className="flex justify-end">
+                  <EventAction event={event} today={today} className="bg-[#E3EAEC]/50 border border-white/50 text-brand-dark-navy px-8 py-3 rounded-xl font-semibold text-base sm:text-lg shadow-neumorphic inline-block hover:underline" />
+                </div>
               </div>
             </article>
           ))}
