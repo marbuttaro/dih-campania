@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useContactRequest } from '@/lib/useContactRequest'
 import { useState, useEffect } from 'react'
 import { ArrowLeft } from 'lucide-react'
@@ -74,7 +75,7 @@ export function CybersecurityPage() {
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors mb-6 reveal-element no-underline"
           >
             <ArrowLeft className="size-4" />
-            Torna ai servizi
+            {copy("Torna ai servizi", "Back to services")}
           </a>
 
           {/* 1. Hero Section Content: Two Columns */}
@@ -82,12 +83,12 @@ export function CybersecurityPage() {
             {/* Left Column: Text & Metrics */}
             <div className="flex-[1.1] text-left reveal-element">
               <h1 className="text-[36px] lg:text-[52px] font-light text-brand-dark-navy leading-[1.2] mb-6 tracking-tight">
-                Rafforzare la sicurezza<br />
-                digitale e la resilienza<br />
-                dell'impresa
+                {copy("Rafforzare la sicurezza", "Strengthen your")}<br />
+                {copy("digitale e la resilienza", "digital security")}<br />
+                {copy("dell'impresa", "and business resilience")}
               </h1>
               <p className="text-sm sm:text-base text-brand-dark-navy/85 font-normal leading-relaxed mb-10 max-w-[540px]">
-                Il Campania DIH supporta le imprese nel rafforzamento della sicurezza informatica attraverso Cyber Assessment, formazione e orientamento alla compliance. Un percorso per prevenire le minacce, proteggere dati e sistemi e affrontare con maggiore consapevolezza i rischi della trasformazione digitale.
+                {copy("Il Campania DIH supporta le imprese nel rafforzamento della sicurezza informatica attraverso Cyber Assessment, formazione e orientamento alla compliance. Un percorso per prevenire le minacce, proteggere dati e sistemi e affrontare con maggiore consapevolezza i rischi della trasformazione digitale.", "Campania DIH helps businesses improve cybersecurity through assessments, training and compliance guidance. We help you prevent threats, protect data and systems and understand the risks that come with digital transformation.")}
               </p>
 
               {/* Clean White Metric Card matching mockup */}
@@ -96,8 +97,8 @@ export function CybersecurityPage() {
                   60+
                 </span>
                 <span className="text-sm sm:text-base font-semibold text-brand-dark-navy leading-snug">
-                  Servizi Erogati<br />
-                  dal 2024
+                  {copy("Servizi Erogati", "Services delivered")}<br />
+                  {copy("dal 2024", "since 2024")}
                 </span>
               </div>
             </div>
@@ -107,7 +108,7 @@ export function CybersecurityPage() {
               <div className="relative rounded-[20px] overflow-hidden shadow-box max-w-[420px] w-full aspect-[4/5] bg-brand-dark-navy/10" style={{ padding: 0 }}>
                 <img
                   src="/assets/slider_servizi_2.png"
-                  alt="Cybersicurezza"
+                  alt={copy("Cybersicurezza", "Cybersecurity")}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   className="block"
                 />
@@ -121,39 +122,36 @@ export function CybersecurityPage() {
             {/* Card 1: Conoscere i rischi */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-100">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/rischi.svg" alt="Conoscere i rischi" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/rischi.svg" alt={copy("Conoscere i rischi", "Understanding the risks")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Conoscere<br />i rischi
-              </h3>
+                {copy("Conoscere", "Understanding")}<br />{copy("i rischi", "the risks")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                Cyber attacchi, furti di dati e interruzioni operative possono compromettere continuità e reputazione aziendale. Il Cyber Assessment aiuta l'impresa a riconoscere vulnerabilità e criticità legate a sistemi, processi e organizzazione, individuando le aree che richiedono maggiore attenzione.
+                {copy("Cyber attacchi, furti di dati e interruzioni operative possono compromettere continuità e reputazione aziendale. Il Cyber Assessment aiuta l'impresa a riconoscere vulnerabilità e criticità legate a sistemi, processi e organizzazione, individuando le aree che richiedono maggiore attenzione.", "Cyberattacks, data theft and outages can damage your business’s operations and reputation. A cyber assessment reviews your systems, processes and organisation to identify vulnerabilities and the areas that need attention.")}
               </p>
             </div>
 
             {/* Card 2: Sicurezza e compliance */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-200">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/sicurezza.svg" alt="Sicurezza e compliance" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/sicurezza.svg" alt={copy("Sicurezza e compliance", "Security and compliance")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Sicurezza<br />e compliance
-              </h3>
+                {copy("Sicurezza", "Security")}<br />{copy("e compliance", "and compliance")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                La cybersecurity riguarda anche procedure, competenze e responsabilità interne. Il servizio accompagna le imprese nella comprensione degli adempimenti applicabili e delle principali normative europee, tra cui la Direttiva NIS2, favorendo l'adozione di policy e pratiche coerenti con i requisiti di sicurezza.
+                {copy("La cybersecurity riguarda anche procedure, competenze e responsabilità interne. Il servizio accompagna le imprese nella comprensione degli adempimenti applicabili e delle principali normative europee, tra cui la Direttiva NIS2, favorendo l'adozione di policy e pratiche coerenti con i requisiti di sicurezza.", "Cybersecurity also depends on internal procedures, skills and responsibilities. We help businesses understand applicable requirements and European legislation, including the NIS2 Directive, and develop appropriate policies and practices.")}
               </p>
             </div>
 
             {/* Card 3: Dalla consapevolezza all'azione */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-300">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/azione.svg" alt="Dalla consapevolezza all'azione" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/azione.svg" alt={copy("Dalla consapevolezza all'azione", "From awareness to action")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Dalla consapevolezza<br />all'azione
-              </h3>
+                {copy("Dalla consapevolezza", "From awareness")}<br />{copy("all'azione", "to action")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                L'analisi produce indicazioni operative sulle priorità da affrontare per migliorare la protezione di reti, dati e infrastrutture. A queste attività si affiancano iniziative di formazione, workshop e sensibilizzazione, per diffondere una cultura della sicurezza capace di coinvolgere l'intera organizzazione.
+                {copy("L'analisi produce indicazioni operative sulle priorità da affrontare per migliorare la protezione di reti, dati e infrastrutture. A queste attività si affiancano iniziative di formazione, workshop e sensibilizzazione, per diffondere una cultura della sicurezza capace di coinvolgere l'intera organizzazione.", "The assessment sets priorities for protecting networks, data and infrastructure. Training, workshops and awareness activities help staff across the organisation apply those priorities in practice.")}
               </p>
             </div>
           </div>
@@ -170,10 +168,10 @@ export function CybersecurityPage() {
 
               <div className="relative z-10 text-center mb-8">
                 <h2 className="text-[34px] leading-[1.1] sm:leading-normal font-light mb-2 text-white tracking-tight">
-                  Richiedi il tuo Cyber Assessment
+                  {copy("Richiedi il tuo Cyber Assessment", "Request a cyber assessment")}
                 </h2>
                 <p className="text-sm sm:text-base text-brand-light-blue/80 font-normal">
-                  Compila il form e prenota il tuo appuntamento
+                  {copy("Compila il form e prenota il tuo appuntamento", "Fill in the form to book an appointment")}
                 </p>
               </div>
 
@@ -184,8 +182,8 @@ export function CybersecurityPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-semibold mb-2">Richiesta Inviata!</h3>
-                  <p className="text-brand-light-blue/80">Grazie, ti contatteremo il prima possibile per fissare il tuo Cyber Assessment.</p>
+                  <h3 className="text-2xl font-semibold mb-2">{copy("Richiesta Inviata!", "Request sent!")}</h3>
+                  <p className="text-brand-light-blue/80">{copy("Grazie, ti contatteremo il prima possibile per fissare il tuo Cyber Assessment.", "Thank you, we will contact you as soon as possible to fix your Cyber Assessment.")}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
@@ -251,7 +249,7 @@ export function CybersecurityPage() {
                       type="submit" disabled={sending}
                       className="w-full bg-brand-navy text-white hover:bg-brand-light-blue hover:text-brand-dark-navy transition-all duration-300 font-semibold py-4 rounded-[12px] shadow-[0_4px_15px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 border border-white/10 cursor-pointer"
                     >
-                      Invia Richiesta
+                      {copy("Invia Richiesta", "Send request")}
                     </button>
                   </div>
                 </form>

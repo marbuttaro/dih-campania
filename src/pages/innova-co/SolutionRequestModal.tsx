@@ -1,9 +1,10 @@
+import { copy } from '../../i18n/copy'
 import { useContactRequest } from '@/lib/useContactRequest'
 import { useEffect, useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { TIPOLOGIA_PARTNER_OPTIONS } from './partnerOptions'
+import { TIPOLOGIA_PARTNER_OPTIONS, partnerOptionLabel } from './partnerOptions'
 
 type Step = 1 | 2 | 3
 
@@ -100,11 +101,11 @@ export function Field({
             )}
           >
             <option value="" disabled>
-              Seleziona...
+              {copy("Seleziona...", "Select…")}
             </option>
             {options.map((opt) => (
               <option key={opt} value={opt} className="text-brand-dark-navy">
-                {opt}
+                {partnerOptionLabel(opt)}
               </option>
             ))}
           </select>
@@ -261,12 +262,12 @@ export function SolutionRequestModal({
         >
           <Dialog.Close className="absolute right-6 top-6 sm:right-8 sm:top-8 inline-flex items-center justify-center size-9 rounded-xl bg-brand-ice text-brand-navy/60 hover:text-brand-navy shadow-[-2px_-2px_6px_rgba(255,255,255,0.8),2px_2px_6px_rgba(164,177,188,0.45)] transition-colors">
             <X className="size-4" />
-            <span className="sr-only">Chiudi</span>
+            <span className="sr-only">{copy("Chiudi", "Close")}</span>
           </Dialog.Close>
 
-          <Dialog.Title className="sr-only">Richiesta di supporto della Community Innova.CO</Dialog.Title>
+          <Dialog.Title className="sr-only">{copy("Richiesta di supporto della Community Innova.CO", "Request support from the Innova.CO community")}</Dialog.Title>
           <Dialog.Description className="sr-only">
-            Form in più passaggi per richiedere supporto o una soluzione alla community Innova.CO
+            {copy("Form in più passaggi per richiedere supporto o una soluzione alla community Innova.CO", "A step-by-step form to request support or find a solution through the Innova.CO community")}
           </Dialog.Description>
 
           {submitted ? (
@@ -275,10 +276,10 @@ export function SolutionRequestModal({
                 <Check className="size-8 text-brand-navy" strokeWidth={2.5} />
               </div>
               <h3 className="text-2xl font-semibold text-brand-navy mb-2">
-                Richiesta Inviata!
+                {copy("Richiesta Inviata!", "Request sent!")}
               </h3>
               <p className="text-brand-dark-navy/70">
-                Grazie per la tua richiesta, ti ricontatteremo il prima possibile.
+                {copy("Grazie per la tua richiesta, ti ricontatteremo il prima possibile.", "Thank you for your request. We’ll be in touch as soon as possible.")}
               </p>
             </div>
           ) : (
@@ -286,48 +287,48 @@ export function SolutionRequestModal({
               {step === 1 && (
                 <div>
                   <h2 className="text-3xl sm:text-4xl font-light text-brand-navy text-center mb-10">
-                    Anagrafica
+                    {copy("Anagrafica", "Organisation details")}
                   </h2>
 
                   <div className="space-y-5">
                     <Field
-                      label="Denominazione"
+                      label={copy("Denominazione", "Organisation name")}
                       value={form.denominazione}
                       onChange={(v) => set('denominazione', v)}
                     />
                     <Field
-                      label="Legale Rappresentante"
+                      label={copy("Legale Rappresentante", "Legal representative")}
                       value={form.legaleRappresentante}
                       onChange={(v) => set('legaleRappresentante', v)}
                     />
-                    <Field label="C.F." value={form.cf} onChange={(v) => set('cf', v)} />
+                    <Field label={copy("C.F.", "Tax code")} value={form.cf} onChange={(v) => set('cf', v)} />
 
                     <div className="pt-2">
-                      <h3 className="text-sm font-semibold text-brand-navy mb-4">Sede Legale</h3>
+                      <h3 className="text-sm font-semibold text-brand-navy mb-4">{copy("Sede Legale", "Registered office")}</h3>
                       <div className="space-y-4">
-                        <Field label="Via" value={form.sedeLegaleVia} onChange={(v) => set('sedeLegaleVia', v)} />
+                        <Field label={copy("Via", "Street address")} value={form.sedeLegaleVia} onChange={(v) => set('sedeLegaleVia', v)} />
                         <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr_1fr] gap-4">
-                          <Field label="Città" value={form.sedeLegaleCitta} onChange={(v) => set('sedeLegaleCitta', v)} />
-                          <Field label="Provincia" value={form.sedeLegaleProvincia} onChange={(v) => set('sedeLegaleProvincia', v)} />
-                          <Field label="CAP" value={form.sedeLegaleCap} onChange={(v) => set('sedeLegaleCap', v)} />
+                          <Field label={copy("Città", "Town or city")} value={form.sedeLegaleCitta} onChange={(v) => set('sedeLegaleCitta', v)} />
+                          <Field label={copy("Provincia", "Province")} value={form.sedeLegaleProvincia} onChange={(v) => set('sedeLegaleProvincia', v)} />
+                          <Field label={copy("CAP", "Postcode")} value={form.sedeLegaleCap} onChange={(v) => set('sedeLegaleCap', v)} />
                         </div>
                       </div>
                     </div>
 
                     <div className="pt-2">
-                      <h3 className="text-sm font-semibold text-brand-navy mb-4">Sede Operativa</h3>
+                      <h3 className="text-sm font-semibold text-brand-navy mb-4">{copy("Sede Operativa", "Operating address")}</h3>
                       <div className="space-y-4">
-                        <Field label="Via" value={form.sedeOperativaVia} onChange={(v) => set('sedeOperativaVia', v)} />
+                        <Field label={copy("Via", "Street address")} value={form.sedeOperativaVia} onChange={(v) => set('sedeOperativaVia', v)} />
                         <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr_1fr] gap-4">
-                          <Field label="Città" value={form.sedeOperativaCitta} onChange={(v) => set('sedeOperativaCitta', v)} />
-                          <Field label="Provincia" value={form.sedeOperativaProvincia} onChange={(v) => set('sedeOperativaProvincia', v)} />
-                          <Field label="CAP" value={form.sedeOperativaCap} onChange={(v) => set('sedeOperativaCap', v)} />
+                          <Field label={copy("Città", "Town or city")} value={form.sedeOperativaCitta} onChange={(v) => set('sedeOperativaCitta', v)} />
+                          <Field label={copy("Provincia", "Province")} value={form.sedeOperativaProvincia} onChange={(v) => set('sedeOperativaProvincia', v)} />
+                          <Field label={copy("CAP", "Postcode")} value={form.sedeOperativaCap} onChange={(v) => set('sedeOperativaCap', v)} />
                         </div>
                       </div>
                     </div>
 
                     <Field
-                      label="Tipologia"
+                      label={copy("Tipologia", "Type of funding")}
                       value={form.tipologia}
                       onChange={(v) => set('tipologia', v)}
                       options={TIPOLOGIA_PARTNER_OPTIONS}
@@ -335,13 +336,13 @@ export function SolutionRequestModal({
                     />
 
                     <Field
-                      label="Breve presentazione aziendale"
+                      label={copy("Breve presentazione aziendale", "Brief company profile")}
                       value={form.presentazioneAziendale}
                       onChange={(v) => set('presentazioneAziendale', v)}
                     />
 
                     <Field
-                      label="Sito web"
+                      label={copy("Sito web", "Website")}
                       value={form.sitoWeb}
                       onChange={(v) => set('sitoWeb', v)}
                     />
@@ -349,10 +350,10 @@ export function SolutionRequestModal({
 
                   <div className="flex items-center justify-between mt-12">
                     <NavButton direction="back" onClick={resetAndClose}>
-                      Indietro
+                      {copy("Indietro", "Back")}
                     </NavButton>
                     <NavButton direction="forward" onClick={() => setStep(2)}>
-                      Avanti
+                      {copy("Avanti", "Next")}
                     </NavButton>
                   </div>
                 </div>
@@ -361,30 +362,30 @@ export function SolutionRequestModal({
               {step === 2 && (
                 <div>
                   <h2 className="text-3xl sm:text-4xl font-light text-brand-navy text-center mb-2">
-                    Informazioni Generali
+                    {copy("Informazioni Generali", "General information")}
                   </h2>
                   <p className="text-center text-brand-dark-navy/60 mb-10">
-                    del richiedente e della sua attività
+                    {copy("del richiedente e della sua attività", "about the applicant and its activities")}
                   </p>
 
                   <div className="space-y-5">
                     <Field
-                      label="Breve descrizione dell'esigenza o dell'idea da condividere"
+                      label={copy("Breve descrizione dell'esigenza o dell'idea da condividere", "Briefly describe the need or idea you want to share")}
                       value={form.descrizioneEsigenza}
                       onChange={(v) => set('descrizioneEsigenza', v)}
                     />
                     <Field
-                      label="Tecnologia per cui si richiedono informazioni o per cui si ricercano partner"
+                      label={copy("Tecnologia per cui si richiedono informazioni o per cui si ricercano partner", "Which technology are you seeking information or partners for?")}
                       value={form.tecnologiaRichiesta}
                       onChange={(v) => set('tecnologiaRichiesta', v)}
                     />
                     <Field
-                      label="Attività già svolte e tecnologie in uso"
+                      label={copy("Attività già svolte e tecnologie in uso", "Work already completed and technologies currently in use")}
                       value={form.attivitaSvolte}
                       onChange={(v) => set('attivitaSvolte', v)}
                     />
                     <Field
-                      label="Altre informazioni"
+                      label={copy("Altre informazioni", "Additional information")}
                       value={form.altreInformazioni}
                       onChange={(v) => set('altreInformazioni', v)}
                     />
@@ -392,10 +393,10 @@ export function SolutionRequestModal({
 
                   <div className="flex items-center justify-between mt-12">
                     <NavButton direction="back" onClick={() => setStep(1)}>
-                      Indietro
+                      {copy("Indietro", "Back")}
                     </NavButton>
                     <NavButton direction="forward" onClick={() => setStep(3)}>
-                      Avanti
+                      {copy("Avanti", "Next")}
                     </NavButton>
                   </div>
                 </div>
@@ -404,24 +405,24 @@ export function SolutionRequestModal({
               {step === 3 && (
                 <div>
                   <h2 className="text-3xl sm:text-4xl font-light text-brand-navy text-center mb-2">
-                    Riferimenti
+                    {copy("Riferimenti", "Contact details")}
                   </h2>
-                  <p className="text-center text-brand-dark-navy/60 mb-10">Referente operativo</p>
+                  <p className="text-center text-brand-dark-navy/60 mb-10">{copy("Referente operativo", "Operational contact")}</p>
 
                   <div className="space-y-5">
-                    <Field label="Nome" value={form.nome} onChange={(v) => set('nome', v)} />
-                    <Field label="Cognome" value={form.cognome} onChange={(v) => set('cognome', v)} />
-                    <Field label="Ruolo" value={form.ruolo} onChange={(v) => set('ruolo', v)} />
+                    <Field label={copy("Nome", "First name")} value={form.nome} onChange={(v) => set('nome', v)} />
+                    <Field label={copy("Cognome", "Last name")} value={form.cognome} onChange={(v) => set('cognome', v)} />
+                    <Field label={copy("Ruolo", "Role")} value={form.ruolo} onChange={(v) => set('ruolo', v)} />
                     <Field
-                      label="Numero di Telefono"
+                      label={copy("Numero di Telefono", "Phone number")}
                       value={form.telefono}
                       onChange={(v) => set('telefono', v)}
                       type="tel"
                     />
-                    <Field label="Mail" value={form.email} onChange={(v) => set('email', v)} type="email" />
+                    <Field label={copy("Mail", "Email")} value={form.email} onChange={(v) => set('email', v)} type="email" />
 
                     <div className="pt-2">
-                      <h3 className="text-sm font-semibold text-brand-navy mb-4">Il richiedente è:</h3>
+                      <h3 className="text-sm font-semibold text-brand-navy mb-4">{copy("Il richiedente è:", "The applicant is:")}</h3>
                       <div className="space-y-4">
                         <div className="flex flex-wrap items-center gap-3">
                           <Checkbox
@@ -429,7 +430,7 @@ export function SolutionRequestModal({
                             onChange={() => toggleIscrizione('iscritto')}
                             className="shrink-0"
                           >
-                            iscritto alla Associazione Territoriale di Confindustria – indicare quale
+                            {copy("iscritto alla Associazione Territoriale di Confindustria – indicare quale", "a member of a local Confindustria association (please specify)")}
                           </Checkbox>
                           {form.iscrizioneConfindustria === 'iscritto' && (
                             <Field
@@ -444,7 +445,7 @@ export function SolutionRequestModal({
                           checked={form.iscrizioneConfindustria === 'non_iscritto'}
                           onChange={() => toggleIscrizione('non_iscritto')}
                         >
-                          non iscritto a nessuna Associazione Territoriale di Confindustria
+                          {copy("non iscritto a nessuna Associazione Territoriale di Confindustria", "not a member of a local Confindustria association")}
                         </Checkbox>
                       </div>
                     </div>
@@ -455,31 +456,26 @@ export function SolutionRequestModal({
                         onChange={() => set('consensoDati', !form.consensoDati)}
                         className="italic"
                       >
-                        Dichiaro di essere autorizzato a fornire i dati dell'azienda e i propri
-                        dati di contatto per le finalità connesse alla richiesta di supporto alla
-                        Community.
+                        {copy("Dichiaro di essere autorizzato a fornire i dati dell'azienda e i propri dati di contatto per le finalità connesse alla richiesta di supporto alla Community.", "I confirm that I am authorised to provide the organisation’s details and my contact information for the purpose of this request for community support.")}
                       </Checkbox>
                       <Checkbox
                         checked={form.consensoPrivacy}
                         onChange={() => set('consensoPrivacy', !form.consensoPrivacy)}
                         className="italic"
                       >
-                        Dichiaro di aver letto e compreso l'Informativa sul trattamento dei dati
-                        personali ai sensi del Regolamento (UE) 2016/679 (GDPR) e acconsento al
-                        trattamento dei dati per le finalità connesse alla gestione della
-                        richiesta di supporto alla Community.{' '}
-                        <span className="font-bold not-italic">Visualizza informativa Privacy.</span>
+                        {copy("Dichiaro di aver letto e compreso l'Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR) e acconsento al trattamento dei dati per le finalità connesse alla gestione della richiesta di supporto alla Community.", "I have read and understood the privacy notice under Regulation (EU) 2016/679 (GDPR) and consent to the processing of my data to manage this request for community support.")}{' '}
+                        <span className="font-bold not-italic">{copy("Visualizza informativa Privacy.", "Read the privacy notice.")}</span>
                       </Checkbox>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between mt-12">
                     <NavButton direction="back" onClick={() => setStep(2)}>
-                      Indietro
+                      {copy("Indietro", "Back")}
                     </NavButton>
                     {error && <p role="alert">{error}</p>}
                     <NavButton direction="forward" onClick={handleSubmit} disabled={sending || !canSubmit}>
-                      Invia la tua richiesta
+                      {copy("Invia la tua richiesta", "Submit your request")}
                     </NavButton>
                   </div>
                 </div>

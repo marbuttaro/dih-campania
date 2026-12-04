@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowLeft, ArrowRight, Download, ExternalLink, Lock, Minus, Plus, X } from 'lucide-react'
@@ -44,7 +45,7 @@ function ZoomControls({
         type="button"
         onClick={() => onChange(zoomIndex - 1)}
         disabled={zoomIndex === 0}
-        aria-label="Riduci zoom"
+        aria-label={copy("Riduci zoom", "Zoom out")}
         className={buttonClass}
       >
         <Minus className="size-4" />
@@ -52,7 +53,7 @@ function ZoomControls({
       <button
         type="button"
         onClick={() => onChange(0)}
-        title="Torna alla pagina intera"
+        title={copy("Torna alla pagina intera", "Return to full-page view")}
         className="min-w-14 rounded-full px-2 py-1.5 text-xs font-semibold tabular-nums text-white hover:bg-white/15"
       >
         {Math.round(ZOOM_LEVELS[zoomIndex] * 100)}%
@@ -61,7 +62,7 @@ function ZoomControls({
         type="button"
         onClick={() => onChange(zoomIndex + 1)}
         disabled={zoomIndex === ZOOM_LEVELS.length - 1}
-        aria-label="Aumenta zoom"
+        aria-label={copy("Aumenta zoom", "Zoom in")}
         className={buttonClass}
       >
         <Plus className="size-4" />
@@ -94,10 +95,10 @@ function buildViews(pageCount: number, spreads: boolean, blankPages: number[] = 
 function DownloadPanel({ issue, access, onRead }: { issue: InfosferaIssue; access: MagazineAccess; onRead: () => void }) {
   const button = 'inline-flex items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white no-underline hover:bg-brand-dark-navy'
   return <div className="text-center">
-    <Dialog.Title className="text-2xl sm:text-3xl font-light text-brand-navy">Il numero completo è tuo</Dialog.Title>
-    <Dialog.Description className="mt-3 text-base text-brand-dark-navy/70">Grazie! Puoi sfogliare tutte le pagine di Infosfera {issue.label} oppure scaricare il PDF.</Dialog.Description>
+    <Dialog.Title className="text-2xl sm:text-3xl font-light text-brand-navy">{copy("Il numero completo è tuo", "Your full issue is ready")}</Dialog.Title>
+    <Dialog.Description className="mt-3 text-base text-brand-dark-navy/70">{copy("Grazie! Puoi sfogliare tutte le pagine di Infosfera ", "Thank you! You can now browse every page of Infosfera ")}{issue.label}{copy(" oppure scaricare il PDF.", " or download the PDF.")}</Dialog.Description>
     <div className="mt-8 flex flex-col items-center gap-3">
-      <button type="button" onClick={onRead} className={button}><ExternalLink className="size-4"/> Sfoglia il numero completo</button>
+      <button type="button" onClick={onRead} className={button}><ExternalLink className="size-4"/>{copy(" Sfoglia il numero completo", " Browse the full issue")}</button>
       <MagazineDownload id={issue.id} access={access} className={button}/>
     </div>
   </div>
@@ -120,10 +121,10 @@ function LeadForm({ issue, onUnlocked }: { issue: InfosferaIssue; onUnlocked: (a
     setError('')
     try {
       const result = await requestAccess(issue.id, {name:nome,email,privacy:consensoPrivacy,website})
-      if (!result) throw new Error('Accesso non riuscito. Riprova.')
+      if (!result) throw new Error(copy('Accesso non riuscito. Riprova.', "Couldn’t grant access. Please try again."))
       onUnlocked(result)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Non è stato possibile inviare la richiesta. Riprova tra qualche istante.')
+      setError(err instanceof Error ? err.message : copy('Non è stato possibile inviare la richiesta. Riprova tra qualche istante.', "We couldn’t send your request. Please try again in a moment."))
     } finally {
       setSending(false)
     }
@@ -141,21 +142,21 @@ function LeadForm({ issue, onUnlocked }: { issue: InfosferaIssue; onUnlocked: (a
         <span className="hidden sm:inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-light-blue/20 border border-brand-light-blue/40">
           <Lock className="size-4 text-brand-navy" />
         </span>
-        Continua a leggere Infosfera
+        {copy("Continua a leggere Infosfera", "Continue reading Infosfera")}
       </Dialog.Title>
       <Dialog.Description className="mt-2 mb-5 sm:mb-6 [@media(max-height:700px)]:mb-3 text-center text-[13px] sm:text-sm leading-snug text-brand-dark-navy/70">
-        L’anteprima fino all’editoriale è gratuita. Lascia nome ed email per sfogliare o scaricare il numero completo.
+        {copy("L’anteprima fino all’editoriale è gratuita. Lascia nome ed email per sfogliare o scaricare il numero completo.", "You can preview each issue through the editorial. Enter your name and email address to read or download the full issue.")}
       </Dialog.Description>
 
       <div className="space-y-4 [@media(max-height:700px)]:space-y-3">
-        <Field label="Nome" value={nome} onChange={setNome} />
-        <div aria-hidden="true" className="hidden"><label>Sito web<input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></label></div>
+        <Field label={copy("Nome", "First name")} value={nome} onChange={setNome} />
+        <div aria-hidden="true" className="hidden"><label>{copy("Sito web", "Website")}<input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></label></div>
         <Field label="Email" value={email} onChange={setEmail} type="email" />
         <label className="flex items-start gap-3 text-sm leading-snug cursor-pointer">
           <input type="checkbox" checked={consensoPrivacy} onChange={e=>setConsensoPrivacy(e.target.checked)} className="mt-1 size-5 shrink-0 accent-brand-navy"/>
-          <span>Ho letto l’<a href="https://www.campaniadih.it/privacy-policy-2/" target="_blank" rel="noopener noreferrer" className="font-semibold underline">informativa privacy</a> e richiedo l’accesso alla rivista. Nome ed email sono raccolti per gestire questa richiesta; non viene attivata alcuna iscrizione a newsletter.</span>
+          <span>{copy("Ho letto l’", "I have read the")}<a href="https://www.campaniadih.it/privacy-policy-2/" target="_blank" rel="noopener noreferrer" className="font-semibold underline">{copy("informativa privacy", "privacy notice")}</a>{copy(" e richiedo l’accesso alla rivista. Nome ed email sono raccolti per gestire questa richiesta; non viene attivata alcuna iscrizione a newsletter.", " and request access to the magazine. My name and email address will be used to process this request. This does not subscribe me to a newsletter.")}</span>
         </label>
-        <p className="text-sm text-brand-dark-navy/70">Ti riconosciamo su questo browser per 6 mesi (180 giorni): potrai leggere e scaricare tutti i numeri senza reinserire i dati. Alla scadenza o se cancelli i cookie, ti chiederemo nuovamente nome ed email.</p>
+        <p className="text-sm text-brand-dark-navy/70">{copy("Ti riconosciamo su questo browser per 6 mesi (180 giorni): potrai leggere e scaricare tutti i numeri senza reinserire i dati. Alla scadenza o se cancelli i cookie, ti chiederemo nuovamente nome ed email.", "We’ll remember this browser for 180 days (about six months), so you can read and download any issue without entering your details again. After that, or if you clear your cookies, we’ll ask for your name and email again.")}</p>
       </div>
 
       {error && (
@@ -173,7 +174,7 @@ function LeadForm({ issue, onUnlocked }: { issue: InfosferaIssue; onUnlocked: (a
         )}
       >
         <Download className="size-4" />
-        {sending ? 'Invio in corso…' : 'Accedi al numero completo'}
+        {sending ? copy('Invio in corso…', "Sending…") : copy('Accedi al numero completo', "Access the full issue")}
       </button>
     </form>
   )
@@ -194,7 +195,7 @@ function ArrowButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={direction === 'prev' ? 'Pagina precedente' : 'Pagina successiva'}
+      aria-label={direction === 'prev' ? copy('Pagina precedente', "Previous page") : copy('Pagina successiva', "Next page")}
       className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white border border-white/20 transition-colors hover:bg-white/20 disabled:opacity-25 disabled:cursor-not-allowed"
     >
       <Icon className="size-5" />
@@ -304,12 +305,12 @@ export function InfosferaReader({
   }, [open, go, setZoom, zoomIndex])
 
   const pageLabel = atGate
-    ? 'Fine anteprima'
+    ? copy('Fine anteprima', "End of preview")
     : current.length > 1
-      ? `Pagine ${current[0] + 1}–${current[1] + 1} di ${pages.length}`
-      : `Pagina ${current[0] + 1} di ${pages.length}`
+      ? copy(`Pagine ${current[0] + 1}–${current[1] + 1} di ${pages.length}`, `Pages ${current[0] + 1}–${current[1] + 1} of ${pages.length}`)
+      : copy(`Pagina ${current[0] + 1} di ${pages.length}`, `Page ${current[0] + 1} of ${pages.length}`)
 
-  if (full && access) return <Suspense fallback={<div role="status" className="fixed inset-0 z-50 grid place-items-center bg-brand-dark-navy text-white">Caricamento rivista…</div>}><FullIssueReader issue={issue} access={access} onClose={()=>onOpenChange(false)} onExpired={()=>{setFull(false);setAccess(null);setIndex(gateIndex)}}/></Suspense>
+  if (full && access) return <Suspense fallback={<div role="status" className="fixed inset-0 z-50 grid place-items-center bg-brand-dark-navy text-white">{copy("Caricamento rivista…", "Loading magazine…")}</div>}><FullIssueReader issue={issue} access={access} onClose={()=>onOpenChange(false)} onExpired={()=>{setFull(false);setAccess(null);setIndex(gateIndex)}}/></Suspense>
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -321,12 +322,12 @@ export function InfosferaReader({
         >
           <header className="flex items-center justify-between gap-4 px-4 sm:px-8 py-4">
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-wider text-white/60">Infosfera · Anteprima</p>
+              <p className="text-xs uppercase tracking-wider text-white/60">{copy("Infosfera · Anteprima", "Infosfera · Preview")}</p>
               <p className="truncate text-sm sm:text-base">{issue.label}</p>
             </div>
             <Dialog.Close className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 transition-colors">
               <X className="size-5" />
-              <span className="sr-only">Chiudi</span>
+              <span className="sr-only">{copy("Chiudi", "Close")}</span>
             </Dialog.Close>
           </header>
 
@@ -347,7 +348,7 @@ export function InfosferaReader({
               className="flex-1 min-w-0 h-full flex items-center justify-center">
               {atGate ? (
                 <div className="w-full max-w-[520px] max-h-full overflow-y-auto rounded-[24px] sm:rounded-[36px] bg-brand-surface px-5 py-6 sm:p-10 [@media(max-height:700px)]:py-4 text-brand-dark-navy shadow-[0_30px_60px_rgba(0,0,0,0.35)]">
-                  {checking ? <><Dialog.Title className="sr-only">Accesso Infosfera</Dialog.Title><p role="status">Verifica accesso…</p></> : access ? (
+                  {checking ? <><Dialog.Title className="sr-only">{copy("Accesso Infosfera", "Infosfera access")}</Dialog.Title><p role="status">{copy("Verifica accesso…", "Checking access…")}</p></> : access ? (
                     <DownloadPanel issue={issue} access={access} onRead={()=>setFull(true)} />
                   ) : (
                     <LeadForm issue={issue} onUnlocked={setAccess} />
@@ -356,7 +357,7 @@ export function InfosferaReader({
               ) : (
                 <>
                   <Dialog.Title className="sr-only">
-                    Anteprima Infosfera {issue.label}, {pageLabel.toLowerCase()}
+                    {copy("Anteprima Infosfera ", "Infosfera preview ")}{issue.label}, {pageLabel.toLowerCase()}
                   </Dialog.Title>
                   <div
                     ref={viewportRef}
@@ -386,7 +387,7 @@ export function InfosferaReader({
                           <img
                             key={page}
                             src={pages[page]}
-                            alt={`Pagina ${page + 1}`}
+                            alt={copy(`Pagina ${page + 1}`, `Page ${page + 1}`)}
                             draggable={false}
                             style={{ height: pageHeight, width: Math.floor(pageHeight * PAGE_RATIO) }}
                             className="max-w-none shrink-0 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
@@ -413,8 +414,7 @@ export function InfosferaReader({
                 {pageLabel}
                 {!atGate && index === gateIndex - 1 && (
                   <span className="block sm:inline sm:ml-2 text-white">
-                    <span className="hidden sm:inline">· </span>Vai avanti per sfogliare o scaricare il numero completo
-                  </span>
+                    <span className="hidden sm:inline">· </span>{copy("Vai avanti per sfogliare o scaricare il numero completo", "Continue to browse or download the full issue")}</span>
                 )}
               </p>
             </div>

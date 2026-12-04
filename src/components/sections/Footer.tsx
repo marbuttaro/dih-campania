@@ -1,17 +1,18 @@
+import { copy } from '../../i18n/copy'
 const NAV_COLUMNS = [
   {
-    title: 'Navigazione',
+    title: copy('Navigazione', "Navigation"),
     links: [
-      { href: '#servizi', label: 'Servizi' },
-      { href: '#progetti', label: 'Progetti' },
-      { href: '/eventi', label: 'Eventi' },
-      { href: '/bandi', label: 'Bandi' },
-      { href: '/news', label: 'News e archivio' },
-      { href: '/chi-siamo', label: 'Chi Siamo' },
+      { href: '#servizi', label: copy('Servizi', "Services") },
+      { href: '#progetti', label: copy('Progetti', "Projects") },
+      { href: '/eventi', label: copy('Eventi', "Events") },
+      { href: '/bandi', label: copy('Bandi', "Funding calls") },
+      { href: '/news', label: copy('News e archivio', "News and archive") },
+      { href: '/chi-siamo', label: copy('Chi Siamo', "About us") },
     ],
   },
   {
-    title: 'Risorse',
+    title: copy('Risorse', "Resources"),
     links: [
       { href: '#', label: 'Newsletter' },
       { href: '#', label: 'Infosfera' },
@@ -19,11 +20,11 @@ const NAV_COLUMNS = [
     ],
   },
   {
-    title: 'Contatti',
+    title: copy('Contatti', "Contact"),
     links: [
-      { href: '/contatti', label: 'Contattaci' },
+      { href: '/contatti', label: copy('Contattaci', "Contact us") },
       { href: '#', label: 'DIH Campania' },
-      { href: '/trasparenza', label: 'Trasparenza' },
+      { href: '/trasparenza', label: copy('Trasparenza', "Transparency") },
     ],
   },
 ]
@@ -70,7 +71,7 @@ export function Footer() {
             <p className="text-white/60 text-sm mb-4 leading-relaxed">
               Campania Digital Innovation Hub
               <br />
-              Rete Confindustria
+              {copy("Rete Confindustria", "Confindustria network")}
             </p>
             <address className="not-italic text-white/60 text-sm mb-4 leading-relaxed">
               Piazza dei Martiri, 58
@@ -78,7 +79,7 @@ export function Footer() {
               80121 Napoli
             </address>
             <p className="text-brand-light-blue text-sm mb-2">info@campaniadih.it</p>
-            <p className="text-white/40 text-xs">P.IVA 08145861215 - SDI</p>
+            <p className="text-white/40 text-xs">{copy("P.IVA 08145861215 - SDI", "VAT no. 08145861215 – SDI")}</p>
           </div>
 
           {NAV_COLUMNS.map((column) => (
@@ -100,7 +101,7 @@ export function Footer() {
           ))}
 
           <div>
-            <h4 className="text-white text-[15px] font-semibold mb-5">Seguici sui social:</h4>
+            <h4 className="text-white text-[15px] font-semibold mb-5">{copy("Seguici sui social:", "Follow us on social media:")}</h4>
             <ul className="flex flex-wrap items-center gap-4 list-none p-0 m-0">
               {SOCIAL_LINKS.map((social) => (
                 <li key={social.label}>
@@ -108,7 +109,7 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Campania DIH su ${social.label}`}
+                    aria-label={copy(`Campania DIH su ${social.label}`, `Campania DIH on ${social.label}`)}
                     className="block text-[#8EBEF7] hover:text-white transition-colors"
                   >
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-8">
@@ -123,8 +124,7 @@ export function Footer() {
 
         <div className="border-t border-white/10 pt-7 text-center">
           <p className="text-white/40 text-sm">
-            &copy; {new Date().getFullYear()} Campania DIH. Tutti i diritti riservati.
-          </p>
+            &copy; {new Date().getFullYear()}{copy(" Campania DIH. Tutti i diritti riservati.", " Campania DIH. All rights reserved.")}</p>
         </div>
       </div>
     </footer>

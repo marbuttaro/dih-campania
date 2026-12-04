@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useRef, useState, type TouchEvent } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -8,54 +9,54 @@ import { cn } from '@/lib/utils'
 const SERVICES = [
   {
     id: '01',
-    title: 'Trasformazione Digitale',
-    desc: "Supporto alle imprese nei percorsi di trasformazione digitale end-to-end, dalla valutazione della maturità digitale alla definizione di roadmap tecnologiche, favorendo l'adozione di soluzioni innovative e sostenibili lungo l'intera catena del valore.",
+    title: copy('Trasformazione Digitale', "Digital transformation"),
+    desc: copy("Supporto alle imprese nei percorsi di trasformazione digitale end-to-end, dalla valutazione della maturità digitale alla definizione di roadmap tecnologiche, favorendo l'adozione di soluzioni innovative e sostenibili lungo l'intera catena del valore.", "We support businesses throughout their digital transformation, from assessing digital maturity to creating a technology roadmap and introducing sustainable innovations across the value chain."),
     image: '/assets/slider_servizi_1.png',
     link: '/trasformazione-digitale',
     areas: [
-      'Strategia e consulenza',
-      'Accesso ai finanziamenti',
-      'Assessment maturità digitale',
+      copy('Strategia e consulenza', "Strategy and advice"),
+      copy('Accesso ai finanziamenti', "Access to funding"),
+      copy('Assessment maturità digitale', "Digital maturity assessment"),
       'Open innovation',
     ],
   },
   {
     id: '02',
     title: 'Cybersecurity',
-    desc: "Supporto alle imprese nel rafforzamento della sicurezza informatica e della resilienza digitale, attraverso la valutazione dei rischi cyber, l'analisi della maturità in ambito cybersecurity e la definizione di azioni di remediation in linea con i principali standard e requisiti normativi.",
+    desc: copy("Supporto alle imprese nel rafforzamento della sicurezza informatica e della resilienza digitale, attraverso la valutazione dei rischi cyber, l'analisi della maturità in ambito cybersecurity e la definizione di azioni di remediation in linea con i principali standard e requisiti normativi.", "We help businesses assess cyber risks, understand their cybersecurity maturity and plan improvements in line with relevant standards and regulatory requirements."),
     image: '/assets/slider_servizi_2.png',
     link: '/cybersecurity',
     areas: [
-      'Formazione cybersecurity',
-      'Assessment sicurezza',
-      'Compliance normativa',
-      'Awareness digitale',
+      copy('Formazione cybersecurity', "Cybersecurity training"),
+      copy('Assessment sicurezza', "Security assessment"),
+      copy('Compliance normativa', "Regulatory compliance"),
+      copy('Awareness digitale', "Digital awareness"),
     ],
   },
   {
     id: '03',
-    title: 'Intelligenza Artificiale',
-    desc: "Supporto alle imprese nell'adozione consapevole dell'Intelligenza Artificiale, valutando il livello di data readiness, individuando i casi d'uso a maggiore valore e supportando l'integrazione delle soluzioni AI nei processi aziendali per incrementare efficienza e competitività.",
+    title: copy('Intelligenza Artificiale', "Artificial intelligence"),
+    desc: copy("Supporto alle imprese nell'adozione consapevole dell'Intelligenza Artificiale, valutando il livello di data readiness, individuando i casi d'uso a maggiore valore e supportando l'integrazione delle soluzioni AI nei processi aziendali per incrementare efficienza e competitività.", "We help businesses assess data readiness, identify high-value use cases and integrate AI into everyday processes to improve efficiency and competitiveness."),
     image: '/assets/slider_servizi_3.png',
     link: '/intelligenza-artificiale',
     areas: [
-      "Formazione sull'IA",
-      'Progetti applicativi',
-      'Etica e regolamentazione',
-      'Innovazione collaborativa',
+      copy("Formazione sull'IA", "AI training"),
+      copy('Progetti applicativi', "Applied projects"),
+      copy('Etica e regolamentazione', "Ethics and regulation"),
+      copy('Innovazione collaborativa', "Collaborative innovation"),
     ],
   },
   {
     id: '04',
-    title: "Credito d'imposta",
-    desc: "Il Campania DIH, iscritto all'Albo MIMIT dei certificatori, offre servizi di certificazione dei crediti d'imposta per attività di ricerca e sviluppo e innovazione tecnologica, supportando le imprese nell'accesso agli incentivi previsti dalla normativa vigente.",
+    title: copy("Credito d'imposta", "Tax credits"),
+    desc: copy("Il Campania DIH, iscritto all'Albo MIMIT dei certificatori, offre servizi di certificazione dei crediti d'imposta per attività di ricerca e sviluppo e innovazione tecnologica, supportando le imprese nell'accesso agli incentivi previsti dalla normativa vigente.", "Campania DIH offers certification services for tax credits relating to research, development and technological innovation, helping businesses access incentives under current legislation."),
     image: '/assets/slider_servizi_credito.jpg',
     link: '/credito-d-imposta',
     areas: [
-      'Certificazione dei crediti',
-      'Ricerca e sviluppo',
-      'Incentivi e agevolazioni',
-      'Innovazione tecnologica',
+      copy('Certificazione dei crediti', "Tax credit certification"),
+      copy('Ricerca e sviluppo', "Research and development"),
+      copy('Incentivi e agevolazioni', "Incentives and relief"),
+      copy('Innovazione tecnologica', "Technological innovation"),
     ],
   },
   // ESG temporaneamente nascosto: servizio non ancora attivo
@@ -123,14 +124,14 @@ export function Services() {
           className="text-[34px] lg:text-[44px] text-white font-light mb-12 sm:mb-5 text-center sm:text-left"
           style={{ y: yTitle }}
         >
-          I nostri servizi
+          {copy("I nostri servizi", "Our services")}
         </motion.h2>
 
         <div className="sm:hidden mb-10 flex items-center justify-center gap-4">
           <button
             type="button"
             onClick={goToPrev}
-            aria-label="Servizio precedente"
+            aria-label={copy("Servizio precedente", "Previous service")}
             className="flex size-10 items-center justify-center shrink-0 text-brand-light-blue"
           >
             <ChevronLeft className="size-8" strokeWidth={1.5} />
@@ -141,7 +142,7 @@ export function Services() {
           <button
             type="button"
             onClick={goToNext}
-            aria-label="Servizio successivo"
+            aria-label={copy("Servizio successivo", "Next service")}
             className="flex size-10 items-center justify-center shrink-0 text-brand-light-blue"
           >
             <ChevronRight className="size-8" strokeWidth={1.5} />
@@ -208,7 +209,7 @@ export function Services() {
                     href={active.link}
                     className="mt-auto self-center sm:self-start px-5 py-2.5 rounded-[12px] text-base bg-white/[0.09] border border-white/40 backdrop-blur-md text-white font-semibold shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-brand-light-blue hover:text-brand-dark-navy hover:-translate-y-0.5 inline-block text-center"
                   >
-                    Scopri di più
+                    {copy("Scopri di più", "Find out more")}
                   </a>
                 )}
               </div>
@@ -224,7 +225,7 @@ export function Services() {
             <div className="absolute inset-0 bg-gradient-to-bl from-black/50 via-black/10 to-transparent pointer-events-none" />
             <div className="absolute top-[9%] right-[5%] w-[62%] sm:top-auto sm:w-auto sm:right-6 sm:bottom-6 bg-black/40 backdrop-blur-md border border-white/20 rounded-[20px] p-3 sm:p-6 text-white sm:max-w-[480px]">
               <h4 className="text-xs sm:text-lg font-semibold mb-2 sm:mb-3 text-brand-grey-blue">
-                Aree principali:
+                {copy("Aree principali:", "Main areas:")}
               </h4>
               <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2.5">
                 {active.areas.map((area) => (

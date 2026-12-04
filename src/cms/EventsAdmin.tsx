@@ -1,3 +1,6 @@
+import { TranslationPanel } from './TranslationPanel'
+import { EventEnglishFields } from './EnglishFields'
+import type { EventEnglish } from '../lib/translations'
 import { eventIsPast, sortEvents } from '../pages/eventi/eventsData'
 import { useEffect, useState, type FormEvent } from 'react'
 import { deleteEvent, listEvents, saveEvent, useRomeDate, type CalendarEvent, type EventInput } from '../lib/calendar'
@@ -37,7 +40,11 @@ export function EventsAdmin() {
   }
   function edit(row?: CalendarEvent) {
     setOriginal(row); setDirty(false); setNotice(''); setError(''); setImportId('')
-    setForm(row ? {title:row.title,description:row.description,date:row.date,time:row.time,location:row.location,image:row.image,registration_url:row.registration_url,report:row.report,photos:row.photos,published:row.published} : {...empty})
+    setForm(row ? {title:row.title,description:row.description,date:row.date,time:row.time,location:row.location,image:row.image,registration_url:row.registration_url,report:row.report,photos:row.photos,published:row.published,en:row.en} : {...empty})
+  }
+  function updateEnglish(en: EventEnglish) {
+    setForm(current => current && ({...current, en}))
+    setDirty(true)
   }
   async function save(e: FormEvent) {
     e.preventDefault()
@@ -110,6 +117,11 @@ export function EventsAdmin() {
           }}>Rimuovi</button>
         </div>)}
       </section>
+      <TranslationPanel<EventEnglish> kind="calendar_events" source={() => ({
+        title: form.title, description: form.description, location: form.location, report: form.report, photos: form.photos,
+      })} onChange={updateEnglish} onBusyChange={setBusy} disabled={busy || uploading}>
+        <EventEnglishFields value={form.en || {}} onChange={updateEnglish} photos={form.photos} />
+      </TranslationPanel>
       <label><input type="checkbox" checked={form.published} onChange={e=>field('published',e.target.checked)}/>Pubblica sul sito</label>
       <div className="flex gap-3"><button>Salva evento</button><button type="button" className="secondary" onClick={close}>Annulla</button></div>
     </fieldset></form> : <>{loading ? <p role="status">Caricamento…</p> : rows.length === 0 && !error && <p>Nessun evento.</p>}

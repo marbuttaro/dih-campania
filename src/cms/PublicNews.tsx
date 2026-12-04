@@ -1,3 +1,4 @@
+import { copy } from '../i18n/copy'
 import { useEffect, useState } from 'react'
 import { Navbar } from '../components/sections/Navbar'
 import { Footer } from '../components/sections/Footer'
@@ -30,7 +31,7 @@ function Card({ article, categories }: { article: Article; categories: Category[
         <p className="max-sm:hidden mt-3 text-[15px] font-light text-brand-dark-navy leading-snug line-clamp-3">{plainText(article.excerpt || article.content_html).slice(0, 180)}</p>
       </div>
       <div className="flex justify-end">
-        <a href={url} className="bg-brand-ice/50 border border-white/50 text-brand-dark-navy px-6 py-2 sm:px-8 sm:py-3 rounded-xl font-semibold text-[15px] sm:text-lg shadow-neumorphic inline-block no-underline transition-colors duration-300 hover:bg-[#E3EAEC]" aria-label={`Leggi: ${articleTitle(article)}`}>Leggi</a>
+        <a href={url} className="bg-brand-ice/50 border border-white/50 text-brand-dark-navy px-6 py-2 sm:px-8 sm:py-3 rounded-xl font-semibold text-[15px] sm:text-lg shadow-neumorphic inline-block no-underline transition-colors duration-300 hover:bg-[#E3EAEC]" aria-label={copy(`Leggi: ${articleTitle(article)}`, `Read ${articleTitle(article)}`)}>{copy("Leggi", "Read")}</a>
       </div>
     </div>
   </article>
@@ -65,33 +66,33 @@ export default function PublicNews({ slug }: { slug?: string }) {
         if (!alive) return
         setCategories(cats); setArticles(result.articles); setCount(result.count); setArticle(current); setFeatured(latest?.articles ?? [])
         setYears((archive.data as { year: number }[]).map(v => v.year))
-        document.title = current ? `${articleTitle(current)} — Campania DIH` : slug ? 'Articolo non trovato — Campania DIH' : 'News e archivio — Campania DIH'
+        document.title = current ? `${articleTitle(current)} — Campania DIH` : slug ? copy('Articolo non trovato — Campania DIH', "Article not found — Campania DIH") : copy('News e archivio — Campania DIH', "News and archive — Campania DIH")
         const description = document.querySelector('meta[name="description"]')
         if (description && current) description.setAttribute('content', current.seo_description || plainText(current.excerpt || current.content_html).slice(0, 160))
-      } catch { if (alive) setError('Non è stato possibile caricare l’archivio. Riprova tra poco.') }
+      } catch { if (alive) setError(copy('Non è stato possibile caricare l’archivio. Riprova tra poco.', "We couldn’t load the archive. Please try again shortly.")) }
       finally { if (alive) setLoading(false) }
     }
     void load(); return () => { alive = false }
   }, [slug, page, search, category, year, archiveOffset])
   const pageUrl = (value: number) => { const p = new URLSearchParams(params); p.set('pagina', String(value)); return `/news?${p}` }
   return <><Navbar /><main className="cms flex-grow bg-brand-surface pt-36 sm:pt-40 pb-24"><div className="container-page">
-    <a href={slug ? '/news' : '/'} className="text-sm underline">← {slug ? 'Tutte le news' : 'Home'}</a>
-    {loading ? <p role="status" className="panel mt-8">Caricamento…</p> : error ? <div role="alert" className="panel mt-8"><p>{error}</p><button className="mt-4" onClick={() => window.location.reload()}>Riprova</button></div> : slug ? article ? <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-12 mt-8">
+    <a href={slug ? '/news' : '/'} className="text-sm underline">← {slug ? copy('Tutte le news', "All news") : 'Home'}</a>
+    {loading ? <p role="status" className="panel mt-8">{copy("Caricamento…", "Loading…")}</p> : error ? <div role="alert" className="panel mt-8"><p>{error}</p><button className="mt-4" onClick={() => window.location.reload()}>{copy("Riprova", "Try again")}</button></div> : slug ? article ? <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-12 mt-8">
       <article>
         <header><div className="flex flex-wrap gap-2 mb-4">{article.category_slugs.map(s => <a key={s} href={`/news?categoria=${encodeURIComponent(s)}`} className="bg-brand-ice px-3 py-1 rounded-full text-xs">{categories.find(c => c.slug === s)?.name || s}</a>)}</div><h1 className="text-3xl sm:text-4xl lg:text-[46px] leading-[1.2] font-light text-brand-navy">{articleTitle(article)}</h1><p className="mt-5 text-sm"><time dateTime={article.published_at}>{formatDate(article.published_at)}</time>{article.author_name && ` · ${article.author_name}`}</p></header>
-        {(article.status !== 'published' || new Date(article.published_at) > new Date()) && <p className="success my-5">Anteprima riservata alla redazione — questo articolo non è ancora pubblico.</p>}
+        {(article.status !== 'published' || new Date(article.published_at) > new Date()) && <p className="success my-5">{copy("Anteprima riservata alla redazione — questo articolo non è ancora pubblico.", "Editorial preview — this article has not yet been published.")}</p>}
         {article.featured_image && <img src={article.featured_image} alt={article.featured_image_alt} className="w-full max-h-[560px] object-contain rounded-2xl my-9" />}
-        {article.event_at && <p className="panel my-6">Evento: {formatDate(article.event_at, true)}{article.event_location && ` · ${article.event_location}`}</p>}
+        {article.event_at && <p className="panel my-6">{copy("Evento: ", "Event: ")}{formatDate(article.event_at, true)}{article.event_location && ` · ${article.event_location}`}</p>}
         <div className="article-content mt-8" dangerouslySetInnerHTML={{ __html: safeHtml(article.content_html) }} />
-        {article.tags.length > 0 && <p className="text-sm mt-8">Tag: {article.tags.filter(Boolean).join(', ')}</p>}
+        {article.tags.length > 0 && <p className="text-sm mt-8">{copy("Tag: ", "Tags: ")}{article.tags.filter(Boolean).join(', ')}</p>}
       </article>
-      <aside><div className="panel"><h2 className="text-2xl mb-6">Altre news</h2>{articles.filter(a => a.id !== article.id).slice(0, 3).map(a => <div key={a.id} className="border-t py-5"><a className="font-medium hover:underline" href={articleUrl(a.slug)}>{articleTitle(a)}</a><p className="text-xs mt-3">{formatDate(a.published_at)}</p></div>)}</div><div className="mt-8"><h2 className="mb-4">Archivio</h2>{years.map(y => <a className="block border-t py-4 text-xl" href={`/news?anno=${y}`} key={y}>{y} ↗</a>)}<a href="/news" className="button mt-5">Archivio completo</a></div></aside>
-    </div> : <div className="panel my-10"><h1 className="text-3xl">Articolo non trovato</h1><p className="mt-4">L’indirizzo potrebbe essere cambiato oppure il contenuto non è pubblico.</p><a href="/news" className="button mt-6">Cerca nell’archivio</a></div> : <>
-      {featured.length > 0 && <section aria-labelledby="news-evidenza" className="mb-16"><h1 id="news-evidenza" className="text-4xl sm:text-5xl font-light my-9">News in evidenza</h1><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">{featured.map(a => <Card article={a} categories={categories} key={a.id} />)}</div></section>}
-      <header className="my-9"><h2 className="text-4xl sm:text-5xl font-light">Dal nostro archivio</h2><p className="mt-4 text-lg">Tutte le notizie, bandi, eventi e opportunità per le imprese.</p></header>
-      <form action="/news" className="panel grid sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] gap-4 items-end mb-9"><label>Cerca<input type="search" name="q" defaultValue={search} placeholder="Parole chiave" /></label><label>Categoria<select name="categoria" defaultValue={category}><option value="">Tutte le categorie</option>{categories.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label><label>Anno<select name="anno" defaultValue={year}><option value="">Tutti gli anni</option>{years.map(y => <option key={y} value={y}>{y}</option>)}</select></label><button>Cerca</button></form>
-      <p className="text-sm mb-5">{count} articoli trovati</p><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">{articles.map(a => <Card article={a} categories={categories} key={a.id} />)}</div>{!count && <p className="panel">Nessun articolo corrisponde ai filtri. <a href="/news" className="underline">Mostra tutto l’archivio</a>.</p>}
-      <nav aria-label="Pagine archivio" className="flex justify-center items-center gap-5 mt-10">{page > 1 && <a className="button" href={pageUrl(page - 1)}>Precedente</a>}<span>Pagina {page} di {Math.max(1, Math.ceil(count / PAGE_SIZE))}</span>{page * PAGE_SIZE < count && <a className="button" href={pageUrl(page + 1)}>Successiva</a>}</nav>
+      <aside><div className="panel"><h2 className="text-2xl mb-6">{copy("Altre news", "More news")}</h2>{articles.filter(a => a.id !== article.id).slice(0, 3).map(a => <div key={a.id} className="border-t py-5"><a className="font-medium hover:underline" href={articleUrl(a.slug)}>{articleTitle(a)}</a><p className="text-xs mt-3">{formatDate(a.published_at)}</p></div>)}</div><div className="mt-8"><h2 className="mb-4">{copy("Archivio", "Archive")}</h2>{years.map(y => <a className="block border-t py-4 text-xl" href={`/news?anno=${y}`} key={y}>{y} ↗</a>)}<a href="/news" className="button mt-5">{copy("Archivio completo", "Full archive")}</a></div></aside>
+    </div> : <div className="panel my-10"><h1 className="text-3xl">{copy("Articolo non trovato", "Article not found")}</h1><p className="mt-4">{copy("L’indirizzo potrebbe essere cambiato oppure il contenuto non è pubblico.", "The address may have changed, or this content may be unpublished.")}</p><a href="/news" className="button mt-6">{copy("Cerca nell’archivio", "Search the archive")}</a></div> : <>
+      {featured.length > 0 && <section aria-labelledby="news-evidenza" className="mb-16"><h1 id="news-evidenza" className="text-4xl sm:text-5xl font-light my-9">{copy("News in evidenza", "Featured news")}</h1><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">{featured.map(a => <Card article={a} categories={categories} key={a.id} />)}</div></section>}
+      <header className="my-9"><h2 className="text-4xl sm:text-5xl font-light">{copy("Dal nostro archivio", "From our archive")}</h2><p className="mt-4 text-lg">{copy("Tutte le notizie, bandi, eventi e opportunità per le imprese.", "News, funding calls, events and opportunities for businesses.")}</p></header>
+      <form action="/news" className="panel grid sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] gap-4 items-end mb-9"><label>{copy("Cerca", "Search")}<input type="search" name="q" defaultValue={search} placeholder={copy("Parole chiave", "Keywords")} /></label><label>{copy("Categoria", "Category")}<select name="categoria" defaultValue={category}><option value="">{copy("Tutte le categorie", "All categories")}</option>{categories.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label><label>{copy("Anno", "Year")}<select name="anno" defaultValue={year}><option value="">{copy("Tutti gli anni", "All years")}</option>{years.map(y => <option key={y} value={y}>{y}</option>)}</select></label><button>{copy("Cerca", "Search")}</button></form>
+      <p className="text-sm mb-5">{count}{copy(" articoli trovati", " articles found")}</p><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">{articles.map(a => <Card article={a} categories={categories} key={a.id} />)}</div>{!count && <p className="panel">{copy("Nessun articolo corrisponde ai filtri. ", "No articles match your filters. ")}<a href="/news" className="underline">{copy("Mostra tutto l’archivio", "Show all articles")}</a>.</p>}
+      <nav aria-label={copy("Pagine archivio", "Archive pages")} className="flex justify-center items-center gap-5 mt-10">{page > 1 && <a className="button" href={pageUrl(page - 1)}>{copy("Precedente", "Previous")}</a>}<span>{copy("Pagina ", "Page ")}{page}{copy(" di ", " of ")}{Math.max(1, Math.ceil(count / PAGE_SIZE))}</span>{page * PAGE_SIZE < count && <a className="button" href={pageUrl(page + 1)}>{copy("Successiva", "Next")}</a>}</nav>
     </>}
   </div></main><Footer /></>
 }

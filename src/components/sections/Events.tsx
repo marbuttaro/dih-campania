@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { usePublicEvents } from '@/lib/calendar'
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
@@ -23,7 +24,7 @@ export function Events() {
           className="text-[34px] lg:text-[44px] text-brand-navy font-light mb-16 lg:mb-12"
           style={{ y }}
         >
-          Appuntamenti
+          {copy("Appuntamenti", "Upcoming events")}
         </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -47,13 +48,13 @@ export function Events() {
               </div>
               <div className="p-7 flex-1 flex flex-col justify-between">
                 <div className="mb-7">
-                  {eventIsPast(event, today) && <p className="mb-2 text-sm font-semibold text-brand-navy">Evento passato</p>}
+                  {eventIsPast(event, today) && <p className="mb-2 text-sm font-semibold text-brand-navy">{copy("Evento passato", "Past event")}</p>}
                   <h3 className="font-medium text-[19px] sm:text-[22px] text-[#013167] leading-tight">
                     {event.title}
                   </h3>
                   {(event.location || event.time) && (
                     <p className="mt-2 text-sm font-medium text-[#013167]/80">
-                      {[event.location, event.time && `ore ${event.time}`].filter(Boolean).join(' | ')}
+                      {[event.location, event.time && copy(`ore ${event.time}`, `at ${event.time}`)].filter(Boolean).join(' | ')}
                     </p>
                   )}
                   <p className="mt-3 text-[15px] font-light text-brand-dark-navy leading-snug">{event.description}</p>
@@ -71,7 +72,7 @@ export function Events() {
             href="/eventi"
             className="bg-brand-navy text-white px-10 py-3.5 rounded-lg font-semibold transition-all duration-300 hover:bg-brand-dark-navy hover:-translate-y-0.5 no-underline"
           >
-            Vedi tutti
+            {copy("Vedi tutti", "View all")}
           </a>
         </div>
       </div>

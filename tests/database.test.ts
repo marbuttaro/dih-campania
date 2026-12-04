@@ -24,6 +24,15 @@ beforeAll(async () => {
   await db.exec(readFileSync(new URL('../supabase/migrations/202611230001_bandi.sql', import.meta.url), 'utf8'))
   await db.exec(readFileSync(new URL('../supabase/migrations/202612010001_events_crm.sql', import.meta.url), 'utf8'))
   await db.exec(readFileSync(new URL('../supabase/migrations/202612030001_event_reports.sql', import.meta.url), 'utf8'))
+  // The hosted Vault extension is represented by its storage API for the permission tests.
+  await db.exec(`create schema vault;
+    create table vault.secrets(id uuid default gen_random_uuid() primary key, name text unique, secret text);
+    create view vault.decrypted_secrets as select id,name,secret as decrypted_secret from vault.secrets;
+    create function vault.create_secret(text,text) returns uuid language sql as $$insert into vault.secrets(secret,name) values($1,$2) returning id$$;
+    create function vault.update_secret(uuid,text) returns void language sql as $$update vault.secrets set secret=$2 where id=$1$$;`)
+  for (const file of ['202612040001_translations.sql','202612040002_remove_router_key.sql']) {
+    await db.exec(readFileSync(new URL('../supabase/migrations/' + file, import.meta.url), 'utf8'))
+  }
   await db.query('insert into auth.users values ($1),($2)', [editor, outsider])
   await db.query('insert into cms_editors(user_id) values($1)', [editor])
   await db.exec("insert into categories(slug,name) values ('news','News');")
@@ -166,5 +175,29 @@ describe('Resoconti e concorrenza degli eventi', () => {
     expect((await asUser('anon','',()=>db.query('select report,photos from calendar_events where id=$1',[id]))).rows).toEqual([{report:'Prima versione',photos:JSON.parse(photo)}])
     await expect(edit(`update calendar_events set photos='[{"url":"non valido","caption":""}]' where id='${id}'`)).rejects.toThrow()
     expect((await edit(`delete from calendar_events where id='${id}' and version=3 returning id`)).rows).toHaveLength(1)
+  })
+})
+
+describe('English editorial data and server-only AI configuration', () => {
+  it('indexes English copy while preserving editorial visibility', async () => {
+    await asUser('authenticated', editor, () => db.exec(`update articles set en='{"title":"Funding opportunities"}' where slug in ('public','draft')`))
+    const { rows } = await asUser('anon','', () => db.query("select slug from articles where search_document_en @@ websearch_to_tsquery('english','opportunity')"))
+    expect(rows).toEqual([{slug:'public'}])
+  })
+  it('limits Vault key read, rotation and removal to the server role', async () => {
+    for (const role of ['anon','authenticated'] as const) {
+      for (const sql of ['select campania_openrouter_key()', "select campania_set_openrouter_key(repeat('x',30))", 'select campania_remove_openrouter_key()']) {
+        await expect(asUser(role,editor,() => db.exec(sql))).rejects.toThrow('permission denied')
+      }
+    }
+    await db.exec('set role service_role')
+    try {
+      for (const key of ['a','b']) {
+        await db.query('select campania_set_openrouter_key($1)',[key.repeat(35)])
+        expect((await db.query('select campania_openrouter_key() as key')).rows).toEqual([{key:key.repeat(35)}])
+      }
+      await db.exec('select campania_remove_openrouter_key()')
+      expect((await db.query('select campania_openrouter_key() as key')).rows).toEqual([{key:null}])
+    } finally { await db.exec('reset role') }
   })
 })

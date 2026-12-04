@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import type { EventItem } from './eventsData'
 
 /** Appuntamento a cui il Campania DIH partecipa ma che è organizzato da un altro ente */
@@ -26,21 +27,21 @@ export const NETWORK_EVENTS_ESEMPIO: NetworkEventItem[] = [
     id: 'esempio-1',
     date: '2026-12-10',
     time: '09:30',
-    title: 'Titolo dell’evento di esempio',
-    description: 'Breve descrizione dell’appuntamento e del ruolo del Campania DIH.',
-    location: 'Napoli',
+    title: copy('Titolo dell’evento di esempio', "Title of the example event"),
+    description: copy('Breve descrizione dell’appuntamento e del ruolo del Campania DIH.', "Short description of the appointment and role of Campania DIH."),
+    location: copy('Napoli', "Naples"),
     image: '/assets/events_bg.jpg',
-    organizer: 'Ente organizzatore',
+    organizer: copy('Ente organizzatore', "Organizing body"),
     url: 'https://example.com',
   },
   {
     id: 'esempio-2',
     date: '2027-01',
-    title: 'Secondo evento di esempio con un titolo più lungo',
-    description: 'Data del giorno ancora da definire: compare solo il mese.',
+    title: copy('Secondo evento di esempio con un titolo più lungo', "Second example event with a longer title"),
+    description: copy('Data del giorno ancora da definire: compare solo il mese.', "Date of the day still to be defined: only the month appears."),
     location: 'Online',
     image: '/assets/events_2.jpg',
-    organizer: 'Altro ente',
+    organizer: copy('Altro ente', "Other"),
     url: 'https://example.com',
   },
 ]

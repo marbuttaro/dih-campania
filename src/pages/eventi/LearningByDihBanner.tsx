@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { MotionConfig, motion, type Variants } from 'framer-motion'
@@ -77,14 +78,13 @@ export function LearningByDihBanner() {
                     type="button"
                     className="mt-8 sm:mt-[48px] inline-flex items-center rounded-[12px] border border-white/60 bg-white/10 px-[19px] py-[7px] text-[17px] sm:text-[20px] leading-[24px] font-semibold text-white backdrop-blur-md shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-brand-light-blue hover:text-brand-dark-navy hover:-translate-y-0.5 cursor-pointer"
                   >
-                    Scopri il calendario completo
+                    {copy("Scopri il calendario completo", "View calendar poster (in Italian)")}
                   </button>
                 </Dialog.Trigger>
               </motion.div>
             </div>
             <motion.p variants={item} className="text-[17px] sm:text-[20.5px] font-light text-white/90 leading-[27px]">
-              Tutti gli appuntamenti su temi e strumenti in materia di innovazione e trasformazione digitale, le
-              opportunità per le aziende.
+              {copy("Tutti gli appuntamenti su temi e strumenti in materia di innovazione e trasformazione digitale, le opportunità per le aziende.", "Explore events on digital innovation and transformation, including practical tools and opportunities for businesses.")}
             </motion.p>
           </motion.div>
         </motion.section>
@@ -98,18 +98,18 @@ export function LearningByDihBanner() {
           // Il contenuto copre lo schermo: un clic fuori dalla locandina chiude il pop-up
           onClick={(e) => e.target === e.currentTarget && setOpen(false)}
         >
-          <Dialog.Title className="sr-only">Learning by DIH 2026 — calendario completo</Dialog.Title>
+          <Dialog.Title className="sr-only">{copy("Learning by DIH 2026 — calendario completo", "Learning by DIH 2026 — full calendar")}</Dialog.Title>
           <div className="relative m-auto">
             <img
               src={POSTER}
-              alt="Locandina Learning by DIH 2026: calendario completo degli appuntamenti"
+              alt={copy("Locandina Learning by DIH 2026: calendario completo degli appuntamenti", "Learning by DIH 2026 poster in Italian, with the full event calendar")}
               width={1500}
               height={2211}
               className="block w-full max-w-[640px] sm:w-auto sm:max-h-[calc(100dvh-4rem)] h-auto rounded-[12px] shadow-[0_30px_80px_rgba(0,0,0,0.5)]"
             />
             <Dialog.Close
               className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 inline-flex size-10 items-center justify-center rounded-full bg-white text-brand-dark-navy shadow-[0_6px_20px_rgba(0,0,0,0.35)] transition-transform hover:scale-105 cursor-pointer"
-              aria-label="Chiudi"
+              aria-label={copy("Chiudi", "Close")}
             >
               <X className="size-5" />
             </Dialog.Close>

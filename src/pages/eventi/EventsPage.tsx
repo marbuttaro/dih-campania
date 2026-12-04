@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { usePublicEvents } from '@/lib/calendar'
 import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, List } from 'lucide-react'
@@ -17,7 +18,7 @@ import {
 import { MONTHS, eventIsPast, fullDate, isMonthOnly, monthShort, parseDate, sortEvents, toIso, type EventItem } from './eventsData'
 
 const PAGE_SIZE = 6
-const WEEKDAYS_SHORT = ['Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa', 'Do']
+const WEEKDAYS_SHORT = [copy('Lu', "Mo"), copy('Ma', "Tu"), copy('Me', "We"), copy('Gi', "Th"), copy('Ve', "Fr"), 'Sa', copy('Do', "Su")]
 const font = { fontFamily: 'Montserrat, sans-serif' }
 
 type View = 'grid' | 'list'
@@ -50,7 +51,7 @@ function DateBadge({ event, horizontal = false }: { event: Pick<EventItem, 'date
 
 // Sotto il titolo: la location (il giorno è già nel badge sulla foto), con l'orario se c'è
 function EventMeta({ event }: { event: Pick<EventItem, 'location' | 'time' | 'description'> }) {
-  const where = [event.location, event.time && `ore ${event.time}`].filter(Boolean).join(' | ')
+  const where = [event.location, event.time && copy(`ore ${event.time}`, `at ${event.time}`)].filter(Boolean).join(' | ')
   return (
     <>
       {where && <p className="text-xs font-medium text-[#013167] mt-1">{where}</p>}
@@ -80,7 +81,7 @@ function EventCard({ event, today }: EventProps) {
 // Riga orizzontale: foto quadrata a sinistra, a destra le informazioni essenziali e in basso "Partecipa".
 // Altezza fissa così tutte le righe sono allineate; titoli e descrizioni lunghe vengono troncati.
 function EventRow({ event, today }: EventProps) {
-  const where = [event.location, event.time && `ore ${event.time}`].filter(Boolean).join(' | ')
+  const where = [event.location, event.time && copy(`ore ${event.time}`, `at ${event.time}`)].filter(Boolean).join(' | ')
   return (
     <article className="flex h-[136px] sm:h-[160px] rounded-[20px] overflow-hidden bg-[#E3EAEC] shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_24px_rgba(164,177,188,0.55)]">
       <div className="relative h-full aspect-square shrink-0">
@@ -104,10 +105,10 @@ function OrganizerButton({ event }: { event: NetworkEventItem }) {
       href={event.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Vai al sito di ${event.organizer} (si apre in una nuova scheda)`}
+      aria-label={copy(`Vai al sito di ${event.organizer} (si apre in una nuova scheda)`, `Visit the website of ${event.organizer} (opens in a new tab)`)}
       className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#E3EAEC] px-3 py-1.5 text-[15px] font-semibold text-[#001933] shadow-[-4px_-4px_10px_rgba(255,255,255,0.9),5px_5px_12px_rgba(164,177,188,0.55)] transition-colors hover:text-brand-navy"
     >
-      Vai al sito
+      {copy("Vai al sito", "Visit website")}
       <ExternalLink className="size-4" strokeWidth={2} />
     </a>
   )
@@ -123,7 +124,7 @@ function NetworkEventCard({ event }: { event: NetworkEventItem }) {
       </div>
       <div className="flex flex-col flex-1 px-6 pt-5 pb-4">
         <h3 className="text-[22px] font-normal text-[#001933] leading-[1.05]">{event.title}</h3>
-        <p className="text-xs font-semibold text-[#013167] mt-2">Organizzato da {event.organizer}</p>
+        <p className="text-xs font-semibold text-[#013167] mt-2">{copy("Organizzato da ", "Organised by ")}{event.organizer}</p>
         <EventMeta event={event} />
         <div className="flex justify-end mt-auto pt-4">
           <OrganizerButton event={event} />
@@ -148,11 +149,10 @@ function NetworkEvents() {
   return (
     <section aria-labelledby="appuntamenti-network" className="mt-24 lg:mt-32">
       <h2 id="appuntamenti-network" className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-tight" style={font}>
-        Appuntamenti del network
+        {copy("Appuntamenti del network", "Events in our network")}
       </h2>
       <p className="mt-3 mb-10 max-w-[720px] text-[15px] text-brand-dark-navy/75 leading-relaxed" style={font}>
-        Eventi organizzati da partner e realtà del territorio a cui partecipa il Campania DIH, sui temi
-        dell’innovazione e della trasformazione digitale. Iscrizioni e dettagli sul sito di ciascun organizzatore.
+        {copy("Eventi organizzati da partner e realtà del territorio a cui partecipa il Campania DIH, sui temi dell’innovazione e della trasformazione digitale. Iscrizioni e dettagli sul sito di ciascun organizzatore.", "Campania DIH takes part in events on innovation and digital transformation organised by partners and local organisations. Visit the organiser’s website for details and registration.")}
       </p>
       <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={font}>
         {events.map((event) => (
@@ -167,8 +167,8 @@ function Pagination({ page, pages, onChange }: { page: number; pages: number; on
   const arrow =
     'flex items-center justify-center size-9 rounded-[12px] bg-brand-ice text-brand-light-blue shadow-[-4px_-4px_10px_rgba(255,255,255,0.9),5px_5px_12px_rgba(164,177,188,0.5)] disabled:opacity-40 disabled:shadow-none transition-opacity'
   return (
-    <nav aria-label="Pagine eventi" className="flex items-center gap-4 mt-12" style={font}>
-      <button type="button" className={arrow} disabled={page === 0} onClick={() => onChange(page - 1)} aria-label="Pagina precedente">
+    <nav aria-label={copy("Pagine eventi", "Event pages")} className="flex items-center gap-4 mt-12" style={font}>
+      <button type="button" className={arrow} disabled={page === 0} onClick={() => onChange(page - 1)} aria-label={copy("Pagina precedente", "Previous page")}>
         <ArrowLeft className="size-4" />
       </button>
       {Array.from({ length: pages }, (_, i) => (
@@ -182,7 +182,7 @@ function Pagination({ page, pages, onChange }: { page: number; pages: number; on
           {i + 1}
         </button>
       ))}
-      <button type="button" className={arrow} disabled={page === pages - 1} onClick={() => onChange(page + 1)} aria-label="Pagina successiva">
+      <button type="button" className={arrow} disabled={page === pages - 1} onClick={() => onChange(page + 1)} aria-label={copy("Pagina successiva", "Next page")}>
         <ArrowRight className="size-4" />
       </button>
     </nav>
@@ -223,10 +223,10 @@ function EventsCalendar({ events, today }: { events: EventItem[]; today: string 
           {MONTHS[m]} {year}
         </p>
         <div className="flex gap-1 text-[#001933]">
-          <button type="button" onClick={() => shiftMonth(-1)} aria-label="Mese precedente" className="p-0.5 hover:text-brand-light-blue">
+          <button type="button" onClick={() => shiftMonth(-1)} aria-label={copy("Mese precedente", "Previous month")} className="p-0.5 hover:text-brand-light-blue">
             <ChevronLeft className="size-4" />
           </button>
-          <button type="button" onClick={() => shiftMonth(1)} aria-label="Mese successivo" className="p-0.5 hover:text-brand-light-blue">
+          <button type="button" onClick={() => shiftMonth(1)} aria-label={copy("Mese successivo", "Next month")} className="p-0.5 hover:text-brand-light-blue">
             <ChevronRight className="size-4" />
           </button>
         </div>
@@ -268,7 +268,7 @@ function EventsCalendar({ events, today }: { events: EventItem[]; today: string 
 
       {undatedEvents.length > 0 && (
         <div className="mt-5 text-xs text-[#001933] leading-snug">
-          <p className="font-semibold">{MONTHS[m]} {year} · giorno non indicato</p>
+          <p className="font-semibold">{MONTHS[m]} {year}{copy(" · giorno non indicato", " · day to be confirmed")}</p>
           <ul className="mt-1 space-y-1">
             {undatedEvents.map((e) => (
               <li key={e.id}>
@@ -282,7 +282,7 @@ function EventsCalendar({ events, today }: { events: EventItem[]; today: string 
 
       <div className="mt-6 pt-6 border-t border-brand-light-blue/50 min-h-[120px]">
         {selectedEvents.length === 0 ? (
-          <p className="text-xs text-brand-dark-navy/55">Seleziona un giorno evidenziato per vedere l’evento.</p>
+          <p className="text-xs text-brand-dark-navy/55">{copy("Seleziona un giorno evidenziato per vedere l’evento.", "Select a highlighted day to see the event.")}</p>
         ) : (
           <ul className="space-y-6">
             {selectedEvents.map((event) => (
@@ -346,9 +346,9 @@ export function EventsPage() {
 
         <div className="container-page relative z-10 pb-24 lg:pb-32">
           {detailId !== null ? (
-            state === 'loading' ? <p role="status">Caricamento evento…</p> :
+            state === 'loading' ? <p role="status">{copy("Caricamento evento…", "Loading event…")}</p> :
             detail ? <EventDetails event={detail} today={today} /> :
-            <div><p role="alert">{state === 'error' ? 'Impossibile caricare l’evento.' : 'Evento non disponibile.'}</p><a className="underline" href="/eventi">Tutti gli eventi</a></div>
+            <div><p role="alert">{state === 'error' ? copy('Impossibile caricare l’evento.', "Couldn’t load the event.") : copy('Evento non disponibile.', "Event unavailable.")}</p><a className="underline" href="/eventi">{copy("Tutti gli eventi", "All events")}</a></div>
           ) : <>
           <div className="mb-16 lg:mb-20">
             <LearningByDihBanner />
@@ -358,11 +358,11 @@ export function EventsPage() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 mb-10">
                 <h1 className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-tight" style={font}>
-                  Eventi
+                  {copy("Eventi", "Events")}
                 </h1>
                 <div className="flex gap-3 shrink-0">
-                  {viewButton('grid', 'Visualizza a griglia', LayoutGrid)}
-                  {viewButton('list', 'Visualizza a elenco', List)}
+                  {viewButton('grid', copy('Visualizza a griglia', "Grid view"), LayoutGrid)}
+                  {viewButton('list', copy('Visualizza a elenco', "List view"), List)}
                 </div>
               </div>
 
@@ -370,14 +370,14 @@ export function EventsPage() {
                 className={cn('grid gap-8', view === 'grid' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1')}
                 style={font}
               >
-                {state === 'loading' && <p role="status">Caricamento eventi…</p>}
-                {state === 'error' && <p role="alert">Il calendario non è disponibile. Riprova tra poco.</p>}
-                {state === 'ready' && !events.length && <p>Nessun evento in calendario.</p>}
+                {state === 'loading' && <p role="status">{copy("Caricamento eventi…", "Loading events…")}</p>}
+                {state === 'error' && <p role="alert">{copy("Il calendario non è disponibile. Riprova tra poco.", "The calendar is unavailable. Please try again shortly.")}</p>}
+                {state === 'ready' && !events.length && <p>{copy("Nessun evento in calendario.", "No events scheduled.")}</p>}
                 {[false, true].map(past => {
                   const group = visible.filter(event => eventIsPast(event, today) === past)
                   if (!group.length) return null
                   return <section key={String(past)} className="col-span-full">
-                    <h2 className="mb-5 text-2xl font-medium text-brand-navy">{past ? 'Eventi passati' : 'Prossimi appuntamenti'}</h2>
+                    <h2 className="mb-5 text-2xl font-medium text-brand-navy">{past ? copy('Eventi passati', "Past events") : copy('Prossimi appuntamenti', "Upcoming events")}</h2>
                     <div className={cn('grid gap-8', view === 'grid' && 'sm:grid-cols-2')}>
                       {group.map(event => view === 'grid' ? <EventCard key={event.id} event={event} today={today} /> :
                         <EventRow key={event.id} event={event} today={today} />)}

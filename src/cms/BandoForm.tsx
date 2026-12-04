@@ -1,4 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { TranslationPanel } from './TranslationPanel'
+import { GrantEnglishFields } from './EnglishFields'
+import type { BandoEnglish } from '../lib/translations'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AMBITI, DESTINATARI, LIVELLI, type Bando } from '../pages/bandi/bandiData'
 import { saveBando, type BandoRecord } from '../lib/bandi'
 import { confirmAction } from './dialogs'
@@ -17,6 +20,19 @@ function Termine({ name, label, value = '' }: { name: string; label: string; val
 }
 
 type Source = NonNullable<Bando['pubblicazioni']>[number]
+function grantText(fields: FormData, sources: Source[]) {
+  const value = (key: string) => String(fields.get(key) ?? '').trim()
+  const amount = value('dotazioneEuro')
+  return {
+    titolo: value('titolo'), ente: value('ente'), tipologia: value('tipologia'),
+    abstract: value('abstract').split(/\n+/).map(p => p.trim()).filter(Boolean),
+    budget: value('budget') || (amount ? new Intl.NumberFormat('it-IT', {style:'currency',currency:'EUR'}).format(Number(amount)) : undefined),
+    requisiti: value('requisiti') || undefined, noteTermini: value('noteTermini') || undefined,
+    coinvolgimentoDih: value('coinvolgimentoDih') || undefined,
+    pubblicazioni: sources.length ? sources : undefined,
+  }
+}
+
 type Props = { record?: BandoRecord; records: BandoRecord[]; onClose: () => void; onSaved: () => void }
 
 export function BandoForm({ record, records, onClose, onSaved }: Props) {
@@ -26,6 +42,10 @@ export function BandoForm({ record, records, onClose, onSaved }: Props) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [dirty, setDirty] = useState(false)
+
+  const formRef = useRef<HTMLFormElement>(null)
+  const [en, setEnglish] = useState<BandoEnglish | null>(record?.en || null)
+  function changeEnglish(next: BandoEnglish) { setEnglish(next); setDirty(true) }
 
   useEffect(() => {
     if (!dirty) return
@@ -57,17 +77,14 @@ export function BandoForm({ record, records, onClose, onSaved }: Props) {
       if (approfondimento && !/^\/news\/[^/?#\s]+$/.test(approfondimento)) throw new Error('Usa il percorso interno /news/slug per l’approfondimento.')
       const importo = value('dotazioneEuro')
       const scheda: BandoRecord['scheda'] = {
-        titolo: value('titolo'), ente: value('ente'), tipologia: value('tipologia'), livello: value('livello') as Bando['livello'],
-        abstract: value('abstract').split(/\n+/).map(p => p.trim()).filter(Boolean), destinatari,
+        ...grantText(fields, sources), livello: value('livello') as Bando['livello'], destinatari,
         ambiti: fields.getAll('ambiti') as Bando['ambiti'], modalita, apertura, scadenza,
         dotazioneEuro: importo ? Number(importo) : undefined,
-        budget: value('budget') || (importo ? new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(Number(importo)) : undefined),
-        requisiti: value('requisiti') || undefined, noteTermini: value('noteTermini') || undefined,
-        coinvolgimentoDih: value('coinvolgimentoDih') || undefined, chiusoManualmente: fields.has('chiuso') || undefined,
-        link: link || undefined, approfondimento: approfondimento || undefined, pubblicazioni: sources.length ? sources : undefined,
+        chiusoManualmente: fields.has('chiuso') || undefined,
+        link: link || undefined, approfondimento: approfondimento || undefined,
       }
       if (!scheda.titolo || !scheda.ente || !scheda.tipologia || !scheda.abstract.length) throw new Error('Completa titolo, ente, tipologia e sintesi.')
-      await saveBando(id, scheda, fields.has('published'), record)
+      await saveBando(id, scheda, fields.has('published'), record, en)
       onSaved()
     } catch (err) { setError(err instanceof Error ? err.message : 'Salvataggio non riuscito.') }
     finally { setBusy(false) }
@@ -77,7 +94,8 @@ export function BandoForm({ record, records, onClose, onSaved }: Props) {
     setDirty(true)
     setSources(list => list.map((s, i) => i === index ? { ...s, ...patch } : s))
   }
-  return <form onSubmit={submit} onChange={() => setDirty(true)} className="panel space-y-6">
+  return <form ref={formRef} onSubmit={submit} onChange={() => setDirty(true)} className="panel space-y-6">
+    <fieldset className="space-y-6" disabled={busy}>
     <h1 className="text-2xl">{record ? 'Modifica bando' : 'Nuovo bando'}</h1>
     <label>Titolo<input name="titolo" maxLength={500} required defaultValue={b?.titolo} /></label>
     <div className="grid gap-4 md:grid-cols-3">
@@ -113,9 +131,16 @@ export function BandoForm({ record, records, onClose, onSaved }: Props) {
       </div>)}
       <button className="secondary" type="button" onClick={() => { setDirty(true); setSources([...sources,{wpId:0,titolo:'',slug:'',data:''}]) }}>Aggiungi pubblicazione</button>
     </fieldset>
+    <TranslationPanel<BandoEnglish> kind="bandi" disabled={busy} onBusyChange={setBusy} onChange={changeEnglish} source={() => {
+      const fields = new FormData(formRef.current!)
+      return { scheda: grantText(fields, sources) }
+    }}>
+      <GrantEnglishFields value={en || {scheda: {}}} onChange={changeEnglish} sources={sources} />
+    </TranslationPanel>
     <label><input name="published" type="checkbox" defaultChecked={record?.published ?? false} />Pubblicato nel catalogo pubblico</label>
     {error && <p role="alert" className="error">{error}</p>}
     <div className="flex gap-3"><button disabled={busy}>{busy ? 'Salvataggio…' : 'Salva bando'}</button>
       <button className="secondary" type="button" disabled={busy} onClick={async () => { if (!dirty || await confirmAction('Vuoi uscire e scartare le modifiche al bando?')) onClose() }}>Annulla</button></div>
+    </fieldset>
   </form>
 }

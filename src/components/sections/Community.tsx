@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useRef, useEffect, useState, type TouchEvent } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
@@ -104,7 +105,7 @@ export function Community() {
               type="button"
               onClick={goPrev}
               disabled={activeStep === 0}
-              aria-label="Indietro"
+              aria-label={copy("Indietro", "Back")}
               className={`shrink-0 z-40 p-1 transition-colors ${
                 activeStep === 0 ? 'text-brand-navy/25' : 'text-brand-dark-navy'
               }`}
@@ -124,27 +125,23 @@ export function Community() {
                 <div className="w-full shrink-0 flex items-center justify-center px-4">
                   <div className="bg-brand-ice/50 rounded-[20px] shadow-[0_14px_28px_-12px_rgba(0,25,51,0.2)] w-full text-center p-7">
                     <p className="text-lg text-brand-navy leading-snug m-0">
-                      Offri <strong>soluzioni innovative</strong> e vuoi metterle al servizio delle
-                      imprese?
-                    </p>
+                      {copy("Offri ", "Do you provide ")}<strong>{copy("soluzioni innovative", "innovative solutions")}</strong>{copy(" e vuoi metterle al servizio delle imprese?", " that could help other businesses?")}</p>
                   </div>
                 </div>
 
                 <div className="w-full shrink-0 flex items-center justify-center px-4">
                   <div className="bg-brand-ice/50 rounded-[20px] shadow-[0_14px_28px_-12px_rgba(0,25,51,0.2)] w-full text-center p-7">
                     <p className="text-lg text-brand-navy leading-snug m-0">
-                      Hai un'<strong>idea, un progetto o una sfida</strong> da affrontare nel mondo
-                      digitale?
-                    </p>
+                      {copy("Hai un'", "Do you have an ")}<strong>{copy("idea, un progetto o una sfida", "idea, project or challenge")}</strong>{copy(" da affrontare nel mondo digitale?", " involving digital technology?")}</p>
                   </div>
                 </div>
 
                 <div className="w-full shrink-0 flex items-center justify-center px-4 text-center">
                   {/* Eccezione voluta alla scala: Innova.CO è un servizio da mettere in evidenza */}
                   <h2 className="font-light text-[40px] text-brand-navy leading-[1.15]">
-                    Entra a far parte della{' '}
+                    {copy("Entra a far parte della", "Join our")}{' '}
                     <span className="text-brand-light-blue font-semibold">
-                      Community
+                      {copy("Community", "community")}
                       <br />
                       INNOVA.CO
                     </span>
@@ -153,13 +150,11 @@ export function Community() {
 
                 <div className="w-full shrink-0 flex flex-col items-center px-4 pt-10 text-center gap-8">
                   <p className="text-base text-brand-navy leading-relaxed">
-                    Uno spazio aperto dove imprese, professionisti, startup ed enti si incontrano
-                    per crescere insieme, scambiarsi competenze e creare soluzioni reali per
-                    l'innovazione.
+                    {copy("Uno spazio aperto dove imprese, professionisti, startup ed enti si incontrano per crescere insieme, scambiarsi competenze e creare soluzioni reali per l'innovazione.", "A place where businesses, professionals, start-ups and public bodies can exchange expertise and work together on practical innovation projects.")}
                   </p>
                   <a href="/innova-co" className="bg-brand-ice/50 rounded-[12px] shadow-[0_14px_28px_-12px_rgba(0,25,51,0.2)] py-3.5 px-8 inline-block no-underline">
                     <span className="text-base font-semibold text-brand-dark-navy">
-                      Scopri la nostra community
+                      {copy("Scopri la nostra community", "Explore our community")}
                     </span>
                   </a>
                 </div>
@@ -170,7 +165,7 @@ export function Community() {
               type="button"
               onClick={goNext}
               disabled={activeStep === MOBILE_STEPS - 1}
-              aria-label="Avanti"
+              aria-label={copy("Avanti", "Next")}
               className={`shrink-0 z-40 p-1 transition-colors ${
                 activeStep === MOBILE_STEPS - 1 ? 'text-brand-navy/25' : 'text-brand-dark-navy'
               }`}
@@ -186,8 +181,8 @@ export function Community() {
               className="font-light text-5xl lg:text-[64px] text-brand-navy leading-[1.1] z-10"
               style={{ opacity: 0 }}
             >
-              Entra a far parte della <br />
-              <span className="text-brand-light-blue font-semibold">Community</span>
+              {copy("Entra a far parte della ", "Join our ")}<br />
+              <span className="text-brand-light-blue font-semibold">{copy("Community", "community")}</span>
             </h2>
 
             <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
@@ -197,9 +192,7 @@ export function Community() {
                 style={{ willChange: 'transform, opacity' }}
               >
                 <p className="text-[26px] text-brand-dark-navy leading-snug m-0">
-                  Offri <strong>soluzioni innovative</strong> e vuoi metterle al servizio delle
-                  imprese?
-                </p>
+                  {copy("Offri ", "Do you provide ")}<strong>{copy("soluzioni innovative", "innovative solutions")}</strong>{copy(" e vuoi metterle al servizio delle imprese?", " that could help other businesses?")}</p>
               </div>
               <div
                 ref={cardRightRef}
@@ -207,9 +200,7 @@ export function Community() {
                 style={{ willChange: 'transform, opacity' }}
               >
                 <p className="text-[26px] text-brand-dark-navy leading-snug m-0">
-                  Hai un'<strong>idea, un progetto o una sfida</strong> da affrontare nel mondo
-                  digitale?
-                </p>
+                  {copy("Hai un'", "Do you have an ")}<strong>{copy("idea, un progetto o una sfida", "idea, project or challenge")}</strong>{copy(" da affrontare nel mondo digitale?", " involving digital technology?")}</p>
               </div>
             </div>
 
@@ -219,14 +210,13 @@ export function Community() {
               style={{ opacity: 0, pointerEvents: 'none' }}
             >
               <p className="text-xl text-brand-dark-navy leading-relaxed mb-10 max-w-[800px]">
-                Un ecosistema dell'innovazione che unisce imprese, università, enti di ricerca e
-                professionisti che propongono soluzioni, condividono know-how e sviluppano progetti
+                {copy("Un ecosistema dell'innovazione che unisce imprese, università, enti di ricerca e professionisti che propongono soluzioni, condividono know-how e sviluppano progetti", "An innovation network where businesses, universities, research institutions and professionals share expertise, propose solutions and develop projects together.")}
               </p>
               <a
                 href="/innova-co"
                 className="inline-block bg-brand-ice/30 text-brand-dark-navy px-9 py-3.5 rounded-[12px] text-base font-semibold border-0 cursor-pointer shadow-[0_4px_15px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(0,0,0,0.1)] no-underline"
               >
-                Scopri la nostra community
+                {copy("Scopri la nostra community", "Explore our community")}
               </a>
             </div>
           </div>

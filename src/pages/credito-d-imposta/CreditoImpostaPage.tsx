@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useContactRequest } from '@/lib/useContactRequest'
 import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion'
@@ -10,33 +11,33 @@ import { cn } from '@/lib/utils'
 const CARDS = [
   {
     icon: '/assets/analisi.svg',
-    title: ['In cosa consiste', 'il servizio'],
-    text: 'Il servizio prevede un percorso di valutazione tecnica e documentale finalizzato a verificare la rispondenza dei progetti di ricerca, sviluppo e innovazione ai requisiti previsti dalla normativa e dalle Linee Guida ministeriali.',
+    title: [copy('In cosa consiste', "What the service"), copy('il servizio', "involves")],
+    text: copy('Il servizio prevede un percorso di valutazione tecnica e documentale finalizzato a verificare la rispondenza dei progetti di ricerca, sviluppo e innovazione ai requisiti previsti dalla normativa e dalle Linee Guida ministeriali.', "We assess the technical work and supporting documentation for research, development and innovation projects against the requirements of Italian legislation and ministerial guidelines."),
   },
   {
     icon: '/assets/credito-d-imposta/finalita.svg',
-    title: ['Finalità', 'del servizio'],
-    text: "Attraverso l'analisi delle attività realizzate, delle competenze impiegate e della documentazione progettuale, il servizio consente alle imprese di ottenere una certificazione della corretta qualificazione delle attività ai fini del credito d'imposta.",
+    title: [copy('Finalità', "Purpose of"), copy('del servizio', "the service")],
+    text: copy("Attraverso l'analisi delle attività realizzate, delle competenze impiegate e della documentazione progettuale, il servizio consente alle imprese di ottenere una certificazione della corretta qualificazione delle attività ai fini del credito d'imposta.", "We examine the activities carried out, the expertise involved and the project records so businesses can obtain certification of eligible activities for tax credit purposes."),
   },
   {
     icon: '/assets/credito-d-imposta/perche-richiedere.svg',
-    title: ['Perché richiedere', 'la certificazione'],
-    text: 'La certificazione rappresenta uno strumento di tutela e maggiore certezza per le imprese che investono in ricerca e innovazione.',
+    title: [copy('Perché richiedere', "Why request"), copy('la certificazione', "certification?")],
+    text: copy('La certificazione rappresenta uno strumento di tutela e maggiore certezza per le imprese che investono in ricerca e innovazione.', "Certification gives businesses investing in research and innovation greater protection and certainty."),
   },
 ]
 
 const STEPS = [
   {
-    title: 'Valutazione preliminare',
-    text: 'Analisi iniziale del progetto e verifica delle condizioni necessarie per accedere alla procedura di certificazione.',
+    title: copy('Valutazione preliminare', "Preliminary assessment"),
+    text: copy('Analisi iniziale del progetto e verifica delle condizioni necessarie per accedere alla procedura di certificazione.', "We review the project and check that the conditions for starting certification are met."),
   },
   {
-    title: 'Verifica tecnica e documentale',
-    text: 'Esame delle attività progettuali, delle risorse impiegate e della documentazione disponibile, per accertarne la coerenza con i requisiti previsti dalla normativa.',
+    title: copy('Verifica tecnica e documentale', "Technical and document verification"),
+    text: copy('Esame delle attività progettuali, delle risorse impiegate e della documentazione disponibile, per accertarne la coerenza con i requisiti previsti dalla normativa.', "We examine project activities, resources and supporting records against the applicable requirements."),
   },
   {
-    title: 'Rilascio della certificazione',
-    text: 'In caso di esito positivo delle verifiche, il Consorzio EDIH PRIDE rilascia la certificazione secondo i modelli ministeriali, provvedendo agli adempimenti previsti sulla piattaforma del MIMIT.',
+    title: copy('Rilascio della certificazione', "Release of certification"),
+    text: copy('In caso di esito positivo delle verifiche, il Consorzio EDIH PRIDE rilascia la certificazione secondo i modelli ministeriali, provvedendo agli adempimenti previsti sulla piattaforma del MIMIT.', "When the checks are successful, the EDIH PRIDE Consortium issues certification using the ministry’s templates and completes the required steps on the ministry’s platform."),
   },
 ]
 
@@ -68,7 +69,7 @@ function StepCard({ index, className }: { index: number; className?: string }) {
   return (
     <div className={cn('rounded-[20px] bg-brand-ice shadow-neumorphic px-5 py-6 lg:px-7 lg:py-7', className)}>
       <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[color-mix(in_srgb,#013167_55%,#8ebef7)]">
-        {last ? 'Traguardo' : `Step ${index + 1}`}
+        {last ? copy('Traguardo', "Milestone") : `Step ${index + 1}`}
       </p>
       <h3 className="mt-2 text-[20.5px] font-semibold text-brand-navy leading-[26px]">{step.title}</h3>
       <p className="mt-3 text-sm text-brand-navy/85 leading-relaxed">{step.text}</p>
@@ -79,9 +80,9 @@ function StepCard({ index, className }: { index: number; className?: string }) {
 function PercorsoIntro() {
   return (
     <div className="max-w-[720px]">
-      <h2 className="text-3xl md:text-[42px] font-light text-brand-navy leading-[1.15] tracking-tight">Come funziona il servizio</h2>
+      <h2 className="text-3xl md:text-[42px] font-light text-brand-navy leading-[1.15] tracking-tight">{copy("Come funziona il servizio", "How the service works")}</h2>
       <p className="mt-3 text-sm sm:text-base text-brand-navy/85 leading-relaxed">
-        Il percorso si articola in tre principali momenti.
+        {copy("Il percorso si articola in tre principali momenti.", "The process has three main stages.")}
       </p>
     </div>
   )
@@ -123,7 +124,7 @@ function Percorso() {
   const corrente = Math.max(0, visibili - 1)
 
   return (
-    <section ref={ref} className="relative h-[300vh]" aria-label="Come funziona il servizio">
+    <section ref={ref} className="relative h-[300vh]" aria-label={copy("Come funziona il servizio", "How the service works")}>
       <div className="sticky top-0 h-screen flex flex-col justify-center pt-24 pb-8">
         <PercorsoIntro />
 
@@ -180,8 +181,7 @@ function Percorso() {
           animate={{ opacity: visibili === 0 ? 1 : 0 }}
           className="mt-6 lg:mt-10 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-brand-navy/50"
         >
-          <ChevronDown className="size-4 animate-bounce" /> Scorri per scoprire il percorso
-        </motion.p>
+          <ChevronDown className="size-4 animate-bounce" />{copy(" Scorri per scoprire il percorso", " Scroll to explore the process")}</motion.p>
       </div>
     </section>
   )
@@ -241,22 +241,21 @@ export function CreditoImpostaPage() {
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors mb-6 reveal-element no-underline"
           >
             <ArrowLeft className="size-4" />
-            Torna ai servizi
+            {copy("Torna ai servizi", "Back to services")}
           </a>
 
           {/* 1. Hero */}
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center mb-24">
             <div className="flex-[1.1] text-left reveal-element">
               <h1 className="text-[36px] lg:text-[52px] font-light text-brand-dark-navy leading-[1.2] mb-6 tracking-tight">
-                Certificazione<br />
-                del credito d'imposta
+                {copy("Certificazione", "Tax credit")}<br />
+                {copy("del credito d'imposta", "certification")}
               </h1>
               <p className="text-sm sm:text-base text-brand-dark-navy/85 font-normal leading-relaxed max-w-[540px]">
                 <strong className="font-semibold text-brand-dark-navy">
-                  Il Campania DIH, attraverso il Consorzio EDIH PRIDE, supporta le imprese nel percorso di certificazione
-                  delle attività di Ricerca e Sviluppo, Innovazione Tecnologica, Design e Ideazione Estetica
+                  {copy("Il Campania DIH, attraverso il Consorzio EDIH PRIDE, supporta le imprese nel percorso di certificazione delle attività di Ricerca e Sviluppo, Innovazione Tecnologica, Design e Ideazione Estetica", "Through the EDIH PRIDE Consortium, Campania DIH helps businesses certify research and development, technological innovation, design and aesthetic development activities")}
                 </strong>
-                , ai fini dell'accesso ai benefici fiscali previsti dalla normativa vigente.
+                {copy(", ai fini dell'accesso ai benefici fiscali previsti dalla normativa vigente.", "so they can access the tax benefits available under current legislation.")}
               </p>
             </div>
 
@@ -264,7 +263,7 @@ export function CreditoImpostaPage() {
               <div className="relative rounded-[20px] overflow-hidden shadow-box max-w-[420px] w-full aspect-[4/5] bg-brand-dark-navy/10" style={{ padding: 0 }}>
                 <img
                   src="/assets/slider_servizi_credito.jpg"
-                  alt="Certificazione del credito d'imposta"
+                  alt={copy("Certificazione del credito d'imposta", "Tax credit certification")}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   className="block"
                 />
@@ -276,17 +275,15 @@ export function CreditoImpostaPage() {
           <div className="shadow-box mb-12 flex flex-col md:flex-row gap-6 md:gap-12 items-start md:items-center reveal-element">
             <div className="md:basis-[38%] shrink-0">
               <h2 className="text-3xl md:text-[42px] font-medium text-brand-navy leading-[1.15] mb-3 tracking-tight">
-                Consorzio<br /> EDIH PRIDE
+                {copy("Consorzio", "Consortium")}<br /> EDIH PRIDE
               </h2>
               <p className="text-lg md:text-[22px] font-light text-brand-navy leading-tight">
-                Certificatore abilitato dal Ministero delle Imprese e del Made in Italy
+                {copy("Certificatore abilitato dal Ministero delle Imprese e del Made in Italy", "Accredited by the Italian Ministry of Enterprises and Made in Italy")}
               </p>
             </div>
             <div className="md:basis-[62%]">
               <p className="text-sm sm:text-base text-brand-dark-navy/80 leading-relaxed font-normal">
-                Il Consorzio EDIH PRIDE, di cui il Campania DIH è socio, è iscritto all'Albo dei certificatori del
-                Ministero delle Imprese e del Made in Italy (MIMIT) ed è abilitato al rilascio delle certificazioni
-                attestanti la qualificazione delle attività svolte dalle imprese.
+                {copy("Il Consorzio EDIH PRIDE, di cui il Campania DIH è socio, è iscritto all'Albo dei certificatori del Ministero delle Imprese e del Made in Italy (MIMIT) ed è abilitato al rilascio delle certificazioni attestanti la qualificazione delle attività svolte dalle imprese.", "The EDIH PRIDE Consortium, of which Campania DIH is a member, is listed in the Ministry of Enterprises and Made in Italy’s register of accredited certifiers. It can certify whether businesses’ activities meet the applicable criteria.")}
               </p>
             </div>
           </div>
@@ -332,10 +329,10 @@ export function CreditoImpostaPage() {
 
               <div className="relative z-10 text-center mb-8">
                 <h2 className="text-[34px] leading-[1.1] sm:leading-normal font-light mb-2 text-white tracking-tight">
-                  Richiedi la certificazione
+                  {copy("Richiedi la certificazione", "Request certification")}
                 </h2>
                 <p className="text-sm sm:text-base text-brand-light-blue/80 font-normal">
-                  Compila il form: ti ricontattiamo per una prima valutazione
+                  {copy("Compila il form: ti ricontattiamo per una prima valutazione", "Fill in the form and we’ll contact you for an initial assessment")}
                 </p>
               </div>
 
@@ -346,8 +343,8 @@ export function CreditoImpostaPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-semibold mb-2">Richiesta Inviata!</h3>
-                  <p className="text-brand-light-blue/80">Grazie, ti contatteremo il prima possibile per una prima valutazione del tuo progetto.</p>
+                  <h3 className="text-2xl font-semibold mb-2">{copy("Richiesta Inviata!", "Request sent!")}</h3>
+                  <p className="text-brand-light-blue/80">{copy("Grazie, ti contatteremo il prima possibile per una prima valutazione del tuo progetto.", "Thank you, we will contact you as soon as possible for a first evaluation of your project.")}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
@@ -413,7 +410,7 @@ export function CreditoImpostaPage() {
                       type="submit" disabled={sending}
                       className="w-full bg-brand-navy text-white hover:bg-brand-light-blue hover:text-brand-dark-navy transition-all duration-300 font-semibold py-4 rounded-[12px] shadow-[0_4px_15px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 border border-white/10 cursor-pointer"
                     >
-                      Invia Richiesta
+                      {copy("Invia Richiesta", "Send request")}
                     </button>
                   </div>
                 </form>

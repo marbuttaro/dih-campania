@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Navbar } from '@/components/sections/Navbar'
@@ -12,9 +13,9 @@ function remap(v: number, inLo: number, inHi: number, outLo: number, outHi: numb
 }
 
 const STACK_CARDS = [
-  { label: 'Un primo orientamento' },
-  { label: 'La rete dei partner' },
-  { label: "L'elenco dei servizi attivi" },
+  { label: copy('Un primo orientamento', "Initial guidance") },
+  { label: copy('La rete dei partner', "Our partner network") },
+  { label: copy("L'elenco dei servizi attivi", "Available services") },
 ]
 
 type ParticipationTab = 'offro' | 'cerco'
@@ -24,12 +25,12 @@ const PARTICIPATION_CONTENT: Record<
   { text: string; cta: string }
 > = {
   offro: {
-    text: "Che tu sia una startup, un fornitore tecnologico o un esperto, puoi proporre il tuo contributo alla rete. Compila il form dedicato: raccontaci cosa fai, a chi ti rivolgi e come possiamo collaborare.",
-    cta: 'Invia la tua proposta',
+    text: copy("Che tu sia una startup, un fornitore tecnologico o un esperto, puoi proporre il tuo contributo alla rete. Compila il form dedicato: raccontaci cosa fai, a chi ti rivolgi e come possiamo collaborare.", "Whether you're a startup, a technology provider or an expert, you can make your contribution to the network. Fill out the dedicated form: tell us what you do, who you want and how we can collaborate."),
+    cta: copy('Invia la tua proposta', "Submit your proposal"),
   },
   cerco: {
-    text: 'Non sai da dove iniziare? Nessun problema. Ti guidiamo passo dopo passo: compilando un form con alcune semplici domande, potremo capire di cosa hai bisogno e metterti in contatto con i partner giusti.',
-    cta: 'Invia la tua richiesta',
+    text: copy('Non sai da dove iniziare? Nessun problema. Ti guidiamo passo dopo passo: compilando un form con alcune semplici domande, potremo capire di cosa hai bisogno e metterti in contatto con i partner giusti.', "Unsure where to start? Answer a few questions about what you need and we’ll help connect you with relevant partners."),
+    cta: copy('Invia la tua richiesta', "Submit your request"),
   },
 }
 
@@ -38,111 +39,111 @@ const COMMUNITY_MEMBERS = [
     name: 'CC START 4.0',
     logo: '/assets/innova-co/partner-logos/ccstart.png',
     description:
-      "Centro di Competenza nazionale ad alta specializzazione START4.0 del Ministero delle Imprese e del Made in Italy sulla sicurezza e l'ottimizzazione delle infrastrutture strategiche.",
+      copy("Centro di Competenza nazionale ad alta specializzazione START4.0 del Ministero delle Imprese e del Made in Italy sulla sicurezza e l'ottimizzazione delle infrastrutture strategiche.", "START4.0 National High-Special Competence Centre of the Ministry of Enterprises and Made in Italy on the security and optimization of strategic infrastructures."),
     url: 'https://www.start4-0.it',
   },
   {
     name: 'Data Felix SRL',
     logo: '/assets/innova-co/partner-logos/datafelix.png',
-    description: 'Regional Data Center della Campania.',
+    description: copy('Regional Data Center della Campania.', "Regional Data Center of Campania."),
     url: 'https://www.datafelix.it/',
   },
   {
     name: 'ENJOIP Srl',
     logo: '/assets/innova-co/partner-logos/enjoip.png',
     description:
-      'Azienda di telecomunicazioni e servizi IT, parte del Gruppo Planetel. Affianchiamo le imprese del Centro-Sud Italia con soluzioni su misura in ambito connettività, cybersecurity, cloud e Microsoft 365 — con un approccio consulenziale e un unico interlocutore dedicato.',
+      copy('Azienda di telecomunicazioni e servizi IT, parte del Gruppo Planetel. Affianchiamo le imprese del Centro-Sud Italia con soluzioni su misura in ambito connettività, cybersecurity, cloud e Microsoft 365 — con un approccio consulenziale e un unico interlocutore dedicato.', "Company of IT telecommunications and services, part of the Planetel Group. We support the companies of Centro-Sud Italia with tailor-made solutions in connectivity, cybersecurity, cloud and Microsoft 365 — with a consulential approach and a single dedicated interlocutor."),
     url: 'https://enjoip.it/',
   },
   {
     name: 'Flugantia Lab s.r.l.',
     logo: null,
     description:
-      "Forniamo tecnologie innovative per il monitoraggio e la movimentazione ottimale dei contenitori industriali fissi o scarrabili. Sfruttiamo l'Intelligenza Artificiale, l'IoT e il cloud per creare un gemello digitale dell'intera raccolta rifiuti e supportare le decisioni operative in tempo reale.",
+      copy("Forniamo tecnologie innovative per il monitoraggio e la movimentazione ottimale dei contenitori industriali fissi o scarrabili. Sfruttiamo l'Intelligenza Artificiale, l'IoT e il cloud per creare un gemello digitale dell'intera raccolta rifiuti e supportare le decisioni operative in tempo reale.", "We provide innovative technologies for optimum monitoring and handling of fixed or scarrable industrial containers. We use Artificial Intelligence, IoT and cloud to create a digital twin of the entire waste collection and support operational decisions in real time."),
     url: 'https://www.flugantia.it/',
   },
   {
     name: 'FORM RETAIL S.R.L.',
     logo: '/assets/innova-co/partner-logos/form-retail.png',
     description:
-      'Form Retail s.r.l. realizza attività di formazione e consulenza, e servizi di politiche attive del lavoro. Quattro i suoi principi ispiratori: attenzione alle esigenze del cliente, ricerca e sperimentazione continua, implementazione di strumenti innovativi, attenzione ai temi della sostenibilità.',
+      copy('Form Retail s.r.l. realizza attività di formazione e consulenza, e servizi di politiche attive del lavoro. Quattro i suoi principi ispiratori: attenzione alle esigenze del cliente, ricerca e sperimentazione continua, implementazione di strumenti innovativi, attenzione ai temi della sostenibilità.', "Form Retail s.r.l. carries out training and consulting activities, and services of active policies of work. Four of its guiding principles: attention to customer needs, continuous research and experimentation, implementation of innovative tools, attention to sustainability issues."),
     url: 'https://www.formretail.it',
   },
   {
     name: 'Infosfera srls',
     logo: '/assets/innova-co/partner-logos/infosfera.png',
     description:
-      'Infosfera S.r.l.s. è una PMI innovativa che sviluppa piattaforme software e soluzioni di intelligenza artificiale per trasformare dati, documenti e processi in conoscenza condivisa. Aiutiamo imprese ed enti a valorizzare il proprio patrimonio informativo e a prendere decisioni più consapevoli.',
+      copy('Infosfera S.r.l.s. è una PMI innovativa che sviluppa piattaforme software e soluzioni di intelligenza artificiale per trasformare dati, documenti e processi in conoscenza condivisa. Aiutiamo imprese ed enti a valorizzare il proprio patrimonio informativo e a prendere decisioni più consapevoli.', "Infosfera S.r.l.s. is an innovative SME that uses software platforms and artificial intelligence to turn data, documents and processes into shared knowledge. It helps businesses and institutions make better use of their information and make informed decisions."),
     url: 'https://memoria.infosfera.win/',
   },
   {
     name: 'Kynetic S.r.l.',
     logo: '/assets/innova-co/partner-logos/kynetic.png',
     description:
-      'Kynetic supporta imprese e PA nei percorsi di innovazione digitale, AI e trasformazione tecnologica, sviluppando soluzioni software, piattaforme cloud, strategie digitali e servizi di comunicazione evoluta per migliorare processi, competitività e crescita.',
+      copy('Kynetic supporta imprese e PA nei percorsi di innovazione digitale, AI e trasformazione tecnologica, sviluppando soluzioni software, piattaforme cloud, strategie digitali e servizi di comunicazione evoluta per migliorare processi, competitività e crescita.', "Kynetic supports businesses and public bodies with digital innovation, AI and technological change. Its software, cloud platforms, digital strategies and communications services help organisations improve processes, compete and grow."),
     url: 'https://www.kynetic.it',
   },
   {
     name: 'Logogramma S.r.l.',
     logo: '/assets/innova-co/partner-logos/logogramma.png',
     description:
-      "Logogramma sviluppa soluzioni AI e NLP per l'ottimizzazione dei processi aziendali, sulla base della piattaforma proprietaria AI.CODIUM®. Dal trattamento automatico del linguaggio naturale ai sistemi di dialogo, fornisce soluzioni per aziende, PA ed Enti culturali.",
+      copy("Logogramma sviluppa soluzioni AI e NLP per l'ottimizzazione dei processi aziendali, sulla base della piattaforma proprietaria AI.CODIUM®. Dal trattamento automatico del linguaggio naturale ai sistemi di dialogo, fornisce soluzioni per aziende, PA ed Enti culturali.", "Logogramma develops AI and natural language processing solutions for business processes on its AI.CODIUM® platform. Its tools range from automated language processing to dialogue systems for businesses, public administrations and cultural institutions."),
     url: 'https://www.logogramma.com/',
   },
   {
     name: 'MEDITERRANEO LAB 4.0 SRL',
     logo: '/assets/innova-co/partner-logos/mediterraneo-lab.png',
     description:
-      'PMI innovativa specializzata in Digital Transformation, Data Governance, AI e Blockchain. Supporta PMI, PA e organismi formativi nello sviluppo di strategie data-driven, competenze digitali e soluzioni innovative per la Twin Transition, in linea con le priorità europee.',
+      copy('PMI innovativa specializzata in Digital Transformation, Data Governance, AI e Blockchain. Supporta PMI, PA e organismi formativi nello sviluppo di strategie data-driven, competenze digitali e soluzioni innovative per la Twin Transition, in linea con le priorità europee.', "Innovative SMEs specializing in Digital Transformation, Data Governance, AI and Blockchain. Supports SMEs, PAs and training bodies in the development of data-driven strategies, digital skills and innovative solutions for Twin Transition, in line with European priorities."),
     url: 'https://www.mediterraneolab.it',
   },
   {
     name: 'Progressive Systems Srl',
     logo: '/assets/innova-co/partner-logos/progressive-systems.png',
     description:
-      "Progressive Systems è specializzata nella progettazione e gestione di architetture digitali avanzate e nell'orchestrazione di grandi moli di dati (Big Data). Gestiamo ecosistemi di dati su larga scala fornendo soluzioni pronte all'uso per il settore privato, la ricerca e la Pubblica Amministrazione.",
+      copy("Progressive Systems è specializzata nella progettazione e gestione di architetture digitali avanzate e nell'orchestrazione di grandi moli di dati (Big Data). Gestiamo ecosistemi di dati su larga scala fornendo soluzioni pronte all'uso per il settore privato, la ricerca e la Pubblica Amministrazione.", "Progressive Systems specializes in the design and management of advanced digital architectures and in the orchestration of large data hubs (Big Data). We manage large-scale data ecosystems by providing ready-to-use solutions for the private sector, research and public administration."),
     url: 'https://progressivesystems.it/',
   },
   {
     name: 'Qualitas Spa',
     logo: null,
     description:
-      'Qualitas Spa è una software house consolidata nel settore industriale che offre soluzioni per ottimizzare i processi produttivi, la produzione, la pianificazione e la logistica migliorandone i risultati grazie ai software proprietari: la suite NET@PRO e il software Movisped.',
+      copy('Qualitas Spa è una software house consolidata nel settore industriale che offre soluzioni per ottimizzare i processi produttivi, la produzione, la pianificazione e la logistica migliorandone i risultati grazie ai software proprietari: la suite NET@PRO e il software Movisped.', "Qualitas Spa is a well-established software house in the industrial sector that offers solutions to optimize production processes, production, planning and logistics, improving its results thanks to proprietary software: NET@PRO suite and Movisped software."),
     url: 'https://www.qualitas.it/',
   },
   {
     name: 'SMARTFAB SOLUTIONS S.R.L.',
     logo: '/assets/innova-co/partner-logos/smartfab.svg',
     description:
-      'Smartfab Solutions è il partner per la Smart Factory. Offriamo consulenza, implementazione e sviluppo di soluzioni Industry 4.0 e 5.0, integrando macchine, sistemi e dati per trasformare le informazioni in valore e rendere i processi più efficienti e sostenibili.',
+      copy('Smartfab Solutions è il partner per la Smart Factory. Offriamo consulenza, implementazione e sviluppo di soluzioni Industry 4.0 e 5.0, integrando macchine, sistemi e dati per trasformare le informazioni in valore e rendere i processi più efficienti e sostenibili.', "Smartfab Solutions is the partner for the Smart Factory. We offer advice, implementation and development of Industry 4.0 and 5.0 solutions, integrating machines, systems and data to transform information into value and make processes more efficient and sustainable."),
     url: 'https://www.smartfabsolutions.it/',
   },
   {
     name: 'Strategic Management Partners srl',
     logo: '/assets/innova-co/partner-logos/strategic-management-partners.png',
     description:
-      'Società di Management Consulting, a matrice Italiana, fondata nel 2000 e specializzata in attività di Digital Transformation e Governance.',
+      copy('Società di Management Consulting, a matrice Italiana, fondata nel 2000 e specializzata in attività di Digital Transformation e Governance.', "Società di Management Consulting, a matrice Italiana, founded in 2000 and specialized in activities of Digital Transformation and Governance."),
     url: 'https://www.strategicmp.it',
   },
   {
     name: "TIME VISION SOCIETA' COOPERATIVA A R.L.",
     logo: '/assets/innova-co/partner-logos/timevision.png',
     description:
-      "Time Vision è un'Agenzia per il Lavoro e Ente di Formazione che supporta le imprese nell'innovazione. Offriamo soluzioni su misura di recruiting, upskilling e consulenza HR per trasformare l'evoluzione delle competenze e delle risorse umane in crescita aziendale.",
+      copy("Time Vision è un'Agenzia per il Lavoro e Ente di Formazione che supporta le imprese nell'innovazione. Offriamo soluzioni su misura di recruiting, upskilling e consulenza HR per trasformare l'evoluzione delle competenze e delle risorse umane in crescita aziendale.", "Time Vision is a Labour and Training Agency that supports innovation companies. We offer tailor-made recruiting, upskilling and HR consulting solutions to transform the evolution of skills and human resources in business growth."),
     url: 'https://www.timevision.it',
   },
   {
     name: 'VJLAB SRL',
     logo: '/assets/innova-co/partner-logos/vjlab.png',
     description:
-      'VJLAB S.r.l. è una società multidisciplinare che offre consulenza strategica, compliance, certificazioni ISO, cybersecurity, informatica forense, sviluppo software, marketing, formazione e innovazione, supportando imprese ed enti nella crescita, digitalizzazione e gestione dei processi aziendali.',
+      copy('VJLAB S.r.l. è una società multidisciplinare che offre consulenza strategica, compliance, certificazioni ISO, cybersecurity, informatica forense, sviluppo software, marketing, formazione e innovazione, supportando imprese ed enti nella crescita, digitalizzazione e gestione dei processi aziendali.', "VJLAB S.r.l. is a multidisciplinary company that offers strategic consulting, compliance, ISO certifications, cybersecurity, forensic computing, software development, marketing, training and innovation, supporting businesses and entities in growth, digitization and management of business processes."),
     url: 'https://vjdigital.it',
   },
   {
     name: 'WARIAN SRL',
     logo: '/assets/innova-co/partner-logos/warian.png',
     description:
-      'Warian SRL supporta imprese e PA nei percorsi di trasformazione digitale attraverso soluzioni di cloud, connettività, cybersecurity e infrastrutture ICT evolute, contribuendo alla Community INNOVA.CO con competenze tecniche e capacità progettuale.',
+      copy('Warian SRL supporta imprese e PA nei percorsi di trasformazione digitale attraverso soluzioni di cloud, connettività, cybersecurity e infrastrutture ICT evolute, contribuendo alla Community INNOVA.CO con competenze tecniche e capacità progettuale.', "Warian provides cloud, connectivity, cybersecurity and ICT infrastructure for businesses and public bodies. It contributes technical expertise and project design skills to the Innova.CO community."),
     url: 'https://www.warian.net',
   },
 ]
@@ -300,18 +301,16 @@ export function InnovaCoPage() {
           <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-16 items-center text-center lg:text-left reveal-element">
             {/* Hero corta (come Glossario e Bandi): titolo 44 e testo 18 da computer */}
             <h1 className="text-[36px] lg:text-[44px] leading-[1.2] tracking-tight">
-              <span className="font-light text-white/90">Benvenuto in Innova.CO:</span>
+              <span className="font-light text-white/90">{copy("Benvenuto in Innova.CO:", "Welcome to Innova.CO:")}</span>
               <br />
               <span className="font-bold text-brand-light-blue">
-                la community del
+                {copy("la community del", "the community of")}
                 <br />
                 Campania DIH
               </span>
             </h1>
             <p className="text-base lg:text-lg text-white/75 leading-relaxed mt-3 lg:mt-6">
-              Il cuore pulsante di Campania DIH: uno spazio dinamico dove imprenditori,
-              professionisti, startupper, ricercatori si incontrano per crescere insieme,
-              condividere know-how e progettare soluzioni concrete per l'innovazione.
+              {copy("Il cuore pulsante di Campania DIH: uno spazio dinamico dove imprenditori, professionisti, startupper, ricercatori si incontrano per crescere insieme, condividere know-how e progettare soluzioni concrete per l'innovazione.", "At the heart of Campania DIH is a place where entrepreneurs, professionals, start-up founders and researchers come together to share expertise, grow and develop practical solutions.")}
             </p>
           </div>
         </section>
@@ -331,7 +330,7 @@ export function InnovaCoPage() {
                   style={{ opacity: 1, transform: 'translateY(0px)' }}
                 >
                   <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy max-w-[1100px] lg:max-w-[1320px] leading-tight text-balance">
-                    Cerchi una soluzione o hai un'idea o un progetto da affrontare nel mondo digitale?
+                    {copy("Cerchi una soluzione o hai un'idea o un progetto da affrontare nel mondo digitale?", "Are you looking for a solution, or do you have an idea or a digital project in mind?")}
                   </h2>
                 </div>
                 <div
@@ -340,10 +339,9 @@ export function InnovaCoPage() {
                   style={{ opacity: 0, transform: 'translateY(26px)' }}
                 >
                   <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy max-w-[1100px] lg:max-w-[1320px] leading-tight">
-                    Offri soluzioni innovative e vuoi metterle al
+                    {copy("Offri soluzioni innovative e vuoi metterle al", "Do you offer innovative solutions that could")}
                     <br className="hidden lg:block" />
-                    {' '}servizio delle imprese?
-                  </h2>
+                    {' '}{copy("servizio delle imprese?", "benefit businesses?")}</h2>
                 </div>
                 <div
                   ref={q3WrapRef}
@@ -351,7 +349,7 @@ export function InnovaCoPage() {
                   style={{ opacity: 0, transform: 'translateY(26px)' }}
                 >
                   <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy max-w-[1100px] lg:max-w-[1320px] leading-tight">
-                    Allora sei nel posto giusto.
+                    {copy("Allora sei nel posto giusto.", "You’re in the right place.")}
                   </h2>
                 </div>
               </div>
@@ -376,7 +374,7 @@ export function InnovaCoPage() {
               <h2
                 className="text-[34px] lg:text-[44px] font-light text-white/90 px-6 text-center mb-10 sm:mb-14"
               >
-                Cosa troverai in Innova.CO
+                {copy("Cosa troverai in Innova.CO", "What you’ll find in Innova.CO")}
               </h2>
 
               <div className="relative w-[90%] sm:w-full max-w-[600px] h-[260px] sm:h-[300px]">
@@ -402,7 +400,7 @@ export function InnovaCoPage() {
           {/* 4. Come puoi partecipare */}
           <div className="pt-20 sm:pt-28 pb-20 reveal-element">
             <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy mb-10">
-              Come puoi partecipare?
+              {copy("Come puoi partecipare?", "How can you take part?")}
             </h2>
 
             <div className="max-w-[900px] mx-auto">
@@ -422,7 +420,7 @@ export function InnovaCoPage() {
                       tab === 'offro' ? 'text-brand-navy' : 'text-brand-navy/50'
                     }`}
                   >
-                    Offro un servizio
+                    {copy("Offro un servizio", "I offer a service")}
                   </span>
                 </button>
 
@@ -441,7 +439,7 @@ export function InnovaCoPage() {
                       tab === 'cerco' ? 'text-brand-navy' : 'text-brand-navy/50'
                     }`}
                   >
-                    Cerco una soluzione
+                    {copy("Cerco una soluzione", "I’m looking for a solution")}
                   </span>
                 </button>
               </div>
@@ -467,7 +465,7 @@ export function InnovaCoPage() {
           {/* 5. La community oggi */}
           <div className="pb-20 reveal-element">
             <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy pb-4">
-              La community oggi
+              {copy("La community oggi", "The community today")}
             </h2>
             <div className="border-b border-brand-navy/10 mb-6" />
 
@@ -489,7 +487,7 @@ export function InnovaCoPage() {
                     rel="noopener noreferrer"
                     className="self-start inline-flex items-center whitespace-nowrap bg-brand-ice text-brand-dark-navy font-semibold text-base px-5 py-2.5 rounded-[12px] shadow-[0_4px_10px_rgba(1,49,103,0.18)] hover:shadow-[0_6px_16px_rgba(1,49,103,0.25)] hover:-translate-y-0.5 transition-all duration-300"
                   >
-                    Visita il sito
+                    {copy("Visita il sito", "Visit website")}
                   </a>
                 </li>
               ))}
@@ -506,7 +504,7 @@ export function InnovaCoPage() {
                   }}
                   className="inline-flex items-center gap-2 bg-brand-ice text-brand-dark-navy font-semibold text-base px-6 py-3 rounded-[12px] shadow-[-4px_-4px_10px_rgba(255,255,255,0.9),6px_6px_16px_rgba(164,177,188,0.6)] transition-all duration-300"
                 >
-                  {showAllMembers ? 'Mostra meno' : `Vedi tutti (${COMMUNITY_MEMBERS.length})`}
+                  {showAllMembers ? copy('Mostra meno', "Show less") : copy(`Vedi tutti (${COMMUNITY_MEMBERS.length})`, `View all (${COMMUNITY_MEMBERS.length})`)}
                   <ChevronDown className={`size-4 transition-transform duration-300 ${showAllMembers ? 'rotate-180' : ''}`} />
                 </button>
               </div>
@@ -517,8 +515,8 @@ export function InnovaCoPage() {
               <table className="w-full min-w-[720px] border-collapse">
                 <thead>
                   <tr className="border-b border-brand-navy/15 text-left">
-                    <th className="pb-4 pr-4 font-semibold text-brand-navy text-sm w-32">Azienda</th>
-                    <th className="pb-4 pr-4 font-semibold text-brand-navy text-sm">Descrizione</th>
+                    <th className="pb-4 pr-4 font-semibold text-brand-navy text-sm w-32">{copy("Azienda", "Company")}</th>
+                    <th className="pb-4 pr-4 font-semibold text-brand-navy text-sm">{copy("Descrizione", "Description")}</th>
                     <th className="pb-4 font-semibold text-brand-navy text-sm whitespace-nowrap">&nbsp;</th>
                   </tr>
                 </thead>
@@ -550,7 +548,7 @@ export function InnovaCoPage() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center whitespace-nowrap bg-brand-ice text-brand-dark-navy font-semibold text-base px-5 py-2.5 rounded-[12px] shadow-[0_4px_10px_rgba(1,49,103,0.18)] hover:shadow-[0_6px_16px_rgba(1,49,103,0.25)] hover:-translate-y-0.5 transition-all duration-300"
                         >
-                          Visita il sito
+                          {copy("Visita il sito", "Visit website")}
                         </a>
                       </td>
                     </tr>
@@ -572,14 +570,11 @@ export function InnovaCoPage() {
               >
                 {/* Da computer: 3 righe fisse e interlinea più stretta, così "Un" non resta da solo */}
                 <h2 className="text-[34px] lg:text-[44px] font-light text-brand-pale-blue mb-6 leading-[1.1] lg:leading-[1.05]">
-                  <span className="lg:whitespace-nowrap">Un ecosistema</span>
+                  <span className="lg:whitespace-nowrap">{copy("Un ecosistema", "An ecosystem")}</span>
                   <br />
-                  che cresce<br className="max-lg:hidden" /> con te
-                </h2>
+                  {copy("che cresce", "that grows")}<br className="max-lg:hidden" />{copy(" con te", " with you")}</h2>
                 <p className="text-base lg:text-xl text-white/85 leading-relaxed">
-                  Ogni nuova azienda, ogni nuova competenza rende questa community più forte.
-                  Siamo ancora all'inizio, ma il valore è già tutto qui: connessioni vere, idee
-                  concrete, voglia di fare.
+                  {copy("Ogni nuova azienda, ogni nuova competenza rende questa community più forte. Siamo ancora all'inizio, ma il valore è già tutto qui: connessioni vere, idee concrete, voglia di fare.", "Each new business and each new skill strengthens our community. We’re just getting started, and members are already making connections and turning ideas into projects.")}
                 </p>
               </div>
               <div className="rounded-[20px] overflow-hidden min-h-[280px]">
@@ -595,11 +590,10 @@ export function InnovaCoPage() {
           {/* 7. Hai domande */}
           <div className="pb-20 lg:pb-28 reveal-element">
             <div className="shadow-box grid grid-cols-1 lg:grid-cols-2 gap-8 items-center !p-10 sm:!p-14">
-              <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy">Hai domande?</h2>
+              <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy">{copy("Hai domande?", "Have questions?")}</h2>
               <div>
                 <p className="text-base lg:text-xl text-brand-dark-navy/80 leading-relaxed mb-4">
-                  Scrivici, chiamaci o vieni a trovarci: la trasformazione digitale non è un
-                  percorso da fare da soli.
+                  {copy("Scrivici, chiamaci o vieni a trovarci: la trasformazione digitale non è un percorso da fare da soli.", "Write to us, give us a call or come and visit. We can help you take the next step in your digital transformation.")}
                 </p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm sm:text-base">
                   <a

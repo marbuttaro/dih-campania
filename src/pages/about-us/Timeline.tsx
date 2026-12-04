@@ -1,23 +1,23 @@
+import { copy } from '../../i18n/copy'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 const TIMELINE: { year: string; title: ReactNode; body: ReactNode }[] = [
   {
     year: '2017',
-    title: <>Nasce <br />l’associazione</>,
+    title: <>{copy("Nasce ", "Founding ")}<br />{copy("l’associazione", "the association")}</>,
     body: (
       <>
-        Il Campania Digital Innovation Hub nasce il 24 luglio 2017 dall’unione delle territoriali campane di <strong>Confindustria</strong> e <strong>Ance Campania.</strong> Successivamente entrano <strong>TIM, WindTre e Netgroup.</strong>
+        {copy("Il Campania Digital Innovation Hub nasce il 24 luglio 2017 dall’unione delle territoriali campane di ", "Campania Digital Innovation Hub was founded on 24 July 2017 by the regional branches of ")}<strong>Confindustria</strong>{copy(" e ", " and ")}<strong>Ance Campania.</strong>{copy(" Successivamente entrano ", " They were later joined by ")}<strong>{copy("TIM, WindTre e Netgroup.", "TIM, WindTre and Netgroup.")}</strong>
       </>
     ),
   },
   {
     year: '2021',
-    title: <>Nasce la <br />società</>,
+    title: <>{copy("Nasce la ", "Establishing the ")}<br />{copy("società", "company")}</>,
     body: (
       <>
-        Nasce a Napoli la società Campania DIH, dedicata a <strong>consulenza, digitalizzazione e innovazione</strong> per PMI, imprenditori e professionisti.
-      </>
+        {copy("Nasce a Napoli la società Campania DIH, dedicata a ", "Campania DIH was founded in Naples to offer ")}<strong>{copy("consulenza, digitalizzazione e innovazione", "consultancy, digitalisation and innovation services")}</strong>{copy(" per PMI, imprenditori e professionisti.", " to SMEs, entrepreneurs and professionals.")}</>
     ),
   },
   {
@@ -25,8 +25,7 @@ const TIMELINE: { year: string; title: ReactNode; body: ReactNode }[] = [
     title: 'Edih PRIDE',
     body: (
       <>
-        Campania DIH coordina EDIH PRIDE, <strong>tra i primi European Digital Innovation Hub</strong> italiani finanziati dalla Commissione Europea, insieme a un qualificato partenariato industriale e scientifico.
-      </>
+        {copy("Campania DIH coordina EDIH PRIDE, ", "Campania DIH coordinates EDIH PRIDE, ")}<strong>{copy("tra i primi European Digital Innovation Hub", "one of the first Italian European Digital Innovation Hubs")}</strong>{copy(" italiani finanziati dalla Commissione Europea, insieme a un qualificato partenariato industriale e scientifico.", " funded by the European Commission, together with industrial and scientific partners.")}</>
     ),
   },
   {
@@ -34,16 +33,16 @@ const TIMELINE: { year: string; title: ReactNode; body: ReactNode }[] = [
     title: 'ConfInHub',
     body: (
       <>
-        Campania DIH entra nella rete di ConfINHub, il <strong>Polo Nazionale di Innovazione Digitale di Confindustria,</strong> nato nell’ambito di un progetto <strong>finanziato dal PNRR.</strong>
+        {copy("Campania DIH entra nella rete di ConfINHub, il ", "Campania DIH joins ConfINHub, ")}<strong>{copy("Polo Nazionale di Innovazione Digitale di Confindustria,", "Confindustria’s national digital innovation hub,")}</strong>{copy(" nato nell’ambito di un progetto ", " established through a project ")}<strong>{copy("finanziato dal PNRR.", "funded by Italy’s National Recovery and Resilience Plan.")}</strong>
       </>
     ),
   },
   {
     year: '2026',
-    title: <>Nasce <br />Innova.CO</>,
+    title: <>{copy("Nasce ", "Founding ")}<br />Innova.CO</>,
     body: (
       <>
-        Il Campania DIH continua la sua evoluzione e dà vita a Innova.Co., <strong>una community dedicata a innovatori, imprese e nuove opportunità di collaborazione.</strong>
+        {copy("Il Campania DIH continua la sua evoluzione e dà vita a Innova.Co., ", "Campania DIH launches Innova.Co., ")}<strong>{copy("una community dedicata a innovatori, imprese e nuove opportunità di collaborazione.", "a community for innovators and businesses to find new opportunities to work together.")}</strong>
       </>
     ),
   },
@@ -174,8 +173,7 @@ export function Timeline() {
   return (
     <section ref={sectionRef} className="w-full max-w-[1200px] mx-auto mb-40 lg:mb-56 reveal-element">
       <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-[1.2] mb-14 lg:mb-20" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-        L’hub che evolve a<br className="hidden sm:block" /> supporto della transizione<br className="hidden sm:block" /> sicura delle imprese
-      </h2>
+        {copy("L’hub che evolve a", "A hub that evolves to")}<br className="hidden sm:block" />{copy(" supporto della transizione", " help businesses navigate")}<br className="hidden sm:block" />{copy(" sicura delle imprese", " change securely")}</h2>
 
       {/* Desktop: alternating pills joined by a continuous snake line around the year circles */}
       <div className="hidden lg:block relative max-w-[1100px] mx-auto" style={{ fontFamily: 'Montserrat, sans-serif' }}>

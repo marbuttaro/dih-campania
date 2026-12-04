@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
@@ -57,12 +58,12 @@ function Lightbox({
           className="fixed inset-0 z-50 flex flex-col text-white focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0"
         >
           <Dialog.Title className="sr-only">
-            {gallery.label} – {gallery.caption}: foto {index + 1} di {count}
+            {gallery.label} – {gallery.caption}{copy(": foto ", ": photo ")}{index + 1}{copy(" di ", " of ")}{count}
           </Dialog.Title>
           <div className="flex justify-end px-4 sm:px-8 py-4">
             <Dialog.Close className="inline-flex size-10 items-center justify-center rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 transition-colors">
               <X className="size-5" />
-              <span className="sr-only">Chiudi</span>
+              <span className="sr-only">{copy("Chiudi", "Close")}</span>
             </Dialog.Close>
           </div>
 
@@ -76,24 +77,24 @@ function Lightbox({
               setTouchX(null)
             }}
           >
-            <button type="button" onClick={() => go(-1)} aria-label="Foto precedente" className={cn(lightArrow, 'hidden sm:inline-flex')}>
+            <button type="button" onClick={() => go(-1)} aria-label={copy("Foto precedente", "Previous photo")} className={cn(lightArrow, 'hidden sm:inline-flex')}>
               <ArrowLeft className="size-5" />
             </button>
             <img
               key={photo.src}
               src={photo.src}
-              alt={`${gallery.label}, ${gallery.caption} – foto ${index + 1}`}
+              alt={copy(`${gallery.label}, ${gallery.caption} – foto ${index + 1}`, `${gallery.label}, ${gallery.caption} – photo ${index + 1}`)}
               width={photo.width}
               height={photo.height}
               className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
             />
-            <button type="button" onClick={() => go(1)} aria-label="Foto successiva" className={cn(lightArrow, 'hidden sm:inline-flex')}>
+            <button type="button" onClick={() => go(1)} aria-label={copy("Foto successiva", "Next photo")} className={cn(lightArrow, 'hidden sm:inline-flex')}>
               <ArrowRight className="size-5" />
             </button>
           </div>
 
           <div className="flex items-center justify-between sm:justify-center gap-4 px-4 py-4">
-            <button type="button" onClick={() => go(-1)} aria-label="Foto precedente" className={cn(lightArrow, 'sm:hidden')}>
+            <button type="button" onClick={() => go(-1)} aria-label={copy("Foto precedente", "Previous photo")} className={cn(lightArrow, 'sm:hidden')}>
               <ArrowLeft className="size-5" />
             </button>
             <div className="text-center text-xs sm:text-sm" style={font}>
@@ -104,7 +105,7 @@ function Lightbox({
                 {index + 1} / {count}
               </p>
             </div>
-            <button type="button" onClick={() => go(1)} aria-label="Foto successiva" className={cn(lightArrow, 'sm:hidden')}>
+            <button type="button" onClick={() => go(1)} aria-label={copy("Foto successiva", "Next photo")} className={cn(lightArrow, 'sm:hidden')}>
               <ArrowRight className="size-5" />
             </button>
           </div>
@@ -159,7 +160,7 @@ function GalleryStrip({ gallery }: { gallery: EventGallery }) {
             key={photo.src}
             type="button"
             onClick={() => setOpen(i)}
-            aria-label={`Apri foto ${i + 1} di ${gallery.photos.length}`}
+            aria-label={copy(`Apri foto ${i + 1} di ${gallery.photos.length}`, `Open photo ${i + 1} of ${gallery.photos.length}`)}
             className="group snap-start shrink-0 overflow-hidden rounded-[20px] shadow-[0_10px_24px_rgba(1,49,103,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013167]"
           >
             <img
@@ -177,10 +178,10 @@ function GalleryStrip({ gallery }: { gallery: EventGallery }) {
       <figcaption className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <Caption gallery={gallery} />
         <div className="flex gap-3 shrink-0">
-          <button type="button" onClick={() => scroll(-1)} disabled={edges.start} aria-label="Foto precedenti" className={arrowClass}>
+          <button type="button" onClick={() => scroll(-1)} disabled={edges.start} aria-label={copy("Foto precedenti", "Previous photos")} className={arrowClass}>
             <ArrowLeft className="size-4" />
           </button>
-          <button type="button" onClick={() => scroll(1)} disabled={edges.end} aria-label="Foto successive" className={arrowClass}>
+          <button type="button" onClick={() => scroll(1)} disabled={edges.end} aria-label={copy("Foto successive", "Next photos")} className={arrowClass}>
             <ArrowRight className="size-4" />
           </button>
         </div>
@@ -197,7 +198,7 @@ export function EventGalleries() {
   return (
     <section aria-labelledby="dai-nostri-eventi" className="mt-24 lg:mt-32">
       <h2 id="dai-nostri-eventi" className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-tight mb-10" style={font}>
-        Dai nostri eventi
+        {copy("Dai nostri eventi", "From our events")}
       </h2>
       <div className="space-y-16">
         {EVENT_GALLERIES.map((gallery) => (

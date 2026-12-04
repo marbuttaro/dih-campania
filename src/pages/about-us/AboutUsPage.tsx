@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useEffect } from 'react'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
@@ -52,11 +53,11 @@ export function AboutUsPage() {
           {/* Fills the first viewport so the next section starts below the fold */}
           <div className="min-h-[calc(100svh-8rem)] sm:min-h-[calc(100svh-9rem)] flex flex-col justify-center text-center max-w-[840px] mx-auto pb-10 mb-6 sm:pb-24 sm:mb-16 reveal-element">
             <h1 className="text-[36px] lg:text-[52px] font-light text-brand-dark-navy leading-[1.2] mb-6 tracking-tight">
-              Costruiamo insieme<br />
-              il Futuro Digitale.
+              {copy("Costruiamo insieme", "Building our")}<br />
+              {copy("il Futuro Digitale.", "digital future together.")}
             </h1>
             <p className="text-base lg:text-2xl text-brand-navy font-medium leading-relaxed max-w-[760px] mx-auto" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-              Un ecosistema che abilita innovazione, ricerca e sviluppo per imprese e PA.
+              {copy("Un ecosistema che abilita innovazione, ricerca e sviluppo per imprese e PA.", "Connecting businesses and public bodies with innovation, research and development.")}
             </p>
           </div>
 
@@ -64,15 +65,14 @@ export function AboutUsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-8 lg:gap-16 w-full max-w-[1200px] mx-auto mb-24 items-center reveal-element reveal-delay-100">
             <div>
               <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-[1.15]" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-                Un punto di riferimento per l’innovazione in Campania
+                {copy("Un punto di riferimento per l’innovazione in Campania", "A hub for innovation in Campania")}
               </h2>
             </div>
             <div className="space-y-6 text-base lg:text-xl text-brand-navy leading-relaxed font-normal [&_strong]:font-semibold" style={{ fontFamily: 'Montserrat, sans-serif' }}>
               <p>
-                Dal 2017, il Campania Digital Innovation Hub – Rete Confindustria <strong>supporta imprese e Pubblica Amministrazione nella trasformazione digitale e sostenibile</strong>, connettendo esigenze territoriali, competenze e tecnologie.
-              </p>
+                {copy("Dal 2017, il Campania Digital Innovation Hub – Rete Confindustria ", "Since 2017, Campania Digital Innovation Hub, part of the Confindustria network, ")}<strong>{copy("supporta imprese e Pubblica Amministrazione nella trasformazione digitale e sostenibile", "has supported businesses and public bodies through digital and sustainable transformation")}</strong>{copy(", connettendo esigenze territoriali, competenze e tecnologie.", ", connecting local needs with expertise and technology.")}</p>
               <p>
-                Opera in ambiti quali digitalizzazione, Cybersecurity, Intelligenza Artificiale, High Performance Computing e sostenibilità, trasformando i bisogni in azioni concrete.
+                {copy("Opera in ambiti quali digitalizzazione, Cybersecurity, Intelligenza Artificiale, High Performance Computing e sostenibilità, trasformando i bisogni in azioni concrete.", "We work in digitalisation, cybersecurity, artificial intelligence, high-performance computing and sustainability, turning identified needs into practical projects.")}
               </p>
             </div>
           </div>
@@ -101,7 +101,7 @@ export function AboutUsPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 lg:gap-10 items-center">
                   <div>
                     <h3 className="text-3xl sm:text-[32px] font-light text-white/90 tracking-tight" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-                      I Soci
+                      {copy("I Soci", "Our members")}
                     </h3>
                   </div>
                   <div className="grid grid-cols-2 xl:grid-cols-3 gap-4">
@@ -130,10 +130,9 @@ export function AboutUsPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 lg:gap-10 items-center">
                   <div>
                     <h3 className="text-3xl sm:text-[32px] font-light text-white/90 tracking-tight" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-                      Partner
+                      {copy("Partner", "Technology")}
                       <br className="hidden lg:block" />
-                      {' '}tecnologici
-                    </h3>
+                      {' '}{copy("tecnologici", "technology partners")}</h3>
                   </div>
                   <div className="grid grid-cols-3 gap-3 sm:gap-4">
                     {[
@@ -161,7 +160,7 @@ export function AboutUsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-8 lg:gap-16 w-full max-w-[1200px] mx-auto mb-20 items-center reveal-element">
             <div>
               <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-tight" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-                Le persone
+                {copy("Le persone", "Our people")}
               </h2>
             </div>
             <div
@@ -169,7 +168,7 @@ export function AboutUsPage() {
               
             >
               <p className="text-base lg:text-xl text-brand-dark-navy/85 font-normal leading-relaxed">
-                Il Campania DIH dal 2017 supporta attività di ricerca, orientamento e sviluppo di progetti di DT a favore delle imprese. Guidato da un senior strategic PM, il team è composto da esperti in innovazione tecnologica ed in settori umanistici per sostenere e accompagnare i processi di innovazione, trasformazione tech e digital di imprese e PA ed è coadiuvata da specialisti di settore ed innovation manager.
+                {copy("Il Campania DIH dal 2017 supporta attività di ricerca, orientamento e sviluppo di progetti di DT a favore delle imprese. Guidato da un senior strategic PM, il team è composto da esperti in innovazione tecnologica ed in settori umanistici per sostenere e accompagnare i processi di innovazione, trasformazione tech e digital di imprese e PA ed è coadiuvata da specialisti di settore ed innovation manager.", "Since 2017, Campania DIH has helped businesses research, plan and develop digital transformation projects. Led by a senior strategic project manager, our team combines technology and humanities expertise with the experience of industry specialists and innovation managers to support businesses and public bodies.")}
               </p>
             </div>
           </div>
@@ -177,7 +176,7 @@ export function AboutUsPage() {
           {/* 7. CdA Section */}
           <div className="w-full max-w-[1200px] mx-auto mb-24 reveal-element reveal-delay-100">
             <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy mb-8 leading-tight" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-              CdA
+              {copy("CdA", "Board of directors")}
             </h2>
             
             <div className="space-y-6">
@@ -185,11 +184,11 @@ export function AboutUsPage() {
               <div className="flex flex-col md:flex-row md:justify-center gap-6 [&>*]:md:w-[calc((100%-3rem)/3)]">
                 <div className="shadow-box bg-white/[0.15] p-6 rounded-[20px] flex flex-col justify-center items-center text-center">
                   <span className="text-lg font-medium text-brand-dark-navy">Maurizio Manfellotto</span>
-                  <span className="text-sm font-semibold text-brand-navy mt-1.5">Presidente</span>
+                  <span className="text-sm font-semibold text-brand-navy mt-1.5">{copy("Presidente", "Chair")}</span>
                 </div>
                 <div className="shadow-box bg-white/[0.15] p-6 rounded-[20px] flex flex-col justify-center items-center text-center">
                   <span className="text-lg font-medium text-brand-dark-navy">Edoardo Imperiale</span>
-                  <span className="text-sm font-semibold text-brand-navy mt-1.5">Amministratore Delegato</span>
+                  <span className="text-sm font-semibold text-brand-navy mt-1.5">{copy("Amministratore Delegato", "Chief executive officer")}</span>
                 </div>
               </div>
 
@@ -199,7 +198,7 @@ export function AboutUsPage() {
                   className="text-lg sm:text-xl font-medium text-brand-navy uppercase tracking-widest"
                   style={{ fontFamily: 'Montserrat, sans-serif' }}
                 >
-                  Consiglieri
+                  {copy("Consiglieri", "Board members")}
                 </h3>
                 <div className="w-12 h-0.5 bg-brand-navy/20 mx-auto mt-3" />
               </div>
@@ -237,7 +236,7 @@ export function AboutUsPage() {
           {/* 8. La struttura organizzativa Section */}
           <div className="w-full max-w-[1200px] mx-auto mb-20 lg:mb-28 reveal-element reveal-delay-200">
             <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy mb-10 tracking-tight">
-              La struttura organizzativa
+              {copy("La struttura organizzativa", "Our organisation")}
             </h2>
 
             <TeamGrid />

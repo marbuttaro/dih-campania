@@ -1,3 +1,5 @@
+import { siteLocale } from '../../lib/language'
+import { copy } from '../../i18n/copy'
 export type EventPhoto = { url: string; caption: string }
 
 export type EventItem = {
@@ -34,9 +36,9 @@ export function sortEvents<T extends Pick<EventItem, 'date'>>(events: T[], today
   return [...upcoming, ...past]
 }
 
-export const MONTHS = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre']
-const MONTHS_SHORT = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
-const WEEKDAYS = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato']
+export const MONTHS = [copy('Gennaio', "January"), copy('Febbraio', "February"), copy('Marzo', "March"), copy('Aprile', "April"), copy('Maggio', "May"), copy('Giugno', "June"), copy('Luglio', "July"), copy('Agosto', "August"), copy('Settembre', "September"), copy('Ottobre', "October"), copy('Novembre', "November"), copy('Dicembre', "December")]
+const shortMonth = new Intl.DateTimeFormat(siteLocale(), { month: 'short' })
+const WEEKDAYS = [copy('Domenica', "Sunday"), copy('Lunedì', "Monday"), copy('Martedì', "Tuesday"), copy('Mercoledì', "Wednesday"), copy('Giovedì', "Thursday"), copy('Venerdì', "Friday"), copy('Sabato', "Saturday")]
 
 // Dates are parsed as local days so they never shift with the timezone
 export const parseDate = (iso: string) => {
@@ -47,7 +49,7 @@ export const parseDate = (iso: string) => {
 export const toIso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
-export const monthShort = (d: Date) => MONTHS_SHORT[d.getMonth()]
+export const monthShort = (d: Date) => shortMonth.format(d).replace('.', '')
 
 /** "Lunedì 26/10" */
 export const dayLabel = (d: Date) => `${WEEKDAYS[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`

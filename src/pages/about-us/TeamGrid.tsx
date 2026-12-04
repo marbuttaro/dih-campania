@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -67,7 +68,7 @@ export function TeamGrid() {
               key={person.name}
               type="button"
               onClick={() => goTo(i)}
-              aria-label={`Vai a ${person.name}`}
+              aria-label={copy(`Vai a ${person.name}`, `Go to ${person.name}`)}
               aria-current={i === active ? 'true' : undefined}
               className={cn(
                 'h-2 rounded-full transition-all duration-300 cursor-pointer',

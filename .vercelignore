@@ -2,3 +2,4 @@ public/assets/*.mov
 public/assets/*.mp4
 .env
 .env.*
+**/__pycache__/

@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 export type GalleryPhoto = {
   /** Versione grande, aperta nel visore */
   src: string
@@ -31,7 +32,7 @@ export const EVENT_GALLERIES: EventGallery[] = [
   {
     id: 'talk-infosfera-2026-11-11',
     label: 'Talk Infosfera',
-    caption: '«Intelligenza Artificiale tra opportunità e cambiamenti». Napoli, Città della Scienza, 11 novembre 2026',
+    caption: copy('«Intelligenza Artificiale tra opportunità e cambiamenti». Napoli, Città della Scienza, 11 novembre 2026', "“Artificial intelligence: opportunities and change”. Città della Scienza, Naples, 11 November 2026"),
     photos: photos('talk-infosfera-2026-11-11', [
       [960, 1200],
       [960, 1200],
@@ -42,7 +43,7 @@ export const EVENT_GALLERIES: EventGallery[] = [
   {
     id: 'pride-2026-04-28',
     label: 'PRIDE',
-    caption: 'Risultati, Impatti e Visioni per la Trasformazione Digitale. Napoli, 28 aprile 2026',
+    caption: copy('Risultati, Impatti e Visioni per la Trasformazione Digitale. Napoli, 28 aprile 2026', "Results, impacts and visions for digital transformation. Naples, 28 April 2026"),
     photos: photos('pride-2026-04-28', [
       [1200, 1600],
       [1200, 1600],

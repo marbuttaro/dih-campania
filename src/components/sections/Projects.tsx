@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { FlipHorizontal } from 'lucide-react'
@@ -8,17 +9,17 @@ const PROJECT_CARDS = [
   {
     front: '/assets/card_1_front.svg',
     back: '/assets/card_rear.svg',
-    role: 'Capofila e coordinatore',
+    role: copy('Capofila e coordinatore', "Lead partner and coordinator"),
     description:
-      "P.R.I.D.E., Polo Regionale per l'Innovazione Digitale Evoluta, rientra tra i primi tredici European Digital Innovation Hub italiani finanziati dalla Commissione Europea.",
+      copy("P.R.I.D.E., Polo Regionale per l'Innovazione Digitale Evoluta, rientra tra i primi tredici European Digital Innovation Hub italiani finanziati dalla Commissione Europea.", "P.R.I.D.E., the Regional Hub for Advanced Digital Innovation, is one of Italy’s first thirteen European Digital Innovation Hubs funded by the European Commission."),
     link: 'https://www.edih-pride.eu/',
   },
   {
     front: '/assets/card_2_front.svg',
     back: '/assets/card_rear.svg',
-    role: 'Partner / Spoke del network nazionale DIH',
+    role: copy('Partner / Spoke del network nazionale DIH', "Partner / regional hub in the national DIH network"),
     description:
-      "ConfIN‑Hub è il polo nazionale di innovazione digitale promosso da Confindustria e finanziato dal MIMIT – PNRR, al quale il Campania DIH partecipa come spoke del network nazionale dei DIH. Il progetto consente l'erogazione su scala nazionale di servizi standardizzati di assessment digitale, cybersecurity e data readiness, valorizzando un metodo di lavoro comune e rafforzando il coordinamento tra territori, filiere e imprese.",
+      copy("ConfIN‑Hub è il polo nazionale di innovazione digitale promosso da Confindustria e finanziato dal MIMIT – PNRR, al quale il Campania DIH partecipa come spoke del network nazionale dei DIH. Il progetto consente l'erogazione su scala nazionale di servizi standardizzati di assessment digitale, cybersecurity e data readiness, valorizzando un metodo di lavoro comune e rafforzando il coordinamento tra territori, filiere e imprese.", "ConfIN-Hub is Confindustria’s national digital innovation hub, funded by the Ministry of Enterprises and Made in Italy under Italy’s National Recovery and Resilience Plan. Campania DIH participates as a regional hub in the national DIH network. The project provides standardised digital, cybersecurity and data readiness assessments nationwide and strengthens coordination across regions, supply chains and businesses."),
     link: 'https://innovationhub.confindustria.it/',
   },
   {
@@ -26,7 +27,7 @@ const PROJECT_CARDS = [
     back: '/assets/card_rear.svg',
     role: 'Partner',
     description:
-      "Progetto focalizzato sulla digitalizzazione delle filiere Automotive e Aerospace attraverso l'adozione delle tecnologie High Perfomance Computing e Intelligenza Artificiale. L'iniziativa supporta le imprese attraverso assessment di maturità digitale e definizione di roadmap tecnologiche, favorendo l'adozione di soluzioni avanzate e il trasferimento tecnologico in settori industriali ad alta complessità.",
+      copy("Progetto focalizzato sulla digitalizzazione delle filiere Automotive e Aerospace attraverso l'adozione delle tecnologie High Perfomance Computing e Intelligenza Artificiale. L'iniziativa supporta le imprese attraverso assessment di maturità digitale e definizione di roadmap tecnologiche, favorendo l'adozione di soluzioni avanzate e il trasferimento tecnologico in settori industriali ad alta complessità.", "This project promotes high-performance computing and artificial intelligence in the automotive and aerospace supply chains. Digital maturity assessments and technology roadmaps help businesses adopt advanced solutions and transfer technology in these complex industries."),
     link: 'https://edih-damas.it/',
   },
 ]
@@ -50,7 +51,7 @@ function CardBack({
         />
         <div className="absolute inset-0 flex flex-col p-5 pt-16 text-left">
           <p className="text-xs font-semibold text-brand-navy/70 mb-0.5">
-            Ruolo del Campania DIH:
+            {copy("Ruolo del Campania DIH:", "Campania DIH’s role:")}
           </p>
           <p className="text-sm font-bold text-brand-navy mb-2 leading-snug">
             {card.role}
@@ -64,7 +65,7 @@ function CardBack({
             rel="noopener noreferrer"
             className="mt-3 self-center inline-block whitespace-nowrap bg-brand-ice/30 text-brand-dark-navy px-9 py-2.5 rounded-lg text-sm font-semibold border-0 cursor-pointer shadow-[0_8px_22px_rgba(0,0,0,0.22)] no-underline"
           >
-            Scopri di più
+            {copy("Scopri di più", "Find out more")}
           </a>
         </div>
       </>
@@ -80,7 +81,7 @@ function CardBack({
       />
       <div className="absolute inset-x-0 top-[14%] bottom-[23%] px-[13%] text-left overflow-hidden flex flex-col justify-center">
         <p className="text-xs sm:text-[13px] font-semibold text-brand-navy/70 mb-0.5">
-          Ruolo del Campania DIH:
+          {copy("Ruolo del Campania DIH:", "Campania DIH’s role:")}
         </p>
         <p className="text-sm sm:text-base font-bold text-brand-navy mb-3 leading-snug">
           {card.role}
@@ -96,7 +97,7 @@ function CardBack({
         className="absolute left-1/2 -translate-x-1/2 inline-block bg-brand-ice/30 text-brand-dark-navy px-9 py-3.5 rounded-lg font-semibold border-0 cursor-pointer shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.28)] no-underline"
         style={{ top: '79%' }}
       >
-        Scopri di più
+        {copy("Scopri di più", "Find out more")}
       </a>
     </>
   )
@@ -148,7 +149,7 @@ export function Projects() {
             className="text-[34px] lg:text-[44px] font-light text-brand-navy"
             style={{ y }}
           >
-            Progetti
+            {copy("Progetti", "Projects")}
           </motion.h2>
         </div>
 
@@ -192,7 +193,7 @@ export function Projects() {
                           className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-white/70 text-brand-dark-navy px-3.5 py-2 rounded-lg text-[13px] font-semibold shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                         >
                           <FlipHorizontal className="size-4" />
-                          Gira
+                          {copy("Gira", "Turn card over")}
                         </button>
                       )}
                     </div>
@@ -205,7 +206,7 @@ export function Projects() {
                           className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-white/70 text-brand-dark-navy px-3.5 py-2 rounded-lg text-[13px] font-semibold shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                         >
                           <FlipHorizontal className="size-4" />
-                          Gira
+                          {copy("Gira", "Turn card over")}
                         </button>
                       )}
                     </div>
@@ -250,7 +251,7 @@ export function Projects() {
             href="/progetti"
             className="bg-brand-navy text-white px-10 py-3.5 rounded-[12px] text-base font-semibold transition-all duration-300 hover:bg-brand-dark-navy hover:-translate-y-0.5 no-underline"
           >
-            Vedi tutti i progetti
+            {copy("Vedi tutti i progetti", "View all projects")}
           </a>
         </div>
       </div>

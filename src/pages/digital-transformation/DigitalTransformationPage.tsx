@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useContactRequest } from '@/lib/useContactRequest'
 import { useState, useEffect } from 'react'
 import { ArrowLeft } from 'lucide-react'
@@ -74,7 +75,7 @@ export function DigitalTransformationPage() {
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors mb-6 reveal-element no-underline"
           >
             <ArrowLeft className="size-4" />
-            Torna ai servizi
+            {copy("Torna ai servizi", "Back to services")}
           </a>
 
           {/* 1. Hero Section Content: Two Columns */}
@@ -82,12 +83,12 @@ export function DigitalTransformationPage() {
             {/* Left Column: Text & Metrics */}
             <div className="flex-[1.1] text-left reveal-element">
               <h1 className="text-[36px] lg:text-[52px] font-light text-brand-dark-navy leading-[1.2] mb-6 tracking-tight">
-                Accompagnare la<br />
-                trasformazione digitale<br />
-                delle imprese campane
+                {copy("Accompagnare la", "Supporting")}<br />
+                {copy("trasformazione digitale", "digital transformation")}<br />
+                {copy("delle imprese campane", "for businesses in Campania")}
               </h1>
               <p className="text-sm sm:text-base text-brand-dark-navy/85 font-normal leading-relaxed mb-10 max-w-[540px]">
-                Campania DIH supporta le imprese nella loro evoluzione digitale e sostenibile attraverso interventi concreti che partono dalla valutazione dei digital needs aziendali sulla base dei quali costruire una roadmap di implementazione.
+                {copy("Campania DIH supporta le imprese nella loro evoluzione digitale e sostenibile attraverso interventi concreti che partono dalla valutazione dei digital needs aziendali sulla base dei quali costruire una roadmap di implementazione.", "We help businesses in Campania plan digital and sustainable development. We start by assessing your digital needs, then draw up a roadmap for implementation.")}
               </p>
 
               {/* Clean White Metric Card matching mockup */}
@@ -96,8 +97,8 @@ export function DigitalTransformationPage() {
                   +230
                 </span>
                 <span className="text-sm sm:text-base font-semibold text-brand-dark-navy leading-snug">
-                  Servizi Erogati<br />
-                  dal 2018
+                  {copy("Servizi Erogati", "Services delivered")}<br />
+                  {copy("dal 2018", "since 2018")}
                 </span>
               </div>
             </div>
@@ -107,7 +108,7 @@ export function DigitalTransformationPage() {
               <div className="relative rounded-[20px] overflow-hidden shadow-box max-w-[420px] w-full aspect-[4/5] bg-brand-dark-navy/10" style={{ padding: 0 }}>
                 <img
                   src="/assets/immagine.png"
-                  alt="Trasformazione Digitale"
+                  alt={copy("Trasformazione Digitale", "Digital transformation")}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   className="block"
                 />
@@ -122,12 +123,12 @@ export function DigitalTransformationPage() {
                 First Digital<br /> Assessment
               </h2>
               <p className="text-lg md:text-[22px] font-light text-brand-navy leading-tight">
-                Misurare la maturità digitale per guidare la trasformazione
+                {copy("Misurare la maturità digitale per guidare la trasformazione", "Measure digital maturity to guide transformation")}
               </p>
             </div>
             <div className="md:basis-[62%]">
               <p className="text-sm sm:text-base text-brand-dark-navy/80 leading-relaxed font-normal">
-                Il Campania DIH accompagna le imprese nella trasformazione digitale attraverso un assessment strutturato che analizza processi, tecnologie, competenze e organizzazione. Dalla diagnosi dei digital needs alla definizione di una roadmap personalizzata, per innovare in modo consapevole e sostenibile.
+                {copy("Il Campania DIH accompagna le imprese nella trasformazione digitale attraverso un assessment strutturato che analizza processi, tecnologie, competenze e organizzazione. Dalla diagnosi dei digital needs alla definizione di una roadmap personalizzata, per innovare in modo consapevole e sostenibile.", "Our structured assessment looks at processes, technologies, skills and organisation. We identify digital needs and develop a tailored roadmap so you can plan innovation with confidence and sustainability in mind.")}
               </p>
             </div>
           </div>
@@ -138,39 +139,36 @@ export function DigitalTransformationPage() {
             {/* Card 1: Perché partire dall'assessment */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-100">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/contesto.svg" alt="Perché partire dall'assessment" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/contesto.svg" alt={copy("Perché partire dall'assessment", "Why start with an assessment?")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Perché partire<br />dall'assessment
-              </h3>
+                {copy("Perché partire", "Why start with")}<br />{copy("dall'assessment", "an assessment?")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                La trasformazione digitale richiede prima di tutto una conoscenza chiara del punto di partenza. Il First Digital Assessment misura il livello di maturità digitale dell'impresa, evidenzia punti di forza e criticità e individua i principali gap tecnologici, organizzativi e di competenze.
+                {copy("La trasformazione digitale richiede prima di tutto una conoscenza chiara del punto di partenza. Il First Digital Assessment misura il livello di maturità digitale dell'impresa, evidenzia punti di forza e criticità e individua i principali gap tecnologici, organizzativi e di competenze.", "Understanding your starting point is essential. The First Digital Assessment measures digital maturity, identifies strengths and weaknesses, and highlights gaps in technology, organisation and skills.")}
               </p>
             </div>
 
             {/* Card 2: Come si sviluppa l'analisi */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-200">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/analisi.svg" alt="Come si sviluppa l'analisi" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/analisi.svg" alt={copy("Come si sviluppa l'analisi", "How the analysis works")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Come si sviluppa<br />l'analisi
-              </h3>
+                {copy("Come si sviluppa", "How the analysis")}<br />{copy("l'analisi", "works")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                L'assessment combina interviste strutturate e analisi dei principali processi aziendali: produzione, logistica, marketing, amministrazione, risorse umane e sostenibilità. La valutazione considera tecnologie, organizzazione e competenze per restituire una lettura integrata della capacità dell'impresa di affrontare la transizione digitale.
+                {copy("L'assessment combina interviste strutturate e analisi dei principali processi aziendali: produzione, logistica, marketing, amministrazione, risorse umane e sostenibilità. La valutazione considera tecnologie, organizzazione e competenze per restituire una lettura integrata della capacità dell'impresa di affrontare la transizione digitale.", "The assessment combines structured interviews with a review of key business processes, from production and logistics to marketing, administration, human resources and sustainability. We consider technology, organisation and skills together to assess how prepared your business is for digital change.")}
               </p>
             </div>
 
             {/* Card 3: Dalla diagnosi alla roadmap */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-300">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/metodo.svg" alt="Dalla diagnosi alla roadmap" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/metodo.svg" alt={copy("Dalla diagnosi alla roadmap", "From diagnosis to a roadmap")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Dalla diagnosi<br />alla roadmap
-              </h3>
+                {copy("Dalla diagnosi", "From diagnosis")}<br />{copy("alla roadmap", "to a roadmap")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                Il percorso si conclude con un report personalizzato che individua priorità e opportunità di intervento e definisce una roadmap di innovazione. L'obiettivo è orientare gli investimenti verso soluzioni realmente coerenti con le esigenze dell'impresa, migliorando efficienza, competitività e sostenibilità.
+                {copy("Il percorso si conclude con un report personalizzato che individua priorità e opportunità di intervento e definisce una roadmap di innovazione. L'obiettivo è orientare gli investimenti verso soluzioni realmente coerenti con le esigenze dell'impresa, migliorando efficienza, competitività e sostenibilità.", "You receive a report that identifies priorities and opportunities and sets out an innovation roadmap. It helps you direct investment where it can improve efficiency, competitiveness and sustainability.")}
               </p>
             </div>
           </div>
@@ -178,7 +176,7 @@ export function DigitalTransformationPage() {
           {/* 4. Bottom Context Quote */}
           <div className="max-w-[920px] mx-auto text-center mb-24 px-4 reveal-element">
             <p className="text-sm sm:text-base text-brand-dark-navy/90 leading-relaxed font-normal">
-              In un territorio dove l'innovazione si intreccia con il patrimonio produttivo locale, il First Digital Assessment rappresenta quindi uno strumento di crescita e consapevolezza: un punto di partenza per accompagnare le imprese campane verso un futuro più connesso, sostenibile e intelligente.
+              {copy("In un territorio dove l'innovazione si intreccia con il patrimonio produttivo locale, il First Digital Assessment rappresenta quindi uno strumento di crescita e consapevolezza: un punto di partenza per accompagnare le imprese campane verso un futuro più connesso, sostenibile e intelligente.", "Campania’s innovative industries build on a rich manufacturing heritage. The First Digital Assessment helps businesses understand where they stand and plan for a more connected, sustainable and technology-driven future.")}
             </p>
           </div>
 
@@ -194,10 +192,10 @@ export function DigitalTransformationPage() {
 
               <div className="relative z-10 text-center mb-8">
                 <h2 className="text-[34px] leading-[1.1] sm:leading-normal font-light mb-2 text-white tracking-tight">
-                  Richiedi il tuo assessment
+                  {copy("Richiedi il tuo assessment", "Request your assessment")}
                 </h2>
                 <p className="text-sm sm:text-base text-brand-light-blue/80 font-normal">
-                  Compila il form e prenota il tuo appuntamento
+                  {copy("Compila il form e prenota il tuo appuntamento", "Fill in the form to book an appointment")}
                 </p>
               </div>
 
@@ -208,8 +206,8 @@ export function DigitalTransformationPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-semibold mb-2">Richiesta Inviata!</h3>
-                  <p className="text-brand-light-blue/80">Grazie, ti contatteremo il prima possibile per fissare l'assessment.</p>
+                  <h3 className="text-2xl font-semibold mb-2">{copy("Richiesta Inviata!", "Request sent!")}</h3>
+                  <p className="text-brand-light-blue/80">{copy("Grazie, ti contatteremo il prima possibile per fissare l'assessment.", "Thank you, we'll contact you as soon as possible to fix the setup.")}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
@@ -275,7 +273,7 @@ export function DigitalTransformationPage() {
                       type="submit" disabled={sending}
                       className="w-full bg-brand-navy text-white hover:bg-brand-light-blue hover:text-brand-dark-navy transition-all duration-300 font-semibold py-4 rounded-[12px] shadow-[0_4px_15px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 border border-white/10 cursor-pointer"
                     >
-                      Invia Richiesta
+                      {copy("Invia Richiesta", "Send request")}
                     </button>
                   </div>
                 </form>

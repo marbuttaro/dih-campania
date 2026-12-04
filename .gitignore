@@ -36,3 +36,4 @@ migration-data/
 public/assets/*.mov
 .env.infosfera-test
 public/assets/pdfjs/
+**/__pycache__/

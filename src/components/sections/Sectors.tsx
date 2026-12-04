@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import type { ComponentType, SVGProps } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
@@ -27,19 +28,19 @@ function Hanger({ strokeWidth = 2, ...props }: SVGProps<SVGSVGElement>) {
 }
 
 const SECTORS: { label: string; icon: ComponentType<SVGProps<SVGSVGElement>>; iconClassName?: string }[] = [
-  { label: 'Agro-alimentare, agritech e filiere localizzate', icon: Sprout },
-  { label: 'Moda, Made in Italy e design', icon: Hanger },
-  { label: 'Trasporto e logistica', icon: Truck },
-  { label: 'Infrastrutture smart', icon: Building2 },
-  { label: 'Turismo, patrimonio culturale e industrie creative', icon: Landmark },
-  { label: 'Aerospazio e difesa', icon: Rocket },
-  { label: 'Biotecnologie', icon: Dna, iconClassName: '-rotate-45' },
+  { label: copy('Agro-alimentare, agritech e filiere localizzate', "Agri-food, agritech and local supply chains"), icon: Sprout },
+  { label: copy('Moda, Made in Italy e design', "Fashion, Italian manufacturing and design"), icon: Hanger },
+  { label: copy('Trasporto e logistica', "Transport and logistics"), icon: Truck },
+  { label: copy('Infrastrutture smart', "Smart infrastructure"), icon: Building2 },
+  { label: copy('Turismo, patrimonio culturale e industrie creative', "Tourism, cultural heritage and creative industries"), icon: Landmark },
+  { label: copy('Aerospazio e difesa', "Aerospace and defence"), icon: Rocket },
+  { label: copy('Biotecnologie', "Biotechnology"), icon: Dna, iconClassName: '-rotate-45' },
   { label: 'Healthcare', icon: HeartPulse },
-  { label: 'Industria manifatturiera', icon: Factory },
-  { label: 'Energia, ambiente e costruzioni sostenibili', icon: Leaf },
+  { label: copy('Industria manifatturiera', "Manufacturing"), icon: Factory },
+  { label: copy('Energia, ambiente e costruzioni sostenibili', "Energy, environment and sustainable construction"), icon: Leaf },
   { label: 'Automotive', icon: Car },
-  { label: 'Economia del mare', icon: Anchor },
-  { label: 'Tecnologie ICT ed emergenti', icon: Cpu },
+  { label: copy('Economia del mare', "Maritime economy"), icon: Anchor },
+  { label: copy('Tecnologie ICT ed emergenti', "ICT and emerging technologies"), icon: Cpu },
 ]
 
 // Cards rise and fade in as they scroll into view, staggered across each row of four
@@ -59,12 +60,11 @@ export function Sectors() {
       {/* On desktop title and text sit side by side, so the intro fills the row next to the first card */}
       <div className="sm:col-span-2 lg:col-span-3 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10 pb-4 sm:pb-0 sm:pr-4 lg:pr-8">
         <h2 className="shrink-0 text-[34px] lg:text-[44px] font-light text-brand-navy leading-[1.1] tracking-tight">
-          In quali settori
+          {copy("In quali settori", "Which sectors")}
           <br className="hidden lg:block" />
-          {' '}opera?
-        </h2>
+          {' '}{copy("opera?", "do we work with?")}</h2>
         <p className="lg:border-l lg:border-brand-light-blue lg:pl-10 text-base lg:text-xl font-normal text-brand-navy/85 leading-[1.4] text-pretty">
-          Il Campania DIH opera trasversalmente affiancando imprese di tutte le dimensioni, settori e filiere produttive
+          {copy("Il Campania DIH opera trasversalmente affiancando imprese di tutte le dimensioni, settori e filiere produttive", "Campania DIH works with businesses of every size across industries and supply chains.")}
         </p>
       </div>
 

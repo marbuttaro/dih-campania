@@ -1,16 +1,18 @@
+import { siteLocale } from '../../lib/language'
+import { copy } from '../../i18n/copy'
 import { Temporal } from '@js-temporal/polyfill'
 import { GIORNI_IN_SCADENZA, type AmbitoId, type Bando, type DestinatarioId, type Livello, type StatoFiltro } from './bandiData'
 
 export type Stato = 'in-scadenza' | 'aperto' | 'in-apertura' | 'chiuso' | 'informativo' | 'incerto' | 'sospeso'
 
 export const STATO_LABEL: Record<Stato, string> = {
-  'in-scadenza': 'In scadenza',
-  aperto: 'Aperto',
-  'in-apertura': 'In apertura',
-  chiuso: 'Scaduto / chiuso',
-  sospeso: 'Sospeso',
-  informativo: 'Informazione',
-  incerto: 'Stato da verificare',
+  'in-scadenza': copy('In scadenza', "Closing soon"),
+  aperto: copy('Aperto', "Open"),
+  'in-apertura': copy('In apertura', "Opening soon"),
+  chiuso: copy('Scaduto / chiuso', "Expired / closed"),
+  sospeso: copy('Sospeso', "Suspended"),
+  informativo: copy('Informazione', "Information"),
+  incerto: copy('Stato da verificare', "Status to be confirmed"),
 }
 
 const STATO_ORDINE: Record<Stato, number> = { 'in-scadenza': 0, aperto: 1, 'in-apertura': 2, sospeso: 3, incerto: 4, chiuso: 5, informativo: 6 }
@@ -50,8 +52,8 @@ export function statoBando(bando: Bando, oggi: Date): Stato {
   return bando.modalita === 'scadenza' && !bando.scadenza ? 'incerto' : 'aperto'
 }
 
-const fmtData = new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, day: 'numeric', month: 'short', year: 'numeric' })
-const fmtOra = new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' })
+const fmtData = new Intl.DateTimeFormat(siteLocale(), { timeZone: FUSO, day: 'numeric', month: 'short', year: 'numeric' })
+const fmtOra = new Intl.DateTimeFormat(siteLocale(), { timeZone: FUSO, hour: '2-digit', minute: '2-digit' })
 
 /** "15 dic 2026" (senza il punto che Intl aggiunge ad alcuni mesi abbreviati) */
 export function formatData(iso: string) {
@@ -60,51 +62,51 @@ export function formatData(iso: string) {
 
 function formatDataOra(iso: string) {
   const data = formatData(iso)
-  return iso.includes('T') ? `${data}, ore ${fmtOra.format(istante(iso))}` : data
+  return iso.includes('T') ? copy(`${data}, ore ${fmtOra.format(istante(iso))}`, `${data} at ${fmtOra.format(istante(iso))}`) : data
 }
 
 function traGiorni(n: number) {
-  if (n === 0) return 'oggi'
-  if (n === 1) return 'domani'
-  return `tra ${n} giorni`
+  if (n === 0) return copy('oggi', "today")
+  if (n === 1) return copy('domani', "tomorrow")
+  return copy(`tra ${n} giorni`, `in ${n} days`)
 }
 
 /** Riga "Scadenza" della card: testo principale in grassetto + dettaglio */
 export function testoScadenza(bando: Bando, oggi: Date): { principale: string; dettaglio?: string } {
   const stato = statoBando(bando, oggi)
 
-  if (stato === 'informativo') return { principale: 'Nessuna candidatura prevista' }
-  if (stato === 'incerto') return { principale: 'Disponibilità da verificare' }
-  if (stato === 'sospeso') return { principale: 'Presentazione delle domande sospesa' }
+  if (stato === 'informativo') return { principale: copy('Nessuna candidatura prevista', "No application required") }
+  if (stato === 'incerto') return { principale: copy('Disponibilità da verificare', "Availability to be confirmed") }
+  if (stato === 'sospeso') return { principale: copy('Presentazione delle domande sospesa', "Applications suspended") }
   if (stato === 'chiuso') {
-    return { principale: 'Chiuso', dettaglio: bando.scadenza ? `· ultimo termine ${formatDataOra(bando.scadenza)}` : undefined }
+    return { principale: copy('Chiuso', "Closed"), dettaglio: bando.scadenza ? copy(`· ultimo termine ${formatDataOra(bando.scadenza)}`, `· last deadline ${formatDataOra(bando.scadenza)}`) : undefined }
   }
 
   if (stato === 'in-apertura' && bando.apertura) {
     const chiusura =
       bando.modalita === 'scadenza' && bando.scadenza
-        ? `chiude il ${formatData(bando.scadenza)}`
+        ? copy(`chiude il ${formatData(bando.scadenza)}`, `closes on ${formatData(bando.scadenza)}`)
         : bando.modalita === 'sportello'
-          ? 'a sportello'
+          ? copy('a sportello', "rolling applications")
           : undefined
-    return { principale: `Apre il ${formatData(bando.apertura)}`, dettaglio: chiusura }
+    return { principale: copy(`Apre il ${formatData(bando.apertura)}`, `Opens on ${formatData(bando.apertura)}`), dettaglio: chiusura }
   }
 
-  if (bando.modalita === 'sportello') return { principale: 'A sportello', dettaglio: 'fino a esaurimento fondi' }
-  if (bando.modalita === 'ricorrente') return { principale: 'Ogni anno', dettaglio: bando.noteTermini }
+  if (bando.modalita === 'sportello') return { principale: copy('A sportello', "Rolling applications"), dettaglio: copy('fino a esaurimento fondi', "until funds run out") }
+  if (bando.modalita === 'ricorrente') return { principale: copy('Ogni anno', "Every year"), dettaglio: bando.noteTermini }
 
   if (bando.scadenza) {
     const giorni = giorniA(bando.scadenza, oggi)
     if (stato === 'in-scadenza') {
       return {
-        principale: giorni <= 1 ? `Scade ${traGiorni(giorni)}` : `Scade tra ${giorni} giorni`,
+        principale: giorni <= 1 ? copy(`Scade ${traGiorni(giorni)}`, `Closes ${traGiorni(giorni)}`) : copy(`Scade tra ${giorni} giorni`, `Closes in ${giorni} days`),
         dettaglio: formatDataOra(bando.scadenza),
       }
     }
-    return { principale: `Scade il ${formatData(bando.scadenza)}`, dettaglio: traGiorni(giorni) }
+    return { principale: copy(`Scade il ${formatData(bando.scadenza)}`, `Closes on ${formatData(bando.scadenza)}`), dettaglio: traGiorni(giorni) }
   }
 
-  return { principale: 'Aperto' }
+  return { principale: copy('Aperto', "Open") }
 }
 
 export function ordinaBandi(bandi: Bando[], oggi: Date) {
@@ -123,12 +125,12 @@ export function ordinaBandi(bandi: Bando[], oggi: Date) {
 }
 
 export const FASCE_BUDGET = [
-  { value: 'meno-1m', label: 'Meno di 1 milione di euro' },
-  { value: '1m-10m', label: 'Da 1 a meno di 10 milioni di euro' },
-  { value: '10m-100m', label: 'Da 10 a meno di 100 milioni di euro' },
-  { value: 'da-100m', label: 'Da 100 milioni di euro' },
-  { value: 'parziale', label: 'Solo importi parziali o per progetto' },
-  { value: 'assente', label: 'Importo non indicato' },
+  { value: 'meno-1m', label: copy('Meno di 1 milione di euro', "Under €1 million") },
+  { value: '1m-10m', label: copy('Da 1 a meno di 10 milioni di euro', "€1 million to under €10 million") },
+  { value: '10m-100m', label: copy('Da 10 a meno di 100 milioni di euro', "€10 million to under €100 million") },
+  { value: 'da-100m', label: copy('Da 100 milioni di euro', "€100 million or more") },
+  { value: 'parziale', label: copy('Solo importi parziali o per progetto', "Partial or per-project amounts only") },
+  { value: 'assente', label: copy('Importo non indicato', "Amount unspecified") },
 ] as const
 export type FasciaBudget = (typeof FASCE_BUDGET)[number]['value']
 

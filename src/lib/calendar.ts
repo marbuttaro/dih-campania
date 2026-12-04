@@ -1,8 +1,10 @@
+import { isEnglish } from './language'
+import { englishEvent, type EventEnglish } from './translations'
 import { useEffect, useMemo, useState } from 'react'
 import { requireSupabase } from './supabase'
 import { sortEvents, todayInRome, type EventItem, type EventPhoto } from '../pages/eventi/eventsData'
 
-export type CalendarEvent = EventItem & { published: boolean; version: number; report: string; photos: EventPhoto[] }
+export type CalendarEvent = EventItem & { en?: EventEnglish | null; published: boolean; version: number; report: string; photos: EventPhoto[] }
 export type EventInput = Omit<CalendarEvent, 'id' | 'version'>
 export function useRomeDate() {
   const [day, setDay] = useState(() => todayInRome())
@@ -36,7 +38,8 @@ export function usePublicEvents(detailId: string | null = null) {
       if (detailId === null) return listEvents(true)
       const {data,error} = await requireSupabase().from('calendar_events').select('*').eq('id',detailId).eq('published',true).limit(1)
       if (error) throw error
-      return data as EventItem[]
+      const rows = data as CalendarEvent[]
+      return isEnglish() ? rows.map(englishEvent) : rows
     }
     load().then(rows => {
       if (alive) { setEvents(rows); setState('ready') }
@@ -54,11 +57,12 @@ export async function listEvents(published = false): Promise<EventItem[]> {
   for (let offset=0; ; offset+=200) {
     const table = requireSupabase().from('calendar_events')
     const query = published
-      ? table.select('id,title,description,date,time,location,image,registration_url').eq('published',true)
+      ? table.select(isEnglish() ? 'id,title,description,date,time,location,image,registration_url,en' : 'id,title,description,date,time,location,image,registration_url').eq('published',true)
       : table.select('*')
     const {data,error} = await query.order('id').range(offset,offset+199)
     if (error) throw new Error('Impossibile caricare gli eventi.')
-    rows.push(...data as EventItem[])
+    const batch = data as CalendarEvent[]
+    rows.push(...(published && isEnglish() ? batch.map(englishEvent) : batch))
     if (data.length < 200) break
   }
   return sortEvents(rows)

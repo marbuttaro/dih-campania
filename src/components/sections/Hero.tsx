@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
@@ -95,7 +96,7 @@ export function Hero() {
         <div className="max-w-[950px] flex flex-col items-center">
           <h1 className="mb-8 text-[2.15rem] sm:text-6xl lg:text-[4.2rem] font-medium text-white leading-[1.1] flex flex-col items-center">
             <BlurText
-              text="Il punto di riferimento per"
+              text={copy("Il punto di riferimento per", "Your regional hub for")}
               delay={100}
               stepDuration={0.45}
               animateBy="words"
@@ -104,7 +105,7 @@ export function Hero() {
               startDelay={0}
             />
             <BlurText
-              text={'la trasformazione digitale.'}
+              text={copy('la trasformazione digitale.', "digital transformation.")}
               delay={100}
               stepDuration={0.45}
               animateBy="words"
@@ -121,14 +122,14 @@ export function Hero() {
             className="flex flex-col items-center"
           >
             <p className="mb-10 max-w-[720px] text-base sm:text-lg lg:text-xl text-white/80 leading-relaxed text-center">
-              Accompagniamo imprese e PMI campane nel percorso verso <br className="hidden sm:inline" />
-              l'innovazione tecnologica, la sostenibilità e la competitività.
+              {copy("Accompagniamo imprese e PMI campane nel percorso verso ", "We help businesses and SMEs in Campania pursue ")}<br className="hidden sm:inline" />
+              {copy("l'innovazione tecnologica, la sostenibilità e la competitività.", "technological innovation, sustainability and competitiveness.")}
             </p>
             <a
               href="/servizi"
               className="btn-outline px-8 py-3.5"
             >
-              Scopri di più
+              {copy("Scopri di più", "Find out more")}
             </a>
           </motion.div>
         </div>
@@ -138,7 +139,7 @@ export function Hero() {
         {headlines.length ? (
           <NewsTicker items={headlines} />
         ) : (
-          <a href="/news" className="px-8 underline">Scopri tutte le news e le opportunità di Campania DIH ↗</a>
+          <a href="/news" className="px-8 underline">{copy("Scopri tutte le news e le opportunità di Campania DIH ↗", "Explore all Campania DIH news and opportunities ↗")}</a>
         )}
       </div>
     </section>

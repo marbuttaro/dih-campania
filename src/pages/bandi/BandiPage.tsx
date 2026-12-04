@@ -1,3 +1,5 @@
+import { siteLocale } from '../../lib/language'
+import { copy } from '../../i18n/copy'
 import { listBandi, type BandoRecord } from '@/lib/bandi'
 import { ConsulenzaDialog } from './ConsulenzaDialog'
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
@@ -36,16 +38,23 @@ const Consultazione = createContext<(bando: Bando | null, trigger: HTMLElement) 
 
 // I bandi di esempio servono solo a vedere la struttura: in locale o con ?demo nell'URL
 const DEMO = import.meta.env.DEV || new URLSearchParams(window.location.search).has('demo')
+const levelLabels: Record<Livello, string> = {
+  Regionale: copy('Regionale', 'Regional'),
+  Nazionale: copy('Nazionale', 'National'),
+  Europeo: copy('Europeo', 'European'),
+  Internazionale: copy('Internazionale', 'International'),
+}
+
 const STATI_FILTRO: { value: StatoFiltro; label: string }[] = [
-  { value: 'tutti', label: 'Tutti' },
-  { value: 'attivi', label: 'Aperti o in apertura' },
-  { value: 'aperti', label: 'Aperti' },
-  { value: 'in-scadenza', label: 'In scadenza' },
-  { value: 'in-apertura', label: 'In apertura' },
-  { value: 'chiusi', label: 'Scaduti o chiusi' },
-  { value: 'sospesi', label: 'Sospesi' },
-  { value: 'incerti', label: 'Stato da verificare' },
-  { value: 'informative', label: 'Pubblicazioni informative' },
+  { value: 'tutti', label: copy('Tutti', "All") },
+  { value: 'attivi', label: copy('Aperti o in apertura', "Open or opening soon") },
+  { value: 'aperti', label: copy('Aperti', "Open") },
+  { value: 'in-scadenza', label: copy('In scadenza', "Closing soon") },
+  { value: 'in-apertura', label: copy('In apertura', "Opening soon") },
+  { value: 'chiusi', label: copy('Scaduti o chiusi', "Expired or closed") },
+  { value: 'sospesi', label: copy('Sospesi', "Suspended") },
+  { value: 'incerti', label: copy('Stato da verificare', "Status to be confirmed") },
+  { value: 'informative', label: copy('Pubblicazioni informative', "Information notices") },
 ]
 
 const GLASS_PANEL =
@@ -112,20 +121,17 @@ function Hero({ oggi, catalogo, aggiornato }: { oggi: Date; catalogo: Bando[]; a
         <div className="reveal-element">
           {/* Hero corta (come Glossario e Innova.co): titolo 44 e testo 18 da computer */}
           <h1 className="text-[36px] lg:text-[44px] font-light text-brand-light-blue leading-[1.12] tracking-tight">
-            Bandi e opportunità
-            <br /> per innovare
-          </h1>
+            {copy("Bandi e opportunità", "Funding opportunities")}
+            <br />{copy(" per innovare", " for innovation")}</h1>
           <p className="mt-6 text-base lg:text-lg text-brand-light-blue/85 leading-relaxed max-w-[520px]">
-            Selezioniamo i bandi di enti pubblici e privati per digitalizzazione, cybersecurity, innovazione,
-            ricerca e sostenibilità. Li riassumiamo in modo chiaro e ti aiutiamo a capire se fanno per la tua
-            realtà.
+            {copy("Selezioniamo i bandi di enti pubblici e privati per digitalizzazione, cybersecurity, innovazione, ricerca e sostenibilità. Li riassumiamo in modo chiaro e ti aiutiamo a capire se fanno per la tua realtà.", "We select public and private funding calls for digitalisation, cybersecurity, innovation, research and sustainability. We explain each opportunity and help you decide whether it suits your organisation.")}
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <button type="button"
               onClick={e => consulta(null, e.currentTarget)}
               className="inline-flex items-center rounded-[8.6px] border border-white/40 bg-brand-dark-navy/50 backdrop-blur-md px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-brand-light-blue hover:text-brand-dark-navy hover:-translate-y-0.5 no-underline"
             >
-              Richiedi una consulenza
+              {copy("Richiedi una consulenza", "Request advice")}
             </button>
             <a
               href="#catalogo"
@@ -135,24 +141,23 @@ function Hero({ oggi, catalogo, aggiornato }: { oggi: Date; catalogo: Bando[]; a
               }}
               className="inline-flex items-center rounded-[8.6px] border border-white/40 bg-brand-light-blue/80 px-5 py-2.5 text-sm font-semibold text-brand-dark-navy shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-white hover:-translate-y-0.5 no-underline"
             >
-              Esplora tutti i bandi
+              {copy("Esplora tutti i bandi", "Explore all funding calls")}
             </a>
           </div>
         </div>
 
         <div className="reveal-element reveal-delay-200 lg:justify-self-end lg:max-w-[400px] border-l border-white/30 pl-6 py-2 text-white/90">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
-            {aggiornato ? 'Catalogo aggiornato al ' + formatData(aggiornato) : 'Catalogo bandi'}
+            {aggiornato ? copy('Catalogo aggiornato al ', 'Directory updated on ') + formatData(aggiornato) : copy('Catalogo bandi', "Funding directory")}
           </p>
           <p className="mt-3 text-sm">
             <strong className="font-semibold text-white">
-              {catalogo.length} schede
-            </strong>{' '}
-            in catalogo · <strong className="font-semibold text-white">{attivi}</strong>{' '}
-            {attivi === 1 ? 'aperto o in apertura' : 'aperti o in apertura'}
+              {catalogo.length}{copy(" schede", " entries")}</strong>{' '}
+            {copy("in catalogo · ", "in the directory · ")}<strong className="font-semibold text-white">{attivi}</strong>{' '}
+            {attivi === 1 ? copy('aperto o in apertura', "open or opening soon") : copy('aperti o in apertura', "open or opening soon")}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-white/80">
-            Le schede raccolgono bandi, aggiornamenti e pubblicazioni dell’archivio Campania DIH.
+            {copy("Le schede raccolgono bandi, aggiornamenti e pubblicazioni dell’archivio Campania DIH.", "Browse funding calls, updates and publications from the Campania DIH archive.")}
           </p>
         </div>
       </div>
@@ -208,12 +213,11 @@ function Orientamento({ oggi, catalogo, onApplica }: { oggi: Date; catalogo: Ban
       <div className={cn(GLASS_PANEL, 'grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-14 px-6 py-9 sm:px-12 sm:py-12 reveal-element')}>
         <div className="flex flex-col justify-center">
           <h2 className="text-2xl sm:text-[1.65rem] font-semibold text-brand-navy leading-tight">
-            Troviamo insieme le opportunità più adatte a te
+            {copy("Troviamo insieme le opportunità più adatte a te", "Find funding opportunities that suit your organisation")}
           </h2>
           <p className="mt-3 text-sm text-brand-dark-navy/75 leading-relaxed">
-            Tre domande, un clic per risposta.
-            <br /> Puoi fermarti quando vuoi.
-          </p>
+            {copy("Tre domande, un clic per risposta.", "Answer three questions with one click each.")}
+            <br />{copy(" Puoi fermarti quando vuoi.", " You can stop at any time.")}</p>
           <div className="mt-7 pt-7 border-t border-brand-navy/10">
             <button
               type="button"
@@ -223,7 +227,7 @@ function Orientamento({ oggi, catalogo, onApplica }: { oggi: Date; catalogo: Ban
               }}
               className={cn(NEUMORPHIC_BUTTON, 'px-5 py-2.5 text-sm font-semibold')}
             >
-              Preferisco vedere tutti i bandi
+              {copy("Preferisco vedere tutti i bandi", "Browse all funding calls")}
             </button>
           </div>
         </div>
@@ -233,7 +237,7 @@ function Orientamento({ oggi, catalogo, onApplica }: { oggi: Date; catalogo: Ban
             <div key={domanda.id} role="group" aria-labelledby={`domanda-${domanda.id}`}>
               <div className="flex items-center gap-4">
                 <span className="text-xs font-semibold text-brand-dark-navy">
-                  {step + 1} di {DOMANDE.length}
+                  {step + 1}{copy(" di ", " of ")}{DOMANDE.length}
                 </span>
                 <div className="flex gap-1.5" aria-hidden>
                   {DOMANDE.map((d, i) => (
@@ -288,8 +292,7 @@ function Orientamento({ oggi, catalogo, onApplica }: { oggi: Date; catalogo: Ban
                     onClick={() => setStep((s) => s - 1)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/70 hover:text-brand-navy cursor-pointer"
                   >
-                    <ArrowLeft className="size-3.5" /> Indietro
-                  </button>
+                    <ArrowLeft className="size-3.5" />{copy(" Indietro", " Back")}</button>
                 ) : (
                   <span />
                 )}
@@ -298,34 +301,34 @@ function Orientamento({ oggi, catalogo, onApplica }: { oggi: Date; catalogo: Ban
                   onClick={() => rispondi(undefined)}
                   className="text-xs font-semibold text-brand-dark-navy hover:text-brand-navy underline-offset-4 hover:underline cursor-pointer"
                 >
-                  Salta questa domanda
+                  {copy("Salta questa domanda", "Skip this question")}
                 </button>
               </div>
             </div>
           ) : (
             <div className="flex h-full flex-col justify-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-navy/70">Le tue risposte</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-navy/70">{copy("Le tue risposte", "Your answers")}</p>
               <h3 className="mt-3 text-xl sm:text-[1.4rem] font-medium text-brand-dark-navy">
                 {risultati === 0
-                  ? 'Al momento nessun bando corrisponde alle tue risposte'
+                  ? copy('Al momento nessun bando corrisponde alle tue risposte', "No funding calls currently match your answers")
                   : risultati === 1
-                    ? 'Abbiamo trovato 1 bando per te'
-                    : `Abbiamo trovato ${risultati} bandi per te`}
+                    ? copy('Abbiamo trovato 1 bando per te', "We found one funding call for you")
+                    : copy(`Abbiamo trovato ${risultati} bandi per te`, `We found ${risultati} funding calls for you`)}
               </h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {DOMANDE.map((d) => {
                   const scelta = d.opzioni.find((o) => o.value === risposte[d.id])
                   return (
                     <li key={d.id} className="rounded-full bg-white/70 border border-white px-3 py-1 text-xs text-brand-navy">
-                      {scelta?.label ?? 'Qualsiasi'}
+                      {scelta?.label ?? copy('Qualsiasi', "Any")}
                     </li>
                   )
                 })}
               </ul>
               <p className="mt-4 text-sm text-brand-dark-navy/75 leading-relaxed max-w-[520px]">
                 {risultati === 0
-                  ? 'Nuovi bandi vengono aggiunti di continuo. Raccontaci il tuo progetto: ti segnaliamo noi le opportunità in arrivo.'
-                  : 'Verifica i dettagli di ciascun bando o chiedi ai nostri consulenti se la tua impresa ha i requisiti.'}
+                  ? copy('Nuovi bandi vengono aggiunti di continuo. Raccontaci il tuo progetto: ti segnaliamo noi le opportunità in arrivo.', "New calls are added regularly. Tell us about your project and we’ll alert you to upcoming opportunities.")
+                  : copy('Verifica i dettagli di ciascun bando o chiedi ai nostri consulenti se la tua impresa ha i requisiti.', "Check the details of each call or ask our advisers whether your business meets the requirements.")}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 {risultati > 0 ? (
@@ -337,14 +340,14 @@ function Orientamento({ oggi, catalogo, onApplica }: { oggi: Date; catalogo: Ban
                     }}
                     className="inline-flex items-center gap-2 rounded-lg bg-brand-navy hover:bg-brand-dark-navy px-6 py-2.5 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(1,49,103,0.35)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                   >
-                    Vedi i bandi <ArrowRight className="size-4" />
+                    {copy("Vedi i bandi ", "View funding calls ")}<ArrowRight className="size-4" />
                   </button>
                 ) : (
                   <button type="button"
                     onClick={e => consulta(null, e.currentTarget)}
                     className="inline-flex items-center gap-2 rounded-lg bg-brand-navy hover:bg-brand-dark-navy px-6 py-2.5 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(1,49,103,0.35)] transition-all duration-300 hover:-translate-y-0.5 no-underline"
                   >
-                    Chiedi una consulenza <ArrowRight className="size-4" />
+                    {copy("Chiedi una consulenza ", "Request advice ")}<ArrowRight className="size-4" />
                   </button>
                 )}
                 <button
@@ -352,8 +355,7 @@ function Orientamento({ oggi, catalogo, onApplica }: { oggi: Date; catalogo: Ban
                   onClick={ricomincia}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/70 hover:text-brand-navy cursor-pointer"
                 >
-                  <RotateCcw className="size-3.5" /> Ricomincia
-                </button>
+                  <RotateCcw className="size-3.5" />{copy(" Ricomincia", " Start again")}</button>
               </div>
             </div>
           )}
@@ -423,15 +425,15 @@ function BandoCard({ bando, oggi }: { bando: Bando; oggi: Date }) {
   const dettagliId = `dettagli-${bando.id}`
 
   const voci: [string, string | undefined][] = [
-    [stato === 'informativo' ? 'Ente promotore' : 'Ente erogatore o promotore', bando.ente],
-    ['Livello territoriale', bando.livello],
-    ['Tipologia', bando.tipologia],
-    ['Ambiti', bando.ambiti.map(ambitoLabel).join(', ')],
-    ['Beneficiari / destinatari', bando.destinatari.map(destinatarioLabel).join(', ')],
-    ['Requisiti dei destinatari', bando.requisiti],
-    ['Budget', bando.budget ?? 'Non indicato nella fonte'],
-    ['Termini', bando.noteTermini && bando.modalita !== 'ricorrente' ? bando.noteTermini : undefined],
-    ['Il supporto del DIH', bando.coinvolgimentoDih],
+    [stato === 'informativo' ? copy('Ente promotore', "Promoting organisation") : copy('Ente erogatore o promotore', "Funding body or promoter"), bando.ente],
+    [copy('Livello territoriale', "Geographical scope"), levelLabels[bando.livello]],
+    [copy('Tipologia', "Type of funding"), bando.tipologia],
+    [copy('Ambiti', "Themes"), bando.ambiti.map(ambitoLabel).join(', ')],
+    [copy('Beneficiari / destinatari', "Beneficiaries / target groups"), bando.destinatari.map(destinatarioLabel).join(', ')],
+    [copy('Requisiti dei destinatari', "Eligibility requirements"), bando.requisiti],
+    ['Budget', bando.budget ?? copy('Non indicato nella fonte', "Not specified by the source")],
+    [copy('Termini', "Application period"), bando.noteTermini && bando.modalita !== 'ricorrente' ? bando.noteTermini : undefined],
+    [copy('Il supporto del DIH', "How Campania DIH can help"), bando.coinvolgimentoDih],
   ]
 
   return (
@@ -452,7 +454,7 @@ function BandoCard({ bando, oggi }: { bando: Bando; oggi: Date }) {
           onClick={() => setAperto((v) => !v)}
           aria-expanded={aperto}
           aria-controls={dettagliId}
-          aria-label={aperto ? `Chiudi i dettagli di ${bando.titolo}` : `Apri i dettagli di ${bando.titolo}`}
+          aria-label={aperto ? copy(`Chiudi i dettagli di ${bando.titolo}`, `Hide details for ${bando.titolo}`) : copy(`Apri i dettagli di ${bando.titolo}`, `Show details for ${bando.titolo}`)}
           className="flex size-[30px] shrink-0 items-center justify-center rounded-full border border-brand-dark-navy/25 bg-white text-brand-dark-navy transition-all duration-300 hover:border-brand-navy hover:bg-brand-ice cursor-pointer"
         >
           <Plus className={cn('size-3.5 transition-transform duration-300', aperto && 'rotate-45')} strokeWidth={2.5} />
@@ -491,20 +493,20 @@ function BandoCard({ bando, oggi }: { bando: Bando; oggi: Date }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy hover:bg-brand-dark-navy px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(1,49,103,0.3)] transition-all duration-300 hover:-translate-y-0.5 no-underline"
           >
-            Consulta la fonte <ArrowUpRight className="size-3.5" />
+            {copy("Consulta la fonte ", "View original source ")}<ArrowUpRight className="size-3.5" />
           </a>}
           {!BANDI_DEMO.some(d => d.id === bando.id) && (
             <button type="button"
               onClick={e => consulta(bando, e.currentTarget)}
               className="inline-flex items-center rounded-lg bg-brand-ice px-4 py-2 text-xs font-semibold text-brand-dark-navy shadow-[0_4px_10px_rgba(1,49,103,0.15)] transition-all duration-300 hover:-translate-y-0.5 no-underline"
             >
-              Chiedi una consulenza
+              {copy("Chiedi una consulenza", "Request advice")}
             </button>
           )}
         </div>
         {bando.pubblicazioni && (
           <div className="mt-4 border-t border-brand-navy/10 pt-3">
-            <p className="text-xs font-semibold text-brand-navy">Dall’archivio Campania DIH</p>
+            <p className="text-xs font-semibold text-brand-navy">{copy("Dall’archivio Campania DIH", "From the Campania DIH archive")}</p>
             <ul className="mt-1.5 space-y-2">
               {bando.pubblicazioni.map(p => (
                 <li key={p.wpId} className="text-xs">
@@ -520,14 +522,14 @@ function BandoCard({ bando, oggi }: { bando: Bando; oggi: Date }) {
             href={bando.approfondimento}
             className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-navy hover:underline underline-offset-4"
           >
-            Leggi l'approfondimento nelle news <ArrowRight className="size-3" />
+            {copy("Leggi l'approfondimento nelle news ", "Read the full news article ")}<ArrowRight className="size-3" />
           </a>
         )}
       </div>
 
       <div className="mt-auto pt-4">
         <div className="border-t border-brand-dark-navy/10 pt-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-dark-navy/60">Scadenza</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-dark-navy/60">{copy("Scadenza", "Deadline")}</p>
           <p className={cn('mt-0.5 text-sm', chiuso ? 'text-brand-dark-navy/55' : 'text-brand-dark-navy')}>
             <strong className="font-semibold">{scadenza.principale}</strong>
             {scadenza.dettaglio && <span className="ml-1.5 text-xs text-brand-dark-navy/60">{scadenza.dettaglio}</span>}
@@ -547,12 +549,12 @@ function Paginazione({ pagina, totale, onCambia }: { pagina: number; totale: num
   )
 
   return (
-    <nav aria-label="Paginazione bandi" className="mt-12 flex items-center gap-3 sm:gap-4">
+    <nav aria-label={copy("Paginazione bandi", "Funding directory pages")} className="mt-12 flex items-center gap-3 sm:gap-4">
       <button
         type="button"
         onClick={() => onCambia(pagina - 1)}
         disabled={pagina === 1}
-        aria-label="Pagina precedente"
+        aria-label={copy("Pagina precedente", "Previous page")}
         className={cn(NEUMORPHIC_BUTTON, 'size-11 text-brand-light-blue disabled:opacity-40 disabled:pointer-events-none')}
       >
         <ArrowLeft className="size-5" />
@@ -577,7 +579,7 @@ function Paginazione({ pagina, totale, onCambia }: { pagina: number; totale: num
         type="button"
         onClick={() => onCambia(pagina + 1)}
         disabled={pagina === totale}
-        aria-label="Pagina successiva"
+        aria-label={copy("Pagina successiva", "Next page")}
         className={cn(NEUMORPHIC_BUTTON, 'size-11 text-brand-light-blue disabled:opacity-40 disabled:pointer-events-none')}
       >
         <ArrowRight className="size-5" />
@@ -598,8 +600,8 @@ function Catalogo({
   catalogo: Bando[]
 }) {
   const consulta = useContext(Consultazione)
-  const enti = useMemo(() => [...new Set(catalogo.map(b => b.ente))].sort((a,b) => a.localeCompare(b, 'it')), [catalogo])
-  const tipologie = useMemo(() => [...new Set(catalogo.flatMap(b => b.tipologia ? [b.tipologia] : []))].sort((a,b) => a.localeCompare(b, 'it')), [catalogo])
+  const enti = useMemo(() => [...new Set(catalogo.map(b => b.ente))].sort((a,b) => a.localeCompare(b, siteLocale())), [catalogo])
+  const tipologie = useMemo(() => [...new Set(catalogo.flatMap(b => b.tipologia ? [b.tipologia] : []))].sort((a,b) => a.localeCompare(b, siteLocale())), [catalogo])
   // La pagina corrente vale solo per i filtri con cui è stata scelta: nuovi filtri = pagina 1
   const [scelta, setScelta] = useState({ filtri, pagina: 1 })
   const pagina = scelta.filtri === filtri ? scelta.pagina : 1
@@ -620,18 +622,15 @@ function Catalogo({
   return (
     <section id="catalogo" className="container-page mt-24 sm:mt-28 scroll-mt-28">
       <div className="reveal-element sm:px-[38px]">
-        <h2 className="text-3xl sm:text-[2.2rem] font-medium text-brand-navy">Esplora tutti i bandi</h2>
+        <h2 className="text-3xl sm:text-[2.2rem] font-medium text-brand-navy">{copy("Esplora tutti i bandi", "Explore all funding calls")}</h2>
         <p className="mt-2 text-sm sm:text-[15px] text-brand-navy/90 leading-relaxed max-w-[640px]">
-          Il catalogo completo, con ricerca libera e filtri. Apri un bando con + per vederne sintesi, requisiti,
-          budget e scadenza.
+          {copy("Il catalogo completo, con ricerca libera e filtri. Apri un bando con + per vederne sintesi, requisiti, budget e scadenza.", "Search and filter the full directory. Select + to see the summary, eligibility requirements, budget and deadline for a call.")}
         </p>
       </div>
 
       {DEMO && (
         <p className="mt-6 sm:mx-[38px] rounded-lg border border-dashed border-brand-navy/40 bg-white/40 px-4 py-2.5 text-xs text-brand-navy">
-          <strong>Modalità anteprima:</strong> oltre ai bandi reali sono mostrati {BANDI_DEMO.length} bandi di esempio.
-          Online, senza <code>?demo</code> nell'indirizzo, compaiono solo i bandi reali.
-        </p>
+          <strong>{copy("Modalità anteprima:", "Preview mode:")}</strong>{copy(" oltre ai bandi reali sono mostrati ", " alongside the published calls, this view shows ")}{BANDI_DEMO.length}{copy(" bandi di esempio. Online, senza ", " example calls. Without ")}<code>?demo</code>{copy(" nell'indirizzo, compaiono solo i bandi reali.", " in the URL, only published calls are shown.")}</p>
       )}
 
       <form
@@ -640,7 +639,7 @@ function Catalogo({
         className={cn(GLASS_PANEL, 'mt-8 px-6 py-8 sm:px-[38px] sm:py-10 reveal-element')}
       >
         <label htmlFor="cerca-bandi" className="block text-sm text-brand-navy">
-          Cerca
+          {copy("Cerca", "Search")}
         </label>
         <div className="relative mt-2">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-brand-navy/50" />
@@ -649,54 +648,54 @@ function Catalogo({
             type="search"
             value={filtri.testo}
             onChange={(e) => aggiorna({ testo: e.target.value })}
-            placeholder="Titolo, ente o parola chiave"
+            placeholder={copy("Titolo, ente o parola chiave", "Title, organisation or keyword")}
             className="w-full rounded-md border border-white/80 bg-white/60 py-2.5 pl-10 pr-4 text-sm text-brand-dark-navy placeholder:text-brand-navy/40 focus:outline-none focus:ring-2 focus:ring-brand-light-blue"
           />
         </div>
 
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <SelectFiltro
-            id="filtro-tipologia" label="Tipologia" value={filtri.tipologia}
+            id="filtro-tipologia" label={copy("Tipologia", "Type of funding")} value={filtri.tipologia}
             onChange={(v) => aggiorna({ tipologia: v })}
-            opzioni={[{ value: '', label: 'Tutte le tipologie' }, ...tipologie.map(value => ({ value, label: value }))]}
+            opzioni={[{ value: '', label: copy('Tutte le tipologie', "All funding types") }, ...tipologie.map(value => ({ value, label: value }))]}
           />
           <SelectFiltro
-            id="filtro-ente" label="Ente erogatore o promotore" value={filtri.ente}
+            id="filtro-ente" label={copy("Ente erogatore o promotore", "Funding body or promoter")} value={filtri.ente}
             onChange={(v) => aggiorna({ ente: v })}
-            opzioni={[{ value: '', label: 'Tutti gli enti' }, ...enti.map(value => ({ value, label: value }))]}
+            opzioni={[{ value: '', label: copy('Tutti gli enti', "All organisations") }, ...enti.map(value => ({ value, label: value }))]}
           />
           <SelectFiltro<FasciaBudget | ''>
-            id="filtro-budget" label="Budget complessivo" value={filtri.budget}
+            id="filtro-budget" label={copy("Budget complessivo", "Total budget")} value={filtri.budget}
             onChange={(v) => aggiorna({ budget: v })}
-            opzioni={[{ value: '', label: 'Tutti gli importi' }, ...FASCE_BUDGET]}
+            opzioni={[{ value: '', label: copy('Tutti gli importi', "All amounts") }, ...FASCE_BUDGET]}
           />
           <SelectFiltro
             id="filtro-ambito"
-            label="Ambito"
+            label={copy("Ambito", "Theme")}
             value={filtri.ambito}
             onChange={(v) => aggiorna({ ambito: v })}
-            opzioni={[{ value: '', label: 'Tutti gli ambiti' }, ...AMBITI.map((a) => ({ value: a.id, label: a.label }))]}
+            opzioni={[{ value: '', label: copy('Tutti gli ambiti', "All themes") }, ...AMBITI.map((a) => ({ value: a.id, label: a.label }))]}
           />
           <SelectFiltro
             id="filtro-destinatari"
-            label="Beneficiari"
+            label={copy("Beneficiari", "Beneficiaries")}
             value={filtri.destinatario}
             onChange={(v) => aggiorna({ destinatario: v })}
-            opzioni={[{ value: '', label: 'Tutti' }, ...DESTINATARI.map((d) => ({ value: d.id, label: d.label }))]}
+            opzioni={[{ value: '', label: copy('Tutti', "All") }, ...DESTINATARI.map((d) => ({ value: d.id, label: d.label }))]}
           />
           <SelectFiltro
             id="filtro-stato"
-            label="Stato"
+            label={copy("Stato", "Status")}
             value={filtri.stato}
             onChange={(v) => aggiorna({ stato: v })}
             opzioni={STATI_FILTRO}
           />
           <SelectFiltro
             id="filtro-livello"
-            label="Livello territoriale"
+            label={copy("Livello territoriale", "Geographical scope")}
             value={filtri.livello}
             onChange={(v) => aggiorna({ livello: v })}
-            opzioni={[{ value: '', label: 'Tutti' }, ...LIVELLI.map((l) => ({ value: l, label: l }))]}
+            opzioni={[{ value: '', label: copy('Tutti', "All") }, ...LIVELLI.map((l) => ({ value: l, label: levelLabels[l] }))]}
           />
         </div>
       </form>
@@ -704,8 +703,8 @@ function Catalogo({
       <div ref={gridRef} className="mt-12 sm:px-[38px] scroll-mt-28">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3" aria-live="polite">
           <p className="text-sm text-brand-navy">
-            {risultati.length === 1 ? '1 scheda' : `${risultati.length} schede`}
-            {filtriAttivi ? ' per i filtri selezionati' : ' in catalogo'}
+            {risultati.length === 1 ? copy('1 scheda', "1 entry") : copy(`${risultati.length} schede`, `${risultati.length} entries`)}
+            {filtriAttivi ? copy(' per i filtri selezionati', " for the selected filters") : copy(' in catalogo', " in the directory")}
           </p>
           {filtriAttivi && (
             <button
@@ -713,8 +712,7 @@ function Catalogo({
               onClick={() => setFiltri(FILTRI_VUOTI)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/70 hover:text-brand-navy cursor-pointer"
             >
-              <RotateCcw className="size-3.5" /> Azzera filtri
-            </button>
+              <RotateCcw className="size-3.5" />{copy(" Azzera filtri", " Reset filters")}</button>
           )}
         </div>
 
@@ -726,9 +724,9 @@ function Catalogo({
           </div>
         ) : (
           <div className="rounded-[10px] border border-white bg-white/60 px-6 py-10 text-center">
-            <p className="text-base font-semibold text-brand-dark-navy">Nessun bando corrisponde ai filtri scelti</p>
+            <p className="text-base font-semibold text-brand-dark-navy">{copy("Nessun bando corrisponde ai filtri scelti", "No funding calls match your filters")}</p>
             <p className="mt-2 text-sm text-brand-dark-navy/70">
-              Prova ad allargare la ricerca oppure chiedi ai nostri consulenti: ti segnaliamo le opportunità in arrivo.
+              {copy("Prova ad allargare la ricerca oppure chiedi ai nostri consulenti: ti segnaliamo le opportunità in arrivo.", "Try broadening your search or ask our advisers about upcoming opportunities.")}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <button
@@ -736,13 +734,13 @@ function Catalogo({
                 onClick={() => setFiltri(FILTRI_VUOTI)}
                 className={cn(NEUMORPHIC_BUTTON, 'px-5 py-2.5 text-sm font-semibold')}
               >
-                Azzera filtri
+                {copy("Azzera filtri", "Reset filters")}
               </button>
               <button type="button"
                 onClick={e => consulta(null, e.currentTarget)}
                 className="inline-flex items-center rounded-lg bg-brand-navy hover:bg-brand-dark-navy px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(1,49,103,0.35)] transition-all duration-300 hover:-translate-y-0.5 no-underline"
               >
-                Chiedi una consulenza
+                {copy("Chiedi una consulenza", "Request advice")}
               </button>
             </div>
           </div>
@@ -759,10 +757,10 @@ function Catalogo({
 /* -------------------------------------------------------------------------- */
 
 const SUPPORTO = [
-  { titolo: 'Verifica dei requisiti', testo: 'Una prima valutazione della tua idoneità.' },
-  { titolo: 'Preparazione della domanda', testo: 'Documenti, scadenze e passaggi da seguire.' },
-  { titolo: 'Interpretazione del bando', testo: 'Spese ammissibili, vincoli e punti critici.' },
-  { titolo: 'Le opportunità giuste', testo: 'Quali bandi conviene seguire per la tua impresa.' },
+  { titolo: copy('Verifica dei requisiti', "Eligibility check"), testo: copy('Una prima valutazione della tua idoneità.', "An initial assessment of whether you qualify.") },
+  { titolo: copy('Preparazione della domanda', "Application preparation"), testo: copy('Documenti, scadenze e passaggi da seguire.', "Documents, deadlines and steps to follow.") },
+  { titolo: copy('Interpretazione del bando', "Understanding a call"), testo: copy('Spese ammissibili, vincoli e punti critici.', "Eligible costs, restrictions and points to check.") },
+  { titolo: copy('Le opportunità giuste', "Relevant opportunities"), testo: copy('Quali bandi conviene seguire per la tua impresa.', "Which funding calls should your business follow?") },
 ]
 
 function ConsulenzaBanner() {
@@ -774,19 +772,18 @@ function ConsulenzaBanner() {
         <div className="rounded-[12px] overflow-hidden bg-[url('/assets/sfondo_form.png')] bg-cover bg-center reveal-element">
         <div className="glass-stroke-container rounded-[12px] backdrop-blur-[3px] px-7 py-10 sm:px-10 sm:py-12 grid grid-cols-1 lg:grid-cols-[1.15fr_1.3fr] gap-10 lg:gap-12 items-center text-white">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.1em] text-brand-light-blue">Servizio di consulenza</p>
+            <p className="text-[11px] uppercase tracking-[0.1em] text-brand-light-blue">{copy("Servizio di consulenza", "Advisory service")}</p>
             <h2 className="mt-3 text-3xl sm:text-[2.1rem] font-medium text-white leading-[1.15] max-w-[440px]">
-              Non sai se la tua impresa ha i requisiti?
+              {copy("Non sai se la tua impresa ha i requisiti?", "Unsure whether your business qualifies?")}
             </h2>
             <p className="mt-5 text-[15px] text-white/85 leading-relaxed max-w-[360px]">
-              I bandi sono scritti in linguaggio tecnico e cambiano spesso. I nostri consulenti ti aiutano a capire,
-              prima di investire tempo nella domanda.
+              {copy("I bandi sono scritti in linguaggio tecnico e cambiano spesso. I nostri consulenti ti aiutano a capire, prima di investire tempo nella domanda.", "Bands are written in technical language and often change. Our consultants help you understand, before investing time in the question.")}
             </p>
             <button type="button"
               onClick={e => consulta(null, e.currentTarget)}
               className="mt-6 inline-flex rounded-md bg-brand-pale-blue px-5 py-2 text-[15px] font-semibold text-brand-navy transition-all duration-300 hover:bg-white hover:-translate-y-0.5 no-underline"
             >
-              Contattaci
+              {copy("Contattaci", "Contact us")}
             </button>
           </div>
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
@@ -884,7 +881,7 @@ export function BandiPage() {
   }, [attempt])
   if (rows) return <CatalogoCaricato rows={rows} />
   return <><Navbar /><main className="container-page min-h-[60vh] pt-40">
-    {error ? <div role="alert">Il catalogo non è disponibile. <button className="underline" onClick={() => { setError(false); setAttempt(n => n+1) }}>Riprova</button></div>
-      : <p role="status">Caricamento del catalogo bandi…</p>}
+    {error ? <div role="alert">{copy("Il catalogo non è disponibile. ", "The directory is unavailable. ")}<button className="underline" onClick={() => { setError(false); setAttempt(n => n+1) }}>{copy("Riprova", "Try again")}</button></div>
+      : <p role="status">{copy("Caricamento del catalogo bandi…", "Loading the funding directory…")}</p>}
   </main><Footer /></>
 }

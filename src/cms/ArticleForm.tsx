@@ -1,3 +1,6 @@
+import { TranslationPanel } from './TranslationPanel'
+import { ArticleEnglishFields } from './EnglishFields'
+import type { ArticleEnglish } from '../lib/translations'
 import { useEffect, useState, type FormEvent } from 'react'
 import { type Article, type ArticleInput, type Category, saveArticle, slugify, uploadMedia, articleUrl } from '../lib/articles'
 import { resolveDateTime, toLocalDateTime } from '../lib/dates'
@@ -33,10 +36,16 @@ export function ArticleForm({ article, categories, onClose, onSaved }: { article
     <fieldset disabled={busy} className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start min-w-0">
       <div className="panel space-y-6">
         <label>Titolo<input required maxLength={1000} value={form.title} onChange={e => { change('title', e.target.value); if (!article && (!form.slug || form.slug === slugify(form.title))) change('slug', slugify(e.target.value)) }} /></label>
-        <label>Indirizzo (slug)<input required maxLength={220} pattern="[^/?#\s]+" value={form.slug} onChange={e => change('slug', e.target.value)} /></label>
+        <label>Indirizzo (slug)<input required maxLength={220} pattern={String.raw`[^\/?#\s]+`} value={form.slug} onChange={e => change('slug', e.target.value)} /></label>
         {article && <a href={articleUrl(article.slug)} target="_blank" rel="noreferrer" className="underline text-sm">Apri anteprima salvata ↗</a>}
         <label>Sommario<textarea rows={3} value={form.excerpt} onChange={e => change('excerpt', e.target.value)} /></label>
         <ContentEditor value={form.content_html} onChange={value => change('content_html', value)} imported={!!article} disabled={busy} onBusyChange={setBusy} />
+        <TranslationPanel<ArticleEnglish> kind="articles" source={() => ({
+          title: form.title, excerpt: form.excerpt, content_html: form.content_html, tags: form.tags,
+          featured_image_alt: form.featured_image_alt, event_location: form.event_location, seo_description: form.seo_description,
+        })} onChange={en => change('en', en)} disabled={busy} onBusyChange={setBusy}>
+          <ArticleEnglishFields value={form.en || {}} onChange={en => change('en', en)} busy={busy} onBusyChange={setBusy} />
+        </TranslationPanel>
       </div>
       <aside className="space-y-6">
         <section className="panel space-y-4"><h2>Pubblicazione</h2>

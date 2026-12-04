@@ -1,3 +1,5 @@
+import { siteLocale } from '../../lib/language'
+import { copy } from '../../i18n/copy'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, Search, X } from 'lucide-react'
 import { Navbar } from '@/components/sections/Navbar'
@@ -15,7 +17,7 @@ const letterOf = (term: string) => {
   return /[A-Z]/.test(first) ? first : '#'
 }
 
-const SORTED_TERMS = GLOSSARY.filter(t => !t.hidden).sort((a, b) => a.term.localeCompare(b.term, 'it', { sensitivity: 'base' }))
+const SORTED_TERMS = GLOSSARY.filter(t => !t.hidden).sort((a, b) => a.term.localeCompare(b.term, siteLocale(), { sensitivity: 'base' }))
 const AVAILABLE_LETTERS = new Set(SORTED_TERMS.map((item) => letterOf(item.term)))
 
 function TermRow({ item }: { item: GlossaryTerm }) {
@@ -53,7 +55,7 @@ function LetterDropdown({ letter, onChange }: { letter: string | null; onChange:
 
   return (
     <div ref={ref} className="relative sm:hidden">
-      <span className="block text-white/85 text-[15px] mb-3">filtra per lettera:</span>
+      <span className="block text-white/85 text-[15px] mb-3">{copy("filtra per lettera:", "filter by letter:")}</span>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -61,7 +63,7 @@ function LetterDropdown({ letter, onChange }: { letter: string | null; onChange:
         aria-controls="glossario-lettere"
         className="w-full flex items-center justify-between rounded-[12px] bg-white/5 border border-white/40 text-white px-4 py-2.5 text-sm focus:outline-none focus:border-brand-light-blue focus:ring-1 focus:ring-brand-light-blue cursor-pointer"
       >
-        {letter ? `Lettera ${letter}` : 'Vedi tutto'}
+        {letter ? copy(`Lettera ${letter}`, `Letter ${letter}`) : copy('Vedi tutto', "View all")}
         <ChevronDown className={cn('size-5 text-white/70 transition-transform', open && 'rotate-180')} />
       </button>
       {open && (
@@ -79,7 +81,7 @@ function LetterDropdown({ letter, onChange }: { letter: string | null; onChange:
                   type="button"
                   disabled={!available}
                   aria-pressed={active}
-                  aria-label={item === '#' ? 'Termini che iniziano con un numero o simbolo' : `Lettera ${item}`}
+                  aria-label={item === '#' ? copy('Termini che iniziano con un numero o simbolo', "Terms starting with a number or symbol") : copy(`Lettera ${item}`, `Letter ${item}`)}
                   onClick={() => pick(item)}
                   className={cn(
                     'h-10 rounded-md text-[17px] font-medium transition-colors',
@@ -104,7 +106,7 @@ function LetterDropdown({ letter, onChange }: { letter: string | null; onChange:
               !letter ? 'bg-brand-light-blue text-brand-dark-navy' : 'text-white bg-white/5',
             )}
           >
-            Vedi tutto
+            {copy("Vedi tutto", "View all")}
           </button>
         </div>
       )}
@@ -151,13 +153,9 @@ export function GlossarioPage() {
           <div className="container-page grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6 lg:gap-14 items-center">
             {/* Hero corta (come Innova.co e Bandi): titolo 44 e testo 18 da computer */}
             <h1 className="text-[36px] lg:text-[44px] font-light text-brand-light-blue leading-[1.15] tracking-tight text-balance">
-              Digital Hub:<br className="max-lg:hidden" /> Guida Pratica ai Termini<br className="max-lg:hidden" /> dell'Innovazione
-            </h1>
+              Digital Hub:<br className="max-lg:hidden" />{copy(" Guida Pratica ai Termini", " A practical guide to")}<br className="max-lg:hidden" />{copy(" dell'Innovazione", " innovation terminology")}</h1>
             <p className="text-base lg:text-lg text-white/75 leading-relaxed lg:max-w-[440px] lg:justify-self-end">
-              Il mondo della digitalizzazione può sembrare un labirinto di termini complessi. Per
-              questo abbiamo creato questa guida: uno spazio dove la tecnologia parla la tua lingua.
-              Scopri il significato dei termini più importanti e inizia a sentirti a casa nel mondo
-              dell'innovazione.
+              {copy("Il mondo della digitalizzazione può sembrare un labirinto di termini complessi. Per questo abbiamo creato questa guida: uno spazio dove la tecnologia parla la tua lingua. Scopri il significato dei termini più importanti e inizia a sentirti a casa nel mondo dell'innovazione.", "Digital technology comes with its own vocabulary. This guide explains the main terms in plain language so you can explore innovation with confidence.")}
             </p>
           </div>
         </section>
@@ -165,20 +163,20 @@ export function GlossarioPage() {
         <div className="container-page relative z-20 -mt-20 sm:-mt-16">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 lg:gap-12 items-end rounded-[20px] bg-brand-navy shadow-[0_20px_50px_rgba(0,25,51,0.25)] px-6 py-6 sm:px-10 sm:py-8">
             <label className="block">
-              <span className="block text-white/85 text-[15px] mb-3">cerca per parola chiave:</span>
+              <span className="block text-white/85 text-[15px] mb-3">{copy("cerca per parola chiave:", "search by keyword:")}</span>
               <span className="relative block">
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Es. cloud, malware, BIM…"
+                  placeholder={copy("Es. cloud, malware, BIM…", "e.g. cloud, malware, BIM…")}
                   className="w-full rounded-[12px] bg-white/5 border border-white/40 text-white placeholder-white/35 pl-4 pr-11 py-2.5 text-sm focus:outline-none focus:border-brand-light-blue focus:ring-1 focus:ring-brand-light-blue [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query ? (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    aria-label="Cancella ricerca"
+                    aria-label={copy("Cancella ricerca", "Clear search")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white cursor-pointer"
                   >
                     <X className="size-5" />
@@ -202,10 +200,10 @@ export function GlossarioPage() {
                     letter ? 'text-white/85 hover:text-brand-light-blue underline underline-offset-4' : 'text-white/85',
                   )}
                 >
-                  vedi tutti:
+                  {copy("vedi tutti:", "view all:")}
                 </button>
               </div>
-              <nav aria-label="Filtra per lettera" className="flex flex-wrap xl:flex-nowrap xl:justify-between gap-x-1 gap-y-1 xl:gap-0">
+              <nav aria-label={copy("Filtra per lettera", "Filter by letter")} className="flex flex-wrap xl:flex-nowrap xl:justify-between gap-x-1 gap-y-1 xl:gap-0">
                 {LETTERS.map((item) => {
                   const available = AVAILABLE_LETTERS.has(item)
                   const active = letter === item
@@ -215,7 +213,7 @@ export function GlossarioPage() {
                       type="button"
                       disabled={!available}
                       aria-pressed={active}
-                      aria-label={item === '#' ? 'Termini che iniziano con un numero o simbolo' : `Lettera ${item}`}
+                      aria-label={item === '#' ? copy('Termini che iniziano con un numero o simbolo', "Terms starting with a number or symbol") : copy(`Lettera ${item}`, `Letter ${item}`)}
                       onClick={() => setLetter(active ? null : item)}
                       className={cn(
                         'min-w-[22px] xl:min-w-[20px] h-8 px-1 xl:px-0.5 rounded-md text-[17px] xl:text-[16px] font-medium transition-colors',
@@ -237,17 +235,16 @@ export function GlossarioPage() {
 
         <div className="container-page relative z-10 pt-16 sm:pt-20 pb-24 sm:pb-32">
           <p className="sr-only" role="status">
-            {total} termini trovati
-          </p>
+            {total}{copy(" termini trovati", " terms found")}</p>
           {filtered && (
             <p className="text-sm text-brand-dark-navy/60 mb-4">
-              {total === 1 ? '1 termine trovato' : `${total} termini trovati`}
+              {total === 1 ? copy('1 termine trovato', "1 term found") : copy(`${total} termini trovati`, `${total} terms found`)}
             </p>
           )}
 
           {total === 0 ? (
             <div className="border-y border-brand-light-blue/70 py-10 text-brand-dark-navy/75">
-              Nessun termine corrisponde alla ricerca.{' '}
+              {copy("Nessun termine corrisponde alla ricerca.", "No terms match your search.")}{' '}
               <button
                 type="button"
                 onClick={() => {
@@ -256,7 +253,7 @@ export function GlossarioPage() {
                 }}
                 className="underline underline-offset-4 text-brand-navy cursor-pointer"
               >
-                Mostra tutti i termini
+                {copy("Mostra tutti i termini", "Show all terms")}
               </button>
             </div>
           ) : (

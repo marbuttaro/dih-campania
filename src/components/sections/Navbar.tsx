@@ -1,3 +1,6 @@
+import { LanguageSwitch } from '../LanguageSwitch'
+import { localisePublicHead } from '../../i18n/document'
+import { copy } from '../../i18n/copy'
 import { useEffect, useState } from 'react'
 import { MenuIcon, ChevronDown } from 'lucide-react'
 
@@ -14,11 +17,13 @@ import { cn } from '@/lib/utils'
 import { NewsletterTab } from './NewsletterTab'
 import { GlowCursor } from '@/components/effects/GlowCursor'
 
+if (typeof document !== 'undefined') localisePublicHead()
+
 const SERVIZI_SUBLINKS = [
-  { href: '/trasformazione-digitale', label: 'Trasformazione Digitale' },
+  { href: '/trasformazione-digitale', label: copy('Trasformazione Digitale', "Digital transformation") },
   { href: '/cybersecurity', label: 'Cybersecurity' },
-  { href: '/intelligenza-artificiale', label: 'Intelligenza Artificiale' },
-  { href: '/credito-d-imposta', label: "Credito d'imposta" },
+  { href: '/intelligenza-artificiale', label: copy('Intelligenza Artificiale', "Artificial intelligence") },
+  { href: '/credito-d-imposta', label: copy("Credito d'imposta", "Tax credits") },
 ] as const
 
 // Risorse (ABC del digitale) temporaneamente nascosta su richiesta
@@ -34,17 +39,17 @@ type NavLink =
 
 // Le voci senza href (es. Risorse) servono solo ad aprire il sottomenu
 const NAV_LINKS: readonly NavLink[] = [
-  { href: '/servizi', label: 'Servizi', children: SERVIZI_SUBLINKS },
-  { href: '/progetti', label: 'Progetti' },
-  { href: '/bandi', label: 'Bandi' },
-  { href: '/eventi', label: 'Eventi' },
+  { href: '/servizi', label: copy('Servizi', "Services"), children: SERVIZI_SUBLINKS },
+  { href: '/progetti', label: copy('Progetti', "Projects") },
+  { href: '/bandi', label: copy('Bandi', "Funding calls") },
+  { href: '/eventi', label: copy('Eventi', "Events") },
   { href: '/news', label: 'News' },
   // { label: 'Risorse', children: RISORSE_SUBLINKS },
   { href: '/infosfera', label: 'Infosfera' },
   // Newsletter temporaneamente nascosta su richiesta
   // { href: '#newsletter', label: 'Newsletter' },
   { href: '/innova-co', label: 'Innova.Co' },
-  { href: '/chi-siamo', label: 'Chi Siamo' },
+  { href: '/chi-siamo', label: copy('Chi Siamo', "About us") },
 ] as const
 
 export function Navbar() {
@@ -83,11 +88,11 @@ export function Navbar() {
         )}
       >
         <a href="/" className="flex items-center shrink-0">
-          <img src="/assets/logo-dih-icon.png" alt="Campania DIH" className="h-9 lg:hidden block" />
-          <img src="/assets/logo DIH.svg" alt="Campania DIH" className="h-10 hidden lg:block" />
+          <img src="/assets/logo-dih-icon.png" alt="Campania DIH" className="h-9 xl:hidden block" />
+          <img src="/assets/logo DIH.svg" alt="Campania DIH" className="h-10 hidden xl:block" />
         </a>
 
-        <div className="hidden lg:flex items-center gap-4 xl:gap-8">
+        <div className="hidden xl:flex items-center gap-5">
           {NAV_LINKS.map((link) =>
             'children' in link ? (
               <div key={link.label} className="relative group py-2 -my-2">
@@ -135,12 +140,14 @@ export function Navbar() {
           )}
         </div>
 
-        <div className="hidden lg:flex">
+        <div className="ml-auto flex items-center gap-2 xl:ml-0">
+          <LanguageSwitch />
+          <div className="hidden xl:flex">
           <Button
             asChild
             className="bg-[#8EBEF7] text-[#013167] hover:bg-white hover:translate-y-0 px-6 rounded-xl font-bold"
           >
-            <a href="/contatti">Contattaci</a>
+            <a href="/contatti">{copy("Contattaci", "Contact us")}</a>
           </Button>
         </div>
 
@@ -148,8 +155,8 @@ export function Navbar() {
           <SheetTrigger asChild>
             <button
               type="button"
-              className="lg:hidden -mr-3 inline-flex items-center justify-center size-10 text-white hover:text-white/80 transition-colors"
-              aria-label="Apri menu"
+              className="xl:hidden -mr-3 inline-flex items-center justify-center size-10 text-white hover:text-white/80 transition-colors"
+              aria-label={copy("Apri menu", "Open menu")}
             >
               <MenuIcon className="size-7" />
             </button>
@@ -201,11 +208,12 @@ export function Navbar() {
                 asChild
                 className="mt-6 w-full bg-[#8EBEF7] text-[#013167] hover:bg-white font-bold"
               >
-                <a href="/contatti">Contattaci</a>
+                <a href="/contatti">{copy("Contattaci", "Contact us")}</a>
               </Button>
             </SheetClose>
           </SheetContent>
         </Sheet>
+        </div>
       </div>
     </nav>
 

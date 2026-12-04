@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useContactRequest } from '@/lib/useContactRequest'
 import { useState, useEffect } from 'react'
 import { ArrowLeft } from 'lucide-react'
@@ -74,7 +75,7 @@ export function IntelligenzaArtificialePage() {
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors mb-6 reveal-element no-underline"
           >
             <ArrowLeft className="size-4" />
-            Torna ai servizi
+            {copy("Torna ai servizi", "Back to services")}
           </a>
 
           {/* 1. Hero Section Content: Two Columns */}
@@ -82,22 +83,22 @@ export function IntelligenzaArtificialePage() {
             {/* Left Column: Text & Metrics */}
             <div className="flex-[1.1] text-left reveal-element">
               <h1 className="text-[36px] lg:text-[52px] font-light text-brand-dark-navy leading-[1.2] mb-6 tracking-tight">
-                Dalla data readiness<br />
-                ai casi d'uso: sperimentare<br />
-                l'IA prima di investire
+                {copy("Dalla data readiness", "From data readiness")}<br />
+                {copy("ai casi d'uso: sperimentare", "to use cases: explore")}<br />
+                {copy("l'IA prima di investire", "AI before you invest")}
               </h1>
               <p className="text-sm sm:text-base text-brand-dark-navy/85 font-normal leading-relaxed mb-10 max-w-[540px]">
-                Il Campania DIH accompagna le imprese nell'adozione dell'Intelligenza Artificiale attraverso strumenti di data readiness, formazione e consulenza. L'obiettivo è individuare applicazioni ad alto valore e sperimentare soluzioni di IA in modo sicuro, responsabile e orientato al business.
+                {copy("Il Campania DIH accompagna le imprese nell'adozione dell'Intelligenza Artificiale attraverso strumenti di data readiness, formazione e consulenza. L'obiettivo è individuare applicazioni ad alto valore e sperimentare soluzioni di IA in modo sicuro, responsabile e orientato al business.", "The Campania DIH accompanies enterprises in the adoption of Artificial Intelligence through data readiness, training and consultancy tools.The goal is to identify high-value applications and experience IA solutions safely, responsible and business oriented.")}
               </p>
 
               {/* Clean White Announcement Card matching mockup */}
               <div className="inline-flex items-center gap-4 shadow-box py-4 px-7">
                 <span className="shrink-0 inline-flex items-center justify-center rounded-full bg-brand-light-blue/15 text-brand-light-blue text-xs font-semibold uppercase tracking-wide px-3 py-1.5">
-                  Novità
+                  {copy("Novità", "New")}
                 </span>
                 <span className="text-sm sm:text-base font-semibold text-brand-dark-navy leading-snug">
-                  Nuovo tool presto disponibile<br />
-                  per la data readiness
+                  {copy("Nuovo tool presto disponibile", "A new tool is coming soon")}<br />
+                  {copy("per la data readiness", "for data readiness")}
                 </span>
               </div>
             </div>
@@ -107,7 +108,7 @@ export function IntelligenzaArtificialePage() {
               <div className="relative rounded-[20px] overflow-hidden shadow-box max-w-[420px] w-full aspect-[4/5] bg-brand-dark-navy/10" style={{ padding: 0 }}>
                 <img
                   src="/assets/slider_servizi_3.png"
-                  alt="Intelligenza Artificiale"
+                  alt={copy("Intelligenza Artificiale", "Artificial intelligence")}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   className="block"
                 />
@@ -121,39 +122,36 @@ export function IntelligenzaArtificialePage() {
             {/* Card 1: Preparare i dati */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-100">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/analisi.svg" alt="Preparare i dati" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/analisi.svg" alt={copy("Preparare i dati", "Preparing your data")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Preparare<br />i dati
-              </h3>
+                {copy("Preparare", "Preparing")}<br />{copy("i dati", "your data")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                L'adozione dell'IA parte dalla disponibilità di dati affidabili, accessibili e utilizzabili. Il nuovo tool per la data readiness aiuta l'impresa a comprendere quanto la propria organizzazione sia pronta a valorizzare i dati e a individuare eventuali criticità su qualità, gestione e infrastrutture.
+                {copy("L'adozione dell'IA parte dalla disponibilità di dati affidabili, accessibili e utilizzabili. Il nuovo tool per la data readiness aiuta l'impresa a comprendere quanto la propria organizzazione sia pronta a valorizzare i dati e a individuare eventuali criticità su qualità, gestione e infrastrutture.", "The adoption of AI starts from the availability of reliable, accessible and usable data.The new tool for the data readiness helps the company understand how its organization is ready to value data and identify any critical issues on quality, management and infrastructure.")}
               </p>
             </div>
 
             {/* Card 2: Dall'idea al caso d'uso */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-200">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/idea.svg" alt="Dall'idea al caso d'uso" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/idea.svg" alt={copy("Dall'idea al caso d'uso", "From idea to use case")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Dall'idea<br />al caso d'uso
-              </h3>
+                {copy("Dall'idea", "From idea")}<br />{copy("al caso d'uso", "to use case")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal text-pretty">
-                L'IA diventa realmente utile quando risponde a esigenze concrete dell'impresa. Il Campania DIH supporta l'individuazione dei casi d'uso a maggiore valore, dall'analisi dei dati all'automazione intelligente, dall'IA generativa ai sistemi di supporto alle decisioni, anche attraverso percorsi di formazione e accompagnamento.
+                {copy("L'IA diventa realmente utile quando risponde a esigenze concrete dell'impresa. Il Campania DIH supporta l'individuazione dei casi d'uso a maggiore valore, dall'analisi dei dati all'automazione intelligente, dall'IA generativa ai sistemi di supporto alle decisioni, anche attraverso percorsi di formazione e accompagnamento.", "The Campania DIH supports the identification of cases of use with greater value, from data analysis to intelligent automation, from generating AI to decision support systems, also through training and accompaniment paths.")}
               </p>
             </div>
 
             {/* Card 3: Testare prima di investire */}
             <div className="h-full shadow-box flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-1 reveal-element reveal-delay-300">
               <div className="size-14 rounded-[14px] bg-brand-dark-navy flex items-center justify-center mb-6 shadow-[0_6px_15px_rgba(0,25,51,0.12)] overflow-hidden">
-                <img src="/assets/test.svg" alt="Testare prima di investire" style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
+                <img src="/assets/test.svg" alt={copy("Testare prima di investire", "Test before you invest")} style={{ width: '100%', height: '100%', objectFit: 'cover' }} className="block" />
               </div>
               <h3 className="text-2xl md:text-[30px] font-medium text-brand-navy mb-4 tracking-tight leading-tight">
-                Testare prima<br />di investire
-              </h3>
+                {copy("Testare prima", "Test before")}<br />{copy("di investire", "you invest")}</h3>
               <p className="text-sm text-brand-dark-navy/80 leading-relaxed font-normal">
-                Attraverso l'approccio Test Before Invest, le imprese possono sperimentare tecnologie e soluzioni prima di affrontare investimenti più strutturati. Progetti pilota e collaborazioni con imprese, utilities, enti pubblici e centri di ricerca permettono di verificarne applicabilità, benefici e sostenibilità.
+                {copy("Attraverso l'approccio Test Before Invest, le imprese possono sperimentare tecnologie e soluzioni prima di affrontare investimenti più strutturati. Progetti pilota e collaborazioni con imprese, utilities, enti pubblici e centri di ricerca permettono di verificarne applicabilità, benefici e sostenibilità.", "Through the Test Before Invest approach, companies can experiment with technologies and solutions before facing more structured investments. Pilot projects and collaborations with businesses, utilities, public bodies and research centers enable them to verify their applicability, benefits and sustainability.")}
               </p>
             </div>
           </div>
@@ -170,10 +168,10 @@ export function IntelligenzaArtificialePage() {
 
               <div className="relative z-10 text-center mb-8">
                 <h2 className="text-[34px] leading-[1.1] sm:leading-normal font-light mb-2 text-white tracking-tight">
-                  Richiedi maggiori informazioni
+                  {copy("Richiedi maggiori informazioni", "Request more information")}
                 </h2>
                 <p className="text-sm sm:text-base text-brand-light-blue/80 font-normal">
-                  Compila il form e prenota il tuo appuntamento
+                  {copy("Compila il form e prenota il tuo appuntamento", "Fill in the form to book an appointment")}
                 </p>
               </div>
 
@@ -184,8 +182,8 @@ export function IntelligenzaArtificialePage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-semibold mb-2">Richiesta Inviata!</h3>
-                  <p className="text-brand-light-blue/80">Grazie, ti contatteremo il prima possibile per maggiori informazioni.</p>
+                  <h3 className="text-2xl font-semibold mb-2">{copy("Richiesta Inviata!", "Request sent!")}</h3>
+                  <p className="text-brand-light-blue/80">{copy("Grazie, ti contatteremo il prima possibile per maggiori informazioni.", "Thank you. We’ll be in touch as soon as possible with more information.")}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
@@ -251,7 +249,7 @@ export function IntelligenzaArtificialePage() {
                       type="submit" disabled={sending}
                       className="w-full bg-brand-navy text-white hover:bg-brand-light-blue hover:text-brand-dark-navy transition-all duration-300 font-semibold py-4 rounded-[12px] shadow-[0_4px_15px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 border border-white/10 cursor-pointer"
                     >
-                      Invia Richiesta
+                      {copy("Invia Richiesta", "Send request")}
                     </button>
                   </div>
                 </form>

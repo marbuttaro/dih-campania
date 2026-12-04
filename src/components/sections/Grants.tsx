@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
@@ -23,18 +24,18 @@ export function Grants() {
             className="text-[34px] lg:text-[44px] font-light leading-tight mb-6 text-white"
             style={{ y }}
           >
-            Trasforma la tua impresa
+            {copy("Trasforma la tua impresa", "Transform your business")}
             <br />
-            con i bandi attivi
+            {copy("con i bandi attivi", "with open funding calls")}
           </motion.h2>
           <p className="text-base lg:text-xl leading-snug text-brand-light-blue mb-7 max-w-[600px]">
-            Ti aiutiamo a orientarti tra i bandi attivi e a cogliere le migliori opportunità
+            {copy("Ti aiutiamo a orientarti tra i bandi attivi e a cogliere le migliori opportunità", "We help you navigate open funding calls and find the opportunities that suit your business.")}
           </p>
           <a
             href="/bandi"
             className="inline-block px-8 py-3.5 rounded-[12px] text-base bg-white/[0.09] border border-white/40 backdrop-blur-md text-white font-semibold shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-white/20 hover:-translate-y-0.5"
           >
-            Scopri le opportunità
+            {copy("Scopri le opportunità", "Explore funding opportunities")}
           </a>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { AiSettings } from './AiSettings'
 import { EventsAdmin } from './EventsAdmin'
 import { CrmRequests } from './CrmRequests'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -28,7 +29,8 @@ function Dashboard({ session }: { session: Session }) {
   const bandi = section === 'bandi'
   const eventi = section === 'eventi'
   const richieste = section === 'richieste'
-  const articlesTab = !bandi && !eventi && !richieste
+  const settings = section === 'impostazioni'
+  const articlesTab = !bandi && !eventi && !richieste && !settings
   const [allowed, setAllowed] = useState<boolean | null>(null)
   const [categories, setCategories] = useState<Category[]>([])
   const [articles, setArticles] = useState<Article[]>([])
@@ -73,8 +75,9 @@ function Dashboard({ session }: { session: Session }) {
         <a className={'button ' + (bandi ? '' : 'secondary')} href="/admin?sezione=bandi" aria-current={bandi ? 'page' : undefined}>Bandi</a>
         <a className={'button '+(eventi ? '' : 'secondary')} href="/admin?sezione=eventi" aria-current={eventi ? 'page' : undefined}>Eventi</a>
         <a className={'button '+(richieste ? '' : 'secondary')} href="/admin?sezione=richieste" aria-current={richieste ? 'page' : undefined}>Richieste di contatto</a>
+        <a className={'button '+(settings ? '' : 'secondary')} href="/admin?sezione=impostazioni" aria-current={settings ? 'page' : undefined}>Impostazioni</a>
       </nav>}
-      {allowed && eventi ? <EventsAdmin /> : allowed && richieste ? <CrmRequests /> : allowed && bandi ? <BandiAdmin /> : allowed && editing !== undefined ? <ArticleForm key={editing?.id || 'new'} article={editing} categories={categories} onClose={() => { setEditing(undefined); setVersion(v => v + 1) }} onSaved={article => { setEditing(undefined); setVersion(v => v + 1); setNotice(`Articolo “${article.title}” salvato.`) }} /> : allowed && <>
+      {allowed && settings ? <AiSettings /> : allowed && eventi ? <EventsAdmin /> : allowed && richieste ? <CrmRequests /> : allowed && bandi ? <BandiAdmin /> : allowed && editing !== undefined ? <ArticleForm key={editing?.id || 'new'} article={editing} categories={categories} onClose={() => { setEditing(undefined); setVersion(v => v + 1) }} onSaved={article => { setEditing(undefined); setVersion(v => v + 1); setNotice(`Articolo “${article.title}” salvato.`) }} /> : allowed && <>
         <InfosferaLeads />
         <div className="flex justify-between items-center gap-4 mb-6"><div><h1 className="text-3xl">Articoli</h1><p className="mt-2 text-sm">{count} risultati {trash && 'nel cestino'}</p></div><button onClick={() => { setNotice(''); setEditing(null) }}>+ Nuovo articolo</button></div>
         {notice && <p role="status" className="success mb-5">{notice}</p>}

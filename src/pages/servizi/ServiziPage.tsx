@@ -1,3 +1,4 @@
+import { copy } from '../../i18n/copy'
 import { useContactRequest } from '@/lib/useContactRequest'
 import { useEffect, useRef, useState } from 'react'
 import { Navbar } from '@/components/sections/Navbar'
@@ -8,27 +9,27 @@ import { Services } from '@/components/sections/Services'
 const VALUE_ITEMS = [
   {
     icon: '/assets/servizi/maturita.svg',
-    text: 'Conoscere il proprio livello di maturità digitale',
+    text: copy('Conoscere il proprio livello di maturità digitale', "Assess their digital maturity"),
   },
   {
     icon: '/assets/servizi/finanziamenti.svg',
-    text: 'Accedere a competenze e finanziamenti',
+    text: copy('Accedere a competenze e finanziamenti', "Access expertise and funding"),
   },
   {
     icon: '/assets/servizi/strategie.svg',
-    text: "Definire strategie e priorità d'investimento",
+    text: copy("Definire strategie e priorità d'investimento", "Set a strategy and identify investment priorities"),
   },
   {
     icon: '/assets/servizi/competenze-chiave.svg',
-    text: 'Formare persone e team su competenze chiave',
+    text: copy('Formare persone e team su competenze chiave', "Train staff and teams in essential skills"),
   },
   {
     icon: '/assets/servizi/sperimentazione.svg',
-    text: 'Sperimentare nuove tecnologie senza rischi',
+    text: copy('Sperimentare nuove tecnologie senza rischi', "Try new technologies in a low-risk setting"),
   },
   {
     icon: '/assets/servizi/sostenibilita.svg',
-    text: 'Diventare più competitive e sostenibili nel lungo periodo',
+    text: copy('Diventare più competitive e sostenibili nel lungo periodo', "Become more competitive and sustainable over the long term"),
   },
 ]
 
@@ -37,91 +38,91 @@ const KPI_ITEMS = [
   {
     label: 'Digital Transformation & Innovation Advisory',
     value: '+740',
-    caption: 'Servizi erogati',
+    caption: copy('Servizi erogati', "Services delivered"),
   },
   {
     label: 'Awareness\u00a0& Training',
-    sublabel: 'Formazione',
+    sublabel: copy('Formazione', "Training"),
     value: '19',
-    caption: 'Aziende partecipanti',
+    caption: copy('Aziende partecipanti', "Participating businesses"),
   },
   {
     label: 'Networking\u00a0& Community',
     value: '2000',
-    caption: 'Aziende coinvolte',
+    caption: copy('Aziende coinvolte', "Businesses involved"),
   },
   {
     label: 'Start Up\u00a0& Open Innovation',
     value: '43',
-    caption: 'Aziende partecipanti a\npercorsi di innovazione\naperta ed accelerazione',
+    caption: copy('Aziende partecipanti a\npercorsi di innovazione\naperta ed accelerazione', "Businesses in open innovation and accelerator programmes"),
   },
 ]
 
 const JOURNEY_STEPS = [
   {
-    title: '1. Analisi e orientamento',
+    title: copy('1. Analisi e orientamento', "1. Assessment and guidance"),
     intro:
-      "Supporto alle imprese nella definizione e implementazione di strategie di trasformazione digitale, inclusi assessment di maturità, reingegnerizzazione dei processi, identificazione di casi d'uso innovativi e adozione di tecnologie avanzate.",
+      copy("Supporto alle imprese nella definizione e implementazione di strategie di trasformazione digitale, inclusi assessment di maturità, reingegnerizzazione dei processi, identificazione di casi d'uso innovativi e adozione di tecnologie avanzate.", "We help businesses develop and implement digital transformation strategies, from assessing maturity and redesigning processes to identifying use cases and adopting advanced technologies."),
     bullets: [
-      "Assessment della maturità digitale: analizziamo processi, tecnologie e competenze per identificare il livello di digitalizzazione dell'impresa e individuare i principali gap da colmare.",
-      "Roadmap di trasformazione: traduciamo i risultati dell'assessment in un piano operativo, con priorità, investimenti e azioni concrete per ogni area aziendale.",
-      'Check-up di sicurezza informatica e piani di miglioramento per proteggere dati, infrastrutture e processi.',
-      "Supporto nella transizione verde e digitale, integrando innovazione tecnologica e sostenibilità ambientale.",
+      copy("Assessment della maturità digitale: analizziamo processi, tecnologie e competenze per identificare il livello di digitalizzazione dell'impresa e individuare i principali gap da colmare.", "Digital maturity assessment. We review processes, technologies and skills to determine how far your business has progressed and identify the gaps to address."),
+      copy("Roadmap di trasformazione: traduciamo i risultati dell'assessment in un piano operativo, con priorità, investimenti e azioni concrete per ogni area aziendale.", "Transformation roadmap. We turn assessment findings into a practical plan, with priorities, investment and actions for each area of your business."),
+      copy('Check-up di sicurezza informatica e piani di miglioramento per proteggere dati, infrastrutture e processi.', "Cybersecurity reviews and improvement plans to protect data, infrastructure and processes."),
+      copy("Supporto nella transizione verde e digitale, integrando innovazione tecnologica e sostenibilità ambientale.", "Support for the digital and green transitions, combining technological innovation with environmental sustainability."),
     ],
     objective:
-      "fornire una fotografia chiara della situazione aziendale e una direzione concreta di sviluppo digitale, garantendo un percorso di innovazione graduale, sicuro, resiliente e responsabile.",
+      copy("fornire una fotografia chiara della situazione aziendale e una direzione concreta di sviluppo digitale, garantendo un percorso di innovazione graduale, sicuro, resiliente e responsabile.", "give your business a clear starting point and direction for gradual, secure, resilient and responsible digital development."),
   },
   {
     title: '2. Innovation Advisory',
     intro:
-      'Supportiamo le imprese nella guida al cambiamento dalla fase strategica ai piani di implementazione operativi, controllando e monitorando gli stati avanzamento lavoro.',
+      copy('Supportiamo le imprese nella guida al cambiamento dalla fase strategica ai piani di implementazione operativi, controllando e monitorando gli stati avanzamento lavoro.', "We help businesses manage change from strategy to implementation, developing practical plans and tracking progress."),
     bullets: [
-      "Progettazione e consulenza tecnica: affianchiamo l'impresa nella definizione dei progetti di digitalizzazione (es. automazione, IoT, AI, e-commerce, gestione dati).",
-      'Sperimentazione e test: con il supporto dei Competence Center, delle università e di tutti i partner, permettiamo alle imprese di testare nuove tecnologie in ambienti sicuri prima dell\'investimento.',
-      'Sviluppo di progetti pilota (Proof of Concept): con il supporto della nostra rete partenariale realizziamo prototipi e sperimentazioni su processi o prodotti digitali.',
+      copy("Progettazione e consulenza tecnica: affianchiamo l'impresa nella definizione dei progetti di digitalizzazione (es. automazione, IoT, AI, e-commerce, gestione dati).", "Project design and technical advice for digitalisation initiatives, including automation, IoT, AI, e-commerce and data management."),
+      copy('Sperimentazione e test: con il supporto dei Competence Center, delle università e di tutti i partner, permettiamo alle imprese di testare nuove tecnologie in ambienti sicuri prima dell\'investimento.', "Testing and experimentation. With our competence centres, universities and other partners, businesses can test new technologies in a safe environment before investing."),
+      copy('Sviluppo di progetti pilota (Proof of Concept): con il supporto della nostra rete partenariale realizziamo prototipi e sperimentazioni su processi o prodotti digitali.', "Pilot projects and proofs of concept. With our partners we develop prototypes and test digital products and processes."),
     ],
-    objective: 'trasformare le idee in soluzioni concrete e sostenibili, con risultati misurabili.',
+    objective: copy('trasformare le idee in soluzioni concrete e sostenibili, con risultati misurabili.', "turn ideas into practical, sustainable solutions with measurable outcomes."),
   },
   {
-    title: '3. Incentivi e opportunità',
-    intro: 'Supportiamo le imprese che vogliono sviluppare nuovi progetti aziendali nella:',
+    title: copy('3. Incentivi e opportunità', "3. Incentives and opportunities"),
+    intro: copy('Supportiamo le imprese che vogliono sviluppare nuovi progetti aziendali nella:', "We help businesses develop new projects by:"),
     bullets: [
-      'Ricerca di finanziamenti e bandi (regionali, nazionali, europei, PNRR).',
-      'Assistenza nella candidatura e predisposizione della documentazione tecnica necessaria.',
-      'Scouting tra i progetti della rete Confindustria e le opportunità di accesso ad agevolazioni attive rese disponibili da parte di partner finanziari per agevolare investimenti in innovazione.',
+      copy('Ricerca di finanziamenti e bandi (regionali, nazionali, europei, PNRR).', "Finding regional, national and European funding calls, including opportunities under Italy’s National Recovery and Resilience Plan."),
+      copy('Assistenza nella candidatura e predisposizione della documentazione tecnica necessaria.', "Helping prepare funding applications and the required technical documentation."),
+      copy('Scouting tra i progetti della rete Confindustria e le opportunità di accesso ad agevolazioni attive rese disponibili da parte di partner finanziari per agevolare investimenti in innovazione.', "Identifying Confindustria network projects and incentives from finance partners to support investment in innovation."),
     ],
-    objective: "facilitare l'accesso a risorse economiche per rendere realizzabili i progetti di digitalizzazione.",
+    objective: copy("facilitare l'accesso a risorse economiche per rendere realizzabili i progetti di digitalizzazione.", "make digitalisation projects viable by helping businesses access funding."),
   },
   {
     title: '4. Awareness & Training',
     intro:
-      "Attività di informazione, sensibilizzazione e diffusione dei temi legati all'innovazione tecnologica. Attività di formazione finalizzate ad accrescere la cultura digitale, sviluppare competenze tecniche e manageriali e favorire l'adozione consapevole dell'innovazione tecnologica. Il Campania DIH è in grado di pianificare e programmare sulla base delle esigenze delle imprese:",
+      copy("Attività di informazione, sensibilizzazione e diffusione dei temi legati all'innovazione tecnologica. Attività di formazione finalizzate ad accrescere la cultura digitale, sviluppare competenze tecniche e manageriali e favorire l'adozione consapevole dell'innovazione tecnologica. Il Campania DIH è in grado di pianificare e programmare sulla base delle esigenze delle imprese:", "We help businesses understand technology and build the technical and management skills to adopt it effectively. We design training to meet each business’s needs, including:"),
     bullets: [
-      'Corsi e workshop tematici su tecnologie abilitanti (AI, Cloud, Big Data, Additive Manufacturing, Cybersecurity).',
-      'Percorsi di upskilling e reskilling per imprenditori, manager e dipendenti.',
-      'Laboratori esperienziali e visite dimostrative presso aziende e centri tecnologici.',
-      "L'attività di awareness si sostanzia anche attraverso «sportelli tematici» (es. NIS2).",
+      copy('Corsi e workshop tematici su tecnologie abilitanti (AI, Cloud, Big Data, Additive Manufacturing, Cybersecurity).', "Courses and workshops on enabling technologies such as AI, cloud computing, big data, additive manufacturing and cybersecurity."),
+      copy('Percorsi di upskilling e reskilling per imprenditori, manager e dipendenti.', "Upskilling and reskilling programmes for entrepreneurs, managers and staff."),
+      copy('Laboratori esperienziali e visite dimostrative presso aziende e centri tecnologici.', "Practical workshops and demonstration visits to businesses and technology centres."),
+      copy("L'attività di awareness si sostanzia anche attraverso «sportelli tematici» (es. NIS2).", "Advice sessions on specific topics, such as the NIS2 Directive."),
     ],
-    objective: 'accrescere la cultura digitale e preparare imprenditori, dirigenti e dipendenti al cambiamento digitale.',
+    objective: copy('accrescere la cultura digitale e preparare imprenditori, dirigenti e dipendenti al cambiamento digitale.', "build digital skills and prepare entrepreneurs, managers and employees for change."),
   },
   {
     title: '5. Networking & Community',
     intro:
-      "Sviluppo e gestione della Community digitale Innova.CO che aggrega soci e technology solution provider, volta a favorire la collaborazione tra gli attori dell'ecosistema e a facilitare la generazione di valore e le opportunità commerciali attraverso business matching. L'innovazione collaborativa viene agevolata attraverso:",
+      copy("Sviluppo e gestione della Community digitale Innova.CO che aggrega soci e technology solution provider, volta a favorire la collaborazione tra gli attori dell'ecosistema e a facilitare la generazione di valore e le opportunità commerciali attraverso business matching. L'innovazione collaborativa viene agevolata attraverso:", "Our Innova.CO community connects members and technology providers. It helps organisations find partners, share expertise and develop commercial opportunities through:"),
     bullets: [
-      "Connessione con l'ecosistema dell'innovazione: università, startup, centri di ricerca, fornitori tecnologici.",
-      'Creazione di partenariati per progetti di ricerca e sviluppo.',
-      'Organizzazione di seminari, webinar o meeting tematici per favorire lo scambio di esperienze e buone pratiche.',
+      copy("Connessione con l'ecosistema dell'innovazione: università, startup, centri di ricerca, fornitori tecnologici.", "Connections with universities, start-ups, research centres and technology providers."),
+      copy('Creazione di partenariati per progetti di ricerca e sviluppo.', "Partnerships for research and development projects."),
+      copy('Organizzazione di seminari, webinar o meeting tematici per favorire lo scambio di esperienze e buone pratiche.', "Seminars, webinars and themed meetings to share experience and good practice."),
     ],
-    objective: "far crescere l'impresa all'interno di un ecosistema innovativo, aperto e competitivo.",
+    objective: copy("far crescere l'impresa all'interno di un ecosistema innovativo, aperto e competitivo.", "help businesses grow in an open, competitive innovation network."),
   },
   {
     title: '6. Start up & Open Innovation',
     intro:
-      'Sviluppo e gestione di percorsi di accompagnamento, mentoring e valorizzazione delle iniziative imprenditoriali. Promozione e organizzazione di iniziative di Open Innovation e matchmaking tra startup, PMI innovative, spinoff, centri di ricerca e grandi player industriali per favorire il technology transfer.',
+      copy('Sviluppo e gestione di percorsi di accompagnamento, mentoring e valorizzazione delle iniziative imprenditoriali. Promozione e organizzazione di iniziative di Open Innovation e matchmaking tra startup, PMI innovative, spinoff, centri di ricerca e grandi player industriali per favorire il technology transfer.', "We support and mentor new ventures and run open innovation and matchmaking activities. Start-ups, innovative SMEs, spin-offs, research centres and industrial companies can find partners for technology transfer."),
     bullets: [],
     objective:
-      "supportare la nascita e la scalabilità di nuove idee imprenditoriali, accelerando al contempo la transizione tecnologica e digitale delle imprese partner attraverso l'adozione strategica di soluzioni innovative.",
+      copy("supportare la nascita e la scalabilità di nuove idee imprenditoriali, accelerando al contempo la transizione tecnologica e digitale delle imprese partner attraverso l'adozione strategica di soluzioni innovative.", "help new business ideas launch and scale, and help partner companies accelerate digital transformation by adopting innovative solutions."),
   },
 ]
 
@@ -229,18 +230,17 @@ export function ServiziPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal-element">
               <div>
                 <h1 className="text-balance text-[30px] sm:text-4xl lg:text-[40px] font-light text-brand-navy leading-[1.25] tracking-tight mb-6">
-                  Un facilitatore di innovazione che connette il sistema produttivo con
-                  l'ecosistema della ricerca, della tecnologia, dei finanziamenti e delle Istituzioni.
+                  {copy("Un facilitatore di innovazione che connette il sistema produttivo con l'ecosistema della ricerca, della tecnologia, dei finanziamenti e delle Istituzioni.", "We connect businesses with research, technology, funding and public institutions to support innovation.")}
                 </h1>
                 <p className="text-sm sm:text-base text-brand-dark-navy/80 leading-relaxed font-normal">
-                  Il Campania DIH supporta la crescita digitale delle imprese affiancandole{' '}
-                  <strong>in tutte le fasi del percorso di innovazione e trasformazione digitale</strong>
+                  {copy("Il Campania DIH supporta la crescita digitale delle imprese affiancandole", "Campania DIH supports businesses as they grow digitally,")}{' '}
+                  <strong>{copy("in tutte le fasi del percorso di innovazione e trasformazione digitale", "at every stage of their innovation and digital transformation journey")}</strong>
                 </p>
               </div>
               <div className="rounded-[20px] overflow-hidden shadow-neumorphic aspect-[4/3]">
                 <img
                   src="/assets/foto_1.jpg"
-                  alt="Trasformazione digitale"
+                  alt={copy("Trasformazione digitale", "Digital transformation")}
                   className="w-full h-full object-cover block"
                 />
               </div>
@@ -279,9 +279,9 @@ export function ServiziPage() {
         {/* 3. Il nostro percorso di innovazione digitale */}
         <div className="container-page relative z-10 py-20 sm:py-28">
           <h2 className="text-3xl md:text-[42px] font-light text-brand-navy mb-10 sm:mb-14 tracking-tight reveal-element">
-            Il nostro percorso di
+            {copy("Il nostro percorso di", "Our approach to")}
             <br />
-            innovazione digitale
+            {copy("innovazione digitale", "digital innovation")}
           </h2>
 
           {/* Mobile: single collapsible card + nav buttons outside */}
@@ -293,7 +293,7 @@ export function ServiziPage() {
               const previewText = [
                 step.intro,
                 ...step.bullets,
-                step.objective && `Obiettivo: ${step.objective}`,
+                step.objective && copy(`Obiettivo: ${step.objective}`, `Objective: ${step.objective}`),
               ]
                 .filter(Boolean)
                 .join(' ')
@@ -324,7 +324,7 @@ export function ServiziPage() {
                         )}
                         {step.objective && (
                           <p className="text-sm text-brand-dark-navy/85 leading-relaxed mb-8">
-                            <strong>Obiettivo:</strong> {step.objective}
+                            <strong>{copy("Obiettivo:", "Objective:")}</strong> {step.objective}
                           </p>
                         )}
                       </div>
@@ -335,7 +335,7 @@ export function ServiziPage() {
                     )
                   ) : (
                     <p className="text-sm text-brand-dark-navy/50 italic leading-relaxed mb-8">
-                      Contenuti in arrivo.
+                      {copy("Contenuti in arrivo.", "Content coming soon.")}
                     </p>
                   )}
 
@@ -345,7 +345,7 @@ export function ServiziPage() {
                       onClick={() => setStepExpanded((v) => !v)}
                       className="mt-2 self-end inline-flex items-center gap-2 text-brand-navy font-semibold text-sm"
                     >
-                      {stepExpanded ? 'Mostra meno' : 'Leggi tutto'}
+                      {stepExpanded ? copy('Mostra meno', "Show less") : copy('Leggi tutto', "Read more")}
                       <span className="flex items-center justify-center size-9 rounded-full bg-brand-ice shrink-0 shadow-[0_4px_15px_rgba(0,25,51,0.08)]">
                         <img
                           src={stepExpanded ? '/assets/icon_minus.svg' : '/assets/icon_plus.svg'}
@@ -370,7 +370,7 @@ export function ServiziPage() {
                     : 'bg-brand-ice shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_20px_rgba(164,177,188,0.55)] hover:-translate-y-0.5'
                 }`}
               >
-                ← Indietro
+                {copy("← Indietro", "← Back")}
               </button>
               <button
                 type="button"
@@ -384,7 +384,7 @@ export function ServiziPage() {
                     : 'bg-brand-ice shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_20px_rgba(164,177,188,0.55)] hover:-translate-y-0.5'
                 }`}
               >
-                Avanti →
+                {copy("Avanti →", "Next →")}
               </button>
             </div>
           </div>
@@ -446,13 +446,13 @@ export function ServiziPage() {
                           )}
                           {s.objective && (
                             <p className="text-base text-brand-dark-navy/85 leading-relaxed mb-8">
-                              <strong>Obiettivo:</strong> {s.objective}
+                              <strong>{copy("Obiettivo:", "Objective:")}</strong> {s.objective}
                             </p>
                           )}
                         </>
                       ) : (
                         <p className="text-base text-brand-dark-navy/50 italic leading-relaxed mb-8">
-                          Contenuti in arrivo.
+                          {copy("Contenuti in arrivo.", "Content coming soon.")}
                         </p>
                       )}
                     </div>
@@ -471,7 +471,7 @@ export function ServiziPage() {
                       : 'bg-brand-ice shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_20px_rgba(164,177,188,0.55)] hover:-translate-y-0.5'
                   }`}
                 >
-                  ← Indietro
+                  {copy("← Indietro", "← Back")}
                 </button>
                 <button
                   type="button"
@@ -485,7 +485,7 @@ export function ServiziPage() {
                       : 'bg-brand-ice shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_20px_rgba(164,177,188,0.55)] hover:-translate-y-0.5'
                   }`}
                 >
-                  Avanti →
+                  {copy("Avanti →", "Next →")}
                 </button>
               </div>
             </div>
@@ -501,10 +501,10 @@ export function ServiziPage() {
         >
           <div className="container-page relative z-10 py-20 sm:py-24">
             <h2 className="text-3xl md:text-[42px] font-light text-brand-light-blue/90 mb-3 tracking-tight">
-              Il valore per le imprese
+              {copy("Il valore per le imprese", "The benefits for businesses")}
             </h2>
             <p className="text-sm sm:text-base text-white/70 mb-12 sm:mb-16">
-              Grazie alla rete del Campania DIH, le aziende possono:
+              {copy("Grazie alla rete del Campania DIH, le aziende possono:", "Thanks to the Campania DIH network, businesses can:")}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10 sm:gap-y-14">
@@ -537,10 +537,10 @@ export function ServiziPage() {
 
               <div className="relative z-10 text-center mb-8">
                 <h2 className="text-[34px] leading-[1.1] sm:leading-normal font-light mb-2 text-white tracking-tight">
-                  Pronto per iniziare?
+                  {copy("Pronto per iniziare?", "Ready to get started?")}
                 </h2>
                 <p className="text-sm sm:text-base text-brand-light-blue/80 font-normal">
-                  Compila il form per richiedere informazioni
+                  {copy("Compila il form per richiedere informazioni", "Get in touch to request information")}
                 </p>
               </div>
 
@@ -551,8 +551,8 @@ export function ServiziPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-semibold mb-2">Richiesta Inviata!</h3>
-                  <p className="text-brand-light-blue/80">Grazie, ti contatteremo il prima possibile per fissare l'assessment.</p>
+                  <h3 className="text-2xl font-semibold mb-2">{copy("Richiesta Inviata!", "Request sent!")}</h3>
+                  <p className="text-brand-light-blue/80">{copy("Grazie, ti contatteremo il prima possibile per fissare l'assessment.", "Thank you, we'll contact you as soon as possible to fix the setup.")}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
@@ -618,7 +618,7 @@ export function ServiziPage() {
                       type="submit" disabled={sending}
                       className="w-full bg-brand-navy text-white hover:bg-brand-light-blue hover:text-brand-dark-navy transition-all duration-300 font-semibold py-4 rounded-[12px] shadow-[0_4px_15px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 border border-white/10 cursor-pointer"
                     >
-                      Invia Richiesta
+                      {copy("Invia Richiesta", "Send request")}
                     </button>
                   </div>
                 </form>

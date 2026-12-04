@@ -1,41 +1,39 @@
+import { copy } from '../../i18n/copy'
 import { useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 const APPROACH_CARDS: { icon: string; title: string; body: ReactNode }[] = [
   {
     icon: '/assets/chi-siamo/approccio/competenze.svg',
-    title: 'Connettere competenze, tecnologie e opportunità',
+    title: copy('Connettere competenze, tecnologie e opportunità', "Connecting expertise, technology and opportunities"),
     body: (
       <>
-        Il Campania DIH mette in relazione <strong>imprese, startup, fornitori tecnologici, università, centri di ricerca e istituzioni,</strong> favorendo lo scambio di conoscenze e lo sviluppo di collaborazioni. La sua squadra integra competenze tecnologiche, umanistiche e manageriali per affrontare l’innovazione a 360 gradi.
-      </>
+        {copy("Il Campania DIH mette in relazione ", "Campania DIH brings together ")}<strong>{copy("imprese, startup, fornitori tecnologici, università, centri di ricerca e istituzioni,", "businesses, start-ups, technology providers, universities, research centres and public institutions,")}</strong>{copy(" favorendo lo scambio di conoscenze e lo sviluppo di collaborazioni. La sua squadra integra competenze tecnologiche, umanistiche e manageriali per affrontare l’innovazione a 360 gradi.", " helping them share knowledge and develop partnerships. Our team brings together technical, humanities and management expertise to address innovation from several perspectives.")}</>
     ),
   },
   {
     icon: '/assets/chi-siamo/approccio/progetto.svg',
-    title: 'Dall’esigenza al progetto',
+    title: copy('Dall’esigenza al progetto', "From a business need to a project"),
     body: (
       <>
-        Attraverso un approccio data driven, il Campania DIH <strong>trasforma i bisogni delle imprese in opportunità</strong> di innovazione, contribuendo alla definizione di proposte progettuali e facilitando l’accesso a partnership e collaborazioni a livello nazionale ed europeo.
-      </>
+        {copy("Attraverso un approccio data driven, il Campania DIH ", "Through a data-driven approach, Campania DIH ")}<strong>{copy("trasforma i bisogni delle imprese in opportunità", "turns business needs into opportunities")}</strong>{copy(" di innovazione, contribuendo alla definizione di proposte progettuali e facilitando l’accesso a partnership e collaborazioni a livello nazionale ed europeo.", " for innovation, helping shape project proposals and build partnerships in Italy and across Europe.")}</>
     ),
   },
   {
     icon: '/assets/chi-siamo/approccio/incontri.svg',
-    title: 'Incontri e trasferimento tecnologico',
+    title: copy('Incontri e trasferimento tecnologico', "Knowledge exchange and technology transfer"),
     body: (
       <>
-        Workshop, eventi, attività di technology transfer e iniziative di networking favoriscono la circolazione delle competenze e il confronto tra soggetti diversi, creando <strong>occasioni di collaborazione e contribuendo ad accelerare la doppia transizione digitale e sostenibile.</strong>
+        {copy("Workshop, eventi, attività di technology transfer e iniziative di networking favoriscono la circolazione delle competenze e il confronto tra soggetti diversi, creando ", "Workshops, events, technology transfer and networking bring people together to exchange experience and ideas, creating ")}<strong>{copy("occasioni di collaborazione e contribuendo ad accelerare la doppia transizione digitale e sostenibile.", "opportunities to collaborate and accelerate the digital and green transitions.")}</strong>
       </>
     ),
   },
   {
     icon: '/assets/chi-siamo/approccio/rete.svg',
-    title: 'Una rete che cresce',
+    title: copy('Una rete che cresce', "A growing network"),
     body: (
       <>
-        Con EDIH PRIDE, coordinato dal Campania DIH con Meditech, Cerict e ICAR-CNR, si consolida una <strong>rete di competenze industriali e scientifiche</strong> che facilita l’accesso delle imprese a servizi avanzati, sperimentazione e opportunità di finanziamento.
-      </>
+        {copy("Con EDIH PRIDE, coordinato dal Campania DIH con Meditech, Cerict e ICAR-CNR, si consolida una ", "EDIH PRIDE, coordinated by Campania DIH with Meditech, Cerict and ICAR-CNR, strengthens a ")}<strong>{copy("rete di competenze industriali e scientifiche", "network of industrial and scientific expertise")}</strong>{copy(" che facilita l’accesso delle imprese a servizi avanzati, sperimentazione e opportunità di finanziamento.", " that gives businesses access to advanced services, experimentation and funding opportunities.")}</>
     ),
   },
 ]
@@ -78,8 +76,7 @@ export function ApproachSlider() {
       <div className="container-page">
         <div className="max-w-[1200px] mx-auto mb-12">
           <h2 className="text-[34px] lg:text-[44px] font-light text-brand-navy leading-[1.2]" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-            Un approccio integrato<br />all’innovazione
-          </h2>
+            {copy("Un approccio integrato", "An integrated approach")}<br />{copy("all’innovazione", "to innovation")}</h2>
         </div>
       </div>
 
@@ -112,7 +109,7 @@ export function ApproachSlider() {
           <button
             key={card.title}
             type="button"
-            aria-label={`Vai a ${card.title}`}
+            aria-label={copy(`Vai a ${card.title}`, `Go to ${card.title}`)}
             onClick={() => goTo(index)}
             className={cn(
               'h-2 rounded-full transition-all duration-300',
