@@ -16,3 +16,12 @@ it('matches translated captions to the current gallery after reordering or remov
     en:{title:'Meeting',photos:[{url:'/a.jpg',caption:'Speakers'},{url:'/b.jpg',caption:'Group'}]} }
   expect(englishEvent(event)).toMatchObject({title:'Meeting',photos:[{url:'/b.jpg',caption:'Group'},{url:'/c.jpg',caption:'Tavolo'}]})
 })
+
+it('keeps funding body and type URL values stable after switching from Italian to English', async () => {
+  const { filtraBandi, fundingFilterOptions, FILTRI_VUOTI } = await import('../src/pages/bandi/bandiUtils')
+  const grant = {id:'call',titolo:'Innovation',ente:'Campania Region',tipologia:'Grant',
+    originalFilters:{ente:'Regione Campania',tipologia:'Contributo'},livello:'Regionale' as const,
+    modalita:'sportello' as const,ambiti:[],destinatari:[],abstract:['Funding for businesses.']}
+  expect(fundingFilterOptions([grant],'ente')).toEqual([{value:'Regione Campania',label:'Campania Region'}])
+  expect(filtraBandi([grant],{...FILTRI_VUOTI,ente:'Regione Campania',tipologia:'Contributo'},new Date())).toEqual([grant])
+})

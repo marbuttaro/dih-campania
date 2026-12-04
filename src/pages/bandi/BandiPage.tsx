@@ -1,4 +1,5 @@
-import { siteLocale } from '../../lib/language'
+import { isEnglish } from '../../lib/language'
+import { englishGrant } from '../../lib/translations'
 import { copy } from '../../i18n/copy'
 import { listBandi, type BandoRecord } from '@/lib/bandi'
 import { ConsulenzaDialog } from './ConsulenzaDialog'
@@ -25,6 +26,7 @@ import {
   type FasciaBudget,
   STATO_LABEL,
   filtraBandi,
+  fundingFilterOptions,
   formatData,
   ordinaBandi,
   statoBando,
@@ -600,8 +602,8 @@ function Catalogo({
   catalogo: Bando[]
 }) {
   const consulta = useContext(Consultazione)
-  const enti = useMemo(() => [...new Set(catalogo.map(b => b.ente))].sort((a,b) => a.localeCompare(b, siteLocale())), [catalogo])
-  const tipologie = useMemo(() => [...new Set(catalogo.flatMap(b => b.tipologia ? [b.tipologia] : []))].sort((a,b) => a.localeCompare(b, siteLocale())), [catalogo])
+  const enti = useMemo(() => fundingFilterOptions(catalogo, 'ente'), [catalogo])
+  const tipologie = useMemo(() => fundingFilterOptions(catalogo, 'tipologia'), [catalogo])
   // La pagina corrente vale solo per i filtri con cui è stata scelta: nuovi filtri = pagina 1
   const [scelta, setScelta] = useState({ filtri, pagina: 1 })
   const pagina = scelta.filtri === filtri ? scelta.pagina : 1
@@ -657,12 +659,12 @@ function Catalogo({
           <SelectFiltro
             id="filtro-tipologia" label={copy("Tipologia", "Type of funding")} value={filtri.tipologia}
             onChange={(v) => aggiorna({ tipologia: v })}
-            opzioni={[{ value: '', label: copy('Tutte le tipologie', "All funding types") }, ...tipologie.map(value => ({ value, label: value }))]}
+            opzioni={[{ value: '', label: copy('Tutte le tipologie', "All funding types") }, ...tipologie]}
           />
           <SelectFiltro
             id="filtro-ente" label={copy("Ente erogatore o promotore", "Funding body or promoter")} value={filtri.ente}
             onChange={(v) => aggiorna({ ente: v })}
-            opzioni={[{ value: '', label: copy('Tutti gli enti', "All organisations") }, ...enti.map(value => ({ value, label: value }))]}
+            opzioni={[{ value: '', label: copy('Tutti gli enti', "All organisations") }, ...enti]}
           />
           <SelectFiltro<FasciaBudget | ''>
             id="filtro-budget" label={copy("Budget complessivo", "Total budget")} value={filtri.budget}
@@ -806,7 +808,11 @@ function ConsulenzaBanner() {
 /* -------------------------------------------------------------------------- */
 
 function CatalogoCaricato({ rows }: { rows: BandoRecord[] }) {
-  const bandi = useMemo(() => rows.map(r => ({ ...r.scheda, id: r.id })), [rows])
+  const bandi = useMemo(() => rows.map(row => ({
+    ...(isEnglish() ? englishGrant(row.scheda, row.en) : row.scheda),
+    id: row.id,
+    originalFilters: { ente: row.scheda.ente, tipologia: row.scheda.tipologia },
+  })), [rows])
   const catalogo = useMemo(() => DEMO ? [...bandi, ...BANDI_DEMO] : bandi, [bandi])
   const ultimo = rows.reduce((max,r) => r.updated_at > max ? r.updated_at : max, '')
   const aggiornato = ultimo ? new Date(ultimo).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }) : ''

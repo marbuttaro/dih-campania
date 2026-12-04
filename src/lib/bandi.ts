@@ -1,5 +1,5 @@
 import { isEnglish } from './language'
-import { englishGrant, type BandoEnglish } from './translations'
+import type { BandoEnglish } from './translations'
 import { requireSupabase } from './supabase'
 import type { Bando } from '../pages/bandi/bandiData'
 
@@ -24,7 +24,7 @@ export async function listBandi(editor = false): Promise<BandoRecord[]> {
     const { data, error } = await query.overrideTypes<BandoRecord[], { merge: false }>()
     if (error) throw new Error('Impossibile caricare il catalogo bandi.')
     const batch = data as BandoRecord[]
-    rows.push(...(!editor && isEnglish() ? batch.map(row => ({...row,scheda:englishGrant(row.scheda,row.en)})) : batch))
+    rows.push(...batch)
     if (data.length < batchSize) return rows
     lastId = data[data.length - 1].id
   }

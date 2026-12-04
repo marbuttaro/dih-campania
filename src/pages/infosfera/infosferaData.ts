@@ -94,7 +94,7 @@ export const PAST_ISSUES: InfosferaIssue[] = [
       { name: 'Nunzia Ciardi', role: copy('Vice Direttore Generale ACN', "Deputy Director General ACN") },
       { name: 'Marco Nocivelli', role: copy('Vicepresidente Confindustria', "Vice-President") },
       { name: 'Sebastiano Maffettone', role: copy('Filosofo politico e docente universitario', "Political philosopher and university professor") },
-      { name: 'Paola Girdinio e Georgia Cesarone', role: 'Competence Center Start4.0' },
+      { name: copy('Paola Girdinio e Georgia Cesarone', 'Paola Girdinio and Georgia Cesarone'), role: 'Competence Center Start4.0' },
     ],
   },
   {
@@ -164,7 +164,7 @@ export const PAST_ISSUES: InfosferaIssue[] = [
       { name: 'Anthony Elliott', role: copy("Sociologo e pensatore sui temi dell'impatto sociale delle nuove tecnologie", "Sociologist and thinker on the issues of the social impact of new technologies") },
       { name: 'Henry Chesbrough', role: copy("Teorico dell'Open Innovation", "Theoretician of Open Innovation") },
       { name: 'Federico Maffezzoli', role: copy("Ricercatore dell'Osservatorio Smart Agrifood", "Researcher of the Smart Agrifood Observatory") },
-      { name: 'Silvia Petrone e Marco Pini', role: copy("Ricercatori dell'Istituto Tagliacarne", "Researchers of the Tagliacarne Institute") },
+      { name: copy('Silvia Petrone e Marco Pini', 'Silvia Petrone and Marco Pini'), role: copy("Ricercatori dell'Istituto Tagliacarne", "Researchers of the Tagliacarne Institute") },
     ],
   },
   {
@@ -225,7 +225,7 @@ export const PAST_ISSUES: InfosferaIssue[] = [
       { name: 'David Weinberger', role: copy("Tecnologo e filosofo dell'informazione", "Technologist and information philosopher") },
       { name: 'Marco Taisch', role: copy('Presidente Competence Center MADE', "President Competence Center MADE") },
       { name: 'Gianluigi Viscardi', role: copy('Presidente Rete Nazionale DIH Confindustria', "National Network President DIH Confindustria") },
-      { name: 'Paolo Rostirolla ed Enrico Mercadante', role: copy('Leonardo e Cisco', "Leonardo and Cisco") },
+      { name: copy('Paolo Rostirolla ed Enrico Mercadante', 'Paolo Rostirolla and Enrico Mercadante'), role: copy('Leonardo e Cisco', "Leonardo and Cisco") },
       { name: 'Paolo Prinetto', role: copy('Laboratorio CINI Cybersecurity', "CINI Cybersecurity Laboratory") },
     ],
   },

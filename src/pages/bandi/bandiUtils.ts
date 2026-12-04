@@ -180,13 +180,28 @@ function normalizza(s: string) {
   return s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
 }
 
-export function filtraBandi(bandi: Bando[], filtri: Filtri, oggi: Date) {
+type FundingField = 'ente' | 'tipologia'
+export type DirectoryGrant = Bando & { originalFilters?: Pick<Bando, FundingField> }
+
+// The shareable URL uses the Italian database value in both languages.
+export function fundingFilterOptions(grants: DirectoryGrant[], field: FundingField) {
+  const options = new Map<string, string>()
+  for (const grant of grants) {
+    const label = grant[field]
+    const value = grant.originalFilters?.[field] ?? label
+    if (value && label) options.set(value, label)
+  }
+  return Array.from(options, ([value, label]) => ({ value, label }))
+    .sort((a, b) => a.label.localeCompare(b.label, siteLocale()))
+}
+
+export function filtraBandi(bandi: DirectoryGrant[], filtri: Filtri, oggi: Date) {
   const parole = normalizza(filtri.testo).split(/\s+/).filter(Boolean)
   const exactId = filtri.testo.trim()
   const exact = exactId && bandi.find(b => b.id === exactId)
   return (exact ? [exact] : bandi).filter((b) => {
-    if (filtri.ente && filtri.ente !== b.ente) return false
-    if (filtri.tipologia && filtri.tipologia !== b.tipologia) return false
+    if (filtri.ente && filtri.ente !== (b.originalFilters?.ente ?? b.ente)) return false
+    if (filtri.tipologia && filtri.tipologia !== (b.originalFilters?.tipologia ?? b.tipologia)) return false
     if (filtri.budget && filtri.budget !== fasciaBudget(b)) return false
     if (filtri.ambito && !b.ambiti.includes(filtri.ambito)) return false
     if (filtri.destinatario && !b.destinatari.includes(filtri.destinatario)) return false
