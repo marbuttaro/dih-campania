@@ -16,10 +16,10 @@ const request = async (method, body, deps, token = 'Bearer test', type = 'applic
 describe('English drafts', () => {
   it('only translates editorial text, preserving links, codes, numbers, attributes, and HTML excerpts', async () => {
     const source = {slug:'nuovo',status:'draft',title:'Bando 3/2027',tags:['Impresa'],
-      excerpt:'<b>Testo</b> qui',content_html:'<p>Scadenza 12/06/2027. <a href="/news/ai" title="Dettagli">Leggi</a> <code>foo</code></p>'}
+      excerpt:'<b>Testo</b> qui',content_html:'<p>Scadenza 12/06/2027. <a href="/news/ai" title="Dettagli">Leggi</a> <code>foo</code> <i translate="no">Brand</i> [gallery ids="12,18"]</p>'}
     const en = await translateDraft('articles', source, upper)
     expect(en).toEqual({title:'BANDO 3/2027',tags:['IMPRESA'],excerpt:'<b>TESTO</b> QUI',
-      content_html:'<p>SCADENZA 12/06/2027. <a href="/news/ai" title="DETTAGLI">LEGGI</a> <code>foo</code></p>'})
+      content_html:'<p>SCADENZA 12/06/2027. <a href="/news/ai" title="DETTAGLI">LEGGI</a> <code>foo</code> <i translate="no">Brand</i> [gallery ids="12,18"]</p>'})
     expect(source.title).toBe('Bando 3/2027')
   })
   it('keeps publication IDs, photo URLs and source date fields out of model requests', async () => {
