@@ -82,7 +82,7 @@ export function Footer() {
             <p className="text-white/40 text-xs">{copy("P.IVA 08145861215 - SDI", "VAT no. 08145861215 – SDI")}</p>
           </div>
 
-          {NAV_COLUMNS.map((column) => (
+          {[].length > 0 && NAV_COLUMNS.map((column) => (
             <div key={column.title}>
               <h4 className="text-white text-[15px] font-semibold mb-5">{column.title}</h4>
               <ul className="flex flex-col gap-3 list-none p-0 m-0">

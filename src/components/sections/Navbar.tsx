@@ -87,12 +87,12 @@ export function Navbar() {
             : 'bg-[linear-gradient(90deg,#001933_0%,#002D5C_100%)] shadow-[0_10px_30px_rgba(0,0,0,0.15)]',
         )}
       >
-        <a href="/" className="flex items-center shrink-0">
+        <a href="/innova-co" className="flex items-center shrink-0">
           <img src="/assets/logo-dih-icon.png" alt="Campania DIH" className="h-9 xl:hidden block" />
           <img src="/assets/logo DIH.svg" alt="Campania DIH" className="h-10 hidden xl:block" />
         </a>
 
-        <div className="hidden xl:flex items-center gap-5">
+        <div className="hidden">
           {NAV_LINKS.map((link) =>
             'children' in link ? (
               <div key={link.label} className="relative group py-2 -my-2">
@@ -147,11 +147,11 @@ export function Navbar() {
             asChild
             className="bg-[#8EBEF7] text-[#013167] hover:bg-white hover:translate-y-0 px-6 rounded-xl font-bold"
           >
-            <a href="/contatti">{copy("Contattaci", "Contact us")}</a>
+            <a href="#contatti">{copy("Contattaci", "Contact us")}</a>
           </Button>
         </div>
 
-        <Sheet open={open} onOpenChange={setOpen}>
+        {false && <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <button
               type="button"
@@ -208,11 +208,11 @@ export function Navbar() {
                 asChild
                 className="mt-6 w-full bg-[#8EBEF7] text-[#013167] hover:bg-white font-bold"
               >
-                <a href="/contatti">{copy("Contattaci", "Contact us")}</a>
+                <a href="#contatti">{copy("Contattaci", "Contact us")}</a>
               </Button>
             </SheetClose>
           </SheetContent>
-        </Sheet>
+        </Sheet>}
         </div>
       </div>
     </nav>

@@ -2,18 +2,27 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/abc-del-digitale", "destination": "/", "permanent": false },
-    { "source": "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug", "destination": "/news/:slug", "permanent": true },
-    { "source": "/category/bandi", "destination": "/bandi", "permanent": true },
-    { "source": "/category/:category", "destination": "/news?categoria=:category", "permanent": true }
+    {
+      "source": "/((?!innova-co$|innova-co\\.html$|assets/|api/|favicon\\.svg$|icons\\.svg$).*)",
+      "destination": "/innova-co",
+      "permanent": false
+    }
   ],
-  "rewrites": [
-    { "source": "/news", "destination": "/cms" },
-    { "source": "/news/:slug", "destination": "/cms" },
-    { "source": "/admin", "destination": "/cms" },
-    { "source": "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug", "destination": "/cms" }
-  ],
-  "functions": { "api/translation.js": { "maxDuration": 300 } },
-  "crons": [{ "path": "/api/richieste", "schedule": "20 6 * * *" }],
-  "headers": [{ "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+  "rewrites": [],
+  "functions": {
+    "api/translation.js": {
+      "maxDuration": 300
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }
