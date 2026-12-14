@@ -65,25 +65,16 @@ const MAIN_PROJECTS = [
   },
 ]
 
-const OTHER_COLLABORATIONS: {
+type CollaborationItem = {
   logo?: string
   logoStyle?: CSSProperties
   alt?: string
   title?: string
   link?: string
   description: ReactNode
-}[] = [
-  {
-    logo: '/assets/progetti/ai-gate-it4lia.png',
-    logoStyle: { maxHeight: '75%' },
-    alt: 'IT4LIA AI Gate',
-    link: 'https://it4lia-aifactory.eu/',
-    description: (
-      <>
-        {copy("Il Campania DIH è ufficialmente AI Gate di IT4LIA AI Factory: fa da ponte tra i bisogni reali di imprese, istituzioni e ricerca e i servizi avanzati dell'AI Factory italiana, portando casi d'uso, dati e competenze dove l'intelligenza artificiale può fare davvero la differenza.", "As an official gateway to the IT4LIA AI Factory, Campania DIH connects businesses, public institutions and researchers with Italy’s advanced AI services. We bring their use cases, data and expertise to the teams that can put them to work.")}
-      </>
-    ),
-  },
+}
+
+const PARTNERSHIPS: CollaborationItem[] = [
   {
     logo: '/assets/progetti/ict-campus.png',
     logoStyle: { maxHeight: '65%' },
@@ -96,10 +87,33 @@ const OTHER_COLLABORATIONS: {
     ),
   },
   {
-    title: 'SyMan',
+    logo: '/assets/progetti/ai-gate-it4lia.png',
+    logoStyle: { maxHeight: '75%' },
+    alt: 'IT4LIA AI Gate',
+    link: 'https://it4lia-aifactory.eu/',
     description: (
       <>
-        {copy("Il Campania DIH ha partecipato al progetto SyMan – Sustainability Manager Network promosso da SFC Confindustria e Federmanager, sviluppando strumenti di supporto alle PMI campane nel percorso di transizione digitale e sostenibile, tra cui guide informative, un manuale normativo e un tool di assessment della sostenibilità.", "Through SyMan (Sustainability Manager Network), a project led by SFC Confindustria and Federmanager, Campania DIH developed resources for SMEs in Campania pursuing digital transformation and sustainability. These included practical guides, a regulatory handbook and a sustainability assessment tool.")}
+        {copy("Il Campania DIH è ufficialmente AI Gate di IT4LIA AI Factory: fa da ponte tra i bisogni reali di imprese, istituzioni e ricerca e i servizi avanzati dell'AI Factory italiana, portando casi d'uso, dati e competenze dove l'intelligenza artificiale può fare davvero la differenza.", "As an official gateway to the IT4LIA AI Factory, Campania DIH connects businesses, public institutions and researchers with Italy’s advanced AI services. We bring their use cases, data and expertise to the teams that can put them to work.")}
+      </>
+    ),
+  },
+  {
+    title: 'Anitec-Assinform',
+    link: 'https://www.anitec-assinform.it/',
+    description: (
+      <>
+        {copy("Il Campania DIH è socio di Anitec-Assinform, la principale associazione di categoria in Italia per le imprese dell'Information and Communication Technology (ICT), aderente a Confindustria.", "Campania DIH is a member of Anitec-Assinform, Italy’s leading trade association for information and communication technology (ICT) companies and a member of Confindustria.")}
+      </>
+    ),
+  },
+]
+
+const COLLABORATIONS: CollaborationItem[] = [
+  {
+    title: 'Federico II',
+    description: (
+      <>
+        {copy("Il Campania DIH ha curato il \"Laboratorio di valutazione della maturità digitale e tecnologie abilitanti per l'industria 4.0 - Gli strumenti per la trasformazione digitale\", organizzato nell'ambito del corso universitario \"Statistical modelling for business. Transizione digitale e PMI: strategie e strumenti\" del Dipartimento di Economia, Management, Istituzioni.", "Campania DIH ran a workshop on assessing digital maturity and Industry 4.0 enabling technologies, covering the tools for digital transformation. It formed part of the university course “Statistical modelling for business. Digital transition and SMEs: strategies and tools” in the Department of Economics, Management and Institutions.")}
       </>
     ),
   },
@@ -108,11 +122,71 @@ const OTHER_COLLABORATIONS: {
     alt: copy('Università degli Studi di Napoli "Parthenope"', "University of Naples Parthenope"),
     description: (
       <>
-        {copy("Il Campania DIH ha attivato con l'Università degli Studi di Napoli \"Parthenope\" due corsi del Dottorato di ricerca \"Economia, Statistica e Sostenibilità\".", "Campania DIH and the University of Naples Parthenope introduced two courses in the university’s doctoral programme in Economics, Statistics and Sustainability.")}
+        {copy("Il Campania DIH è partner tecnico del Contamination Lab UniParthenope (CLab), il percorso di tirocinio extracurricolare dell'Università degli Studi di Napoli \"Parthenope\" promosso dal Dipartimento di Studi Economici e Giuridici per formare gli studenti alla cultura d'impresa e all'imprenditorialità.", "Campania DIH is a technical partner of the UniParthenope Contamination Lab (CLab), an extracurricular internship programme run by the University of Naples Parthenope’s Department of Economic and Legal Studies to help students develop business and entrepreneurial skills.")}
+      </>
+    ),
+  },
+  {
+    title: 'ODCEC Napoli',
+    description: (
+      <>
+        {copy("Il Campania DIH e l'Ordine dei Dottori Commercialisti e degli Esperti Contabili (ODCEC) di Napoli hanno sottoscritto un protocollo per lavorare sui temi della trasformazione digitale e della riduzione del digital divide imprenditoriale.", "Campania DIH and the Naples Order of Chartered Accountants (ODCEC) have signed an agreement to work together on digital transformation and on closing the digital divide among businesses.")}
       </>
     ),
   },
 ]
+
+function CollaborationSection({
+  title,
+  items,
+  className,
+}: {
+  title: string
+  items: CollaborationItem[]
+  className: string
+}) {
+  return (
+    <div className={`${className} reveal-element`}>
+      <h2 className="text-2xl md:text-[30px] font-light text-brand-navy mb-6 tracking-tight">
+        {title}
+      </h2>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {items.map((item) => {
+          const Wrapper: 'a' | 'div' = item.link ? 'a' : 'div'
+          return (
+            <Wrapper
+              key={item.alt ?? item.title}
+              {...(item.link
+                ? { href: item.link, target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+              style={{ backgroundColor: 'rgba(227, 234, 236, 0.95)' }}
+              className="flex flex-col items-center gap-3 rounded-[20px] p-6 shadow-neumorphic no-underline text-center transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="flex items-center justify-center h-20 w-full">
+                {item.logo ? (
+                  <img
+                    src={item.logo}
+                    alt={item.alt}
+                    style={item.logoStyle}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                ) : (
+                  <span className="text-3xl font-bold text-brand-navy tracking-tight">
+                    {item.title}
+                  </span>
+                )}
+              </div>
+              <p className="text-sm leading-snug text-brand-dark-navy/80 font-normal">
+                {item.description}
+              </p>
+            </Wrapper>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 export function ProjectsPage() {
   useEffect(() => {
@@ -185,45 +259,16 @@ export function ProjectsPage() {
             ))}
           </div>
 
-          <div className="mb-20 lg:mb-28 reveal-element">
-            <h2 className="text-2xl md:text-[30px] font-light text-brand-navy mb-6 tracking-tight">
-              {copy("Partnership e collaborazioni", "Partnerships and collaborations")}
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {OTHER_COLLABORATIONS.map((item) => {
-                const Wrapper: 'a' | 'div' = item.link ? 'a' : 'div'
-                return (
-                  <Wrapper
-                    key={item.alt ?? item.title}
-                    {...(item.link
-                      ? { href: item.link, target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    style={{ backgroundColor: 'rgba(227, 234, 236, 0.95)' }}
-                    className="flex flex-col items-center gap-3 rounded-[20px] p-6 shadow-neumorphic no-underline text-center transition-all duration-300 hover:-translate-y-1"
-                  >
-                    <div className="flex items-center justify-center h-20 w-full">
-                      {item.logo ? (
-                        <img
-                          src={item.logo}
-                          alt={item.alt}
-                          style={item.logoStyle}
-                          className="max-h-full max-w-full object-contain"
-                        />
-                      ) : (
-                        <span className="text-3xl font-bold text-brand-navy tracking-tight">
-                          {item.title}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm leading-snug text-brand-dark-navy/80 font-normal">
-                      {item.description}
-                    </p>
-                  </Wrapper>
-                )
-              })}
-            </div>
-          </div>
+          <CollaborationSection
+            title={copy("Partnership", "Partnerships")}
+            items={PARTNERSHIPS}
+            className="mb-16 lg:mb-20"
+          />
+          <CollaborationSection
+            title={copy("Collaborazioni", "Collaborations")}
+            items={COLLABORATIONS}
+            className="mb-20 lg:mb-28"
+          />
         </div>
 
         <ContactPrefooter />
