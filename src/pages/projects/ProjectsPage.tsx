@@ -6,6 +6,16 @@ import { ContactPrefooter } from '@/components/sections/ContactPrefooter'
 
 const MAIN_PROJECTS = [
   {
+    logo: '/assets/progetti/pride-cetma.png',
+    logoStyle: { maxHeight: '55%' },
+    alt: 'EDIH PRIDE-CETMA European Digital Manufacturing South Italy',
+    description: (
+      <>
+        {copy("L'EDIH PRIDE-CETMA European Digital Manufacturing South Italy nasce dall'unione dell'EDIH PRIDE (Campania) e dell'EDIH CETMA-DIHSME (Puglia) e ha il compito di supportare le imprese manifatturiere nell'adozione delle tecnologie di Intelligenza Artificiale e Cyber Security. Opera in tutte le regioni del Mezzogiorno: Campania, Puglia, Basilicata, Calabria, Sicilia e Sardegna, e ha ricevuto il Marchio di eccellenza della Commissione europea STEP Seal.", "EDIH PRIDE-CETMA European Digital Manufacturing South Italy brings together EDIH PRIDE (Campania) and EDIH CETMA-DIHSME (Apulia) to help manufacturers adopt artificial intelligence and cybersecurity technologies. It works across southern Italy, in Campania, Apulia, Basilicata, Calabria, Sicily and Sardinia, and has been awarded the European Commission’s STEP Seal of excellence.")}
+      </>
+    ),
+  },
+  {
     logo: '/assets/progetti/pride.svg',
     logoStyle: { maxHeight: '55%' },
     alt: 'eDIH P.R.I.D.E.',
@@ -98,7 +108,9 @@ const PARTNERSHIPS: CollaborationItem[] = [
     ),
   },
   {
-    title: 'Anitec-Assinform',
+    logo: '/assets/progetti/anitec-assinform.png',
+    logoStyle: { maxHeight: '70%' },
+    alt: 'Anitec-Assinform',
     link: 'https://www.anitec-assinform.it/',
     description: (
       <>
@@ -127,7 +139,8 @@ const COLLABORATIONS: CollaborationItem[] = [
     ),
   },
   {
-    title: 'ODCEC Napoli',
+    logo: '/assets/progetti/odcec-napoli.png',
+    alt: copy('Ordine dei Dottori Commercialisti e degli Esperti Contabili di Napoli', 'Naples Order of Chartered Accountants'),
     description: (
       <>
         {copy("Il Campania DIH e l'Ordine dei Dottori Commercialisti e degli Esperti Contabili (ODCEC) di Napoli hanno sottoscritto un protocollo per lavorare sui temi della trasformazione digitale e della riduzione del digital divide imprenditoriale.", "Campania DIH and the Naples Order of Chartered Accountants (ODCEC) have signed an agreement to work together on digital transformation and on closing the digital divide among businesses.")}
