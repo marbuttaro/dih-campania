@@ -122,7 +122,8 @@ const PARTNERSHIPS: CollaborationItem[] = [
 
 const COLLABORATIONS: CollaborationItem[] = [
   {
-    title: 'Federico II',
+    logo: '/assets/progetti/federico-ii.svg',
+    alt: copy('Università degli Studi di Napoli Federico II', 'University of Naples Federico II'),
     description: (
       <>
         {copy("Il Campania DIH ha curato il \"Laboratorio di valutazione della maturità digitale e tecnologie abilitanti per l'industria 4.0 - Gli strumenti per la trasformazione digitale\", organizzato nell'ambito del corso universitario \"Statistical modelling for business. Transizione digitale e PMI: strategie e strumenti\" del Dipartimento di Economia, Management, Istituzioni.", "Campania DIH ran a workshop on assessing digital maturity and Industry 4.0 enabling technologies, covering the tools for digital transformation. It formed part of the university course “Statistical modelling for business. Digital transition and SMEs: strategies and tools” in the Department of Economics, Management and Institutions.")}
