@@ -123,6 +123,7 @@ const PARTNERSHIPS: CollaborationItem[] = [
 const COLLABORATIONS: CollaborationItem[] = [
   {
     logo: '/assets/progetti/federico-ii.svg',
+    logoStyle: { maxHeight: '70%' },
     alt: copy('Università degli Studi di Napoli Federico II', 'University of Naples Federico II'),
     description: (
       <>
